@@ -29,10 +29,11 @@ def outcomes(root, assembly):
 
 
 def main() -> int:
-    if len(sys.argv) != 3:
-        print("usage: check_test_results.py <result file> <assembly name>")
+    if len(sys.argv) not in (3, 4):
+        print("usage: check_test_results.py <result file> <assembly name> [minimum]")
         return 2
     path, assembly = sys.argv[1], sys.argv[2]
+    minimum = int(sys.argv[3]) if len(sys.argv) == 4 else 1
     try:
         root = ET.parse(path).getroot()
     except FileNotFoundError:
@@ -53,6 +54,9 @@ def main() -> int:
         print(f"  {outcome or 'no result'}: {name}")
     if not tests:
         print(f"FAIL {assembly}: 0 tests ran")
+        return 1
+    if len(tests) < minimum:
+        print(f"FAIL {assembly}: {len(tests)} tests ran, at least {minimum} expected")
         return 1
     return 1 if bad else 0
 

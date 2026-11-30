@@ -1,26 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Builds the engine-free code (RFL.Sim, RFL.Data) and its tests without Unity. -->
+  <!-- The EditMode tests that need no Unity. Tests that need it go in Tests/EditMode/Unity/. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <RollForward>Major</RollForward>
     <LangVersion>9.0</LangVersion>
-    <Nullable>disable</Nullable>
-    <ImplicitUsings>disable</ImplicitUsings>
     <IsPackable>false</IsPackable>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
-    <AssemblyName>RFL.Tests.EditMode</AssemblyName>
     <RootNamespace>RFL.Tests</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="RepositoryRoot.cs" />
-    <Compile Include="../../Assets/RFL/Sim/**/*.cs" />
-    <Compile Include="../../Assets/RFL/Data/**/*.cs" />
-    <Compile Include="../../Assets/RFL/Tests/EditMode/**/*.cs" />
-    <!-- Tests that need Unity run in Unity only. Every line here is a review point. -->
-    <Compile Remove="../../Assets/RFL/Tests/EditMode/StringTableTests.cs" />
+    <Compile Include="../../../Assets/RFL/Tests/EditMode/**/*.cs" />
+    <Compile Remove="../../../Assets/RFL/Tests/EditMode/Unity/**/*.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="../sim/RFL.Sim.csproj" />
+    <ProjectReference Include="../data/RFL.Data.csproj" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="NUnit" Version="3.14.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />

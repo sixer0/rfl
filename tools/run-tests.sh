@@ -27,18 +27,32 @@ out="Logs/tests"
 mkdir -p "$out"
 out=$(cd "$out" && pwd)
 
-check() { "$python" -I tools/check_test_results.py "$1" "$2"; }
+check() { "$python" -I tools/check_test_results.py "$@"; }
 
 if [ "$mode" = core ]; then
-    command -v dotnet >/dev/null || { echo "FAIL: .NET SDK 10 or newer not found"; exit 1; }
+    command -v dotnet >/dev/null || { echo "FAIL: .NET SDK not found"; exit 1; }
+    # Build files elsewhere in the tree could replace or filter the run unseen.
+    stray=$(find . \( -name Library -o -name Temp -o -name Logs -o -name .git -o -path ./tools/core_tests \) -prune -o \
+        \( -iname 'Directory.*.props' -o -iname 'Directory.*.targets' -o -iname 'Directory.*.rsp' \
+        -o -iname 'nuget.config' -o -iname 'global.json' -o -iname '*.runsettings' -o -iname 'MSBuild.rsp' \) -print)
+    if [ -n "$stray" ]; then
+        echo "FAIL core suite: build files outside tools/core_tests:"
+        echo "$stray"
+        exit 1
+    fi
+    minimum=$(tr -d ' \r\n' < tools/core_tests/minimum_tests.txt)
+    case "$minimum" in ""|*[!0-9]*) echo "FAIL: tools/core_tests/minimum_tests.txt"; exit 1 ;; esac
     results="$out/core-results.trx"
     rm -f "$results"
+    unset VSTestTestCaseFilter VSTestListTests
     echo "core suite, .NET SDK $(dotnet --version)"
-    dotnet test tools/core_tests/RFL.CoreTests.csproj --nologo -v quiet \
-        -p:RestoreLockedMode=true \
+    dotnet test tools/core_tests/tests/RFL.Tests.EditMode.csproj --nologo -v quiet -noAutoResponse \
+        -p:ImportDirectoryBuildProps=false -p:ImportDirectoryBuildTargets=false \
+        -p:ImportDirectoryPackagesProps=false -p:VSTestTestCaseFilter= \
+        -p:RestoreLockedMode=true -p:RestoreConfigFile="$PWD/tools/core_tests/nuget.config" \
         --logger "trx;LogFileName=core-results.trx" --results-directory "$out"
     code=$?
-    check "$results" RFL.Tests.EditMode
+    check "$results" RFL.Tests.EditMode "$minimum"
     checked=$?
     if [ "$code" -ne 0 ] || [ "$checked" -ne 0 ]; then
         echo "FAIL core suite: dotnet test exit $code"
