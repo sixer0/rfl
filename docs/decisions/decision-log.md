@@ -16,8 +16,11 @@ good, even if deleted later; some generator licences are open (intake note, deci
 Choice: this repository, file by file after Budi marks the manifest row publish. Blocked files
 (unclear licence, uncleared generator output, third-party elements) are never pushed; Rafif hands
 them to Budi, who keeps two copies, unless the licence forbids sharing; then it is listed only. Storing a file here does
-not change who owns it. Covers work made for RFL only; nothing comes from swarm. manifest.csv covers custody of every file; PROVENANCE.md covers shipped files
-only; ledger.csv stays the census. C-BUD recommended a private repository.
+not change who owns it. Covers work made for RFL only; nothing comes from swarm. Budi alone marks rows;
+no agent sets, changes or infers publish. The full manifest, kept by Budi, covers every file, and
+"listed only" means listed there; asset_src/manifest.csv holds publish rows; PROVENANCE.md has a row for
+every asset file added here (SDLC rule 21); ledger.csv stays the census. C-0015 may land in several
+PRs: each ticks only its own boxes and the card closes with the last. C-BUD recommended a private repository.
 Revisit: when a blocked licence is cleared, or storage passes the Git LFS quota.
 Status: proposed
 

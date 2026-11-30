@@ -13,7 +13,7 @@ pad atau keyboard → pukul dummy → kembali ke menu.**
 | Sel 1 Des | C-0001 | APP-001 | Boot scene dan setting proyek | PR 13–16 |
 | Sel 1 Des | C-0002 | APP-003 | Tiket fixed-point ditutup dengan bukti | C-0001 |
 | Rab 2 Des | C-0003 | APP-031 | Skrip test lokal | C-0001 |
-| Rab 2 Des | C-0015 | ART-013 | **Wajib:** semua desain dan asset di-upload, dengan manifest | DN-010 |
+| Rab 2 Des | C-0015 | ART-013 | **Wajib:** semua desain dan asset di-upload, dengan manifest | DN-010, tanda publish dari Budi |
 | Rab 2 Des | C-0004 | APP-017 | String table ID dan EN | C-0001 |
 | Kam 3 Des | C-0006 | ART-012 | Model karakter utama (remodel Blender) | Jawaban C-0015 dan open-questions 1–6 |
 | Kam 3 Des | C-0005 | APP-016 | Port simulasi, 7.1 dan 7.3 beres | C-0002, C-0003 |
@@ -89,7 +89,8 @@ terlihat meleset. DOC-008 (C-0014) pindah ke minggu depan.
 - Tidak boleh ada desain atau asset yang hanya ada di Canva atau di komputer pribadi.
 - Daftar file boleh disiapkan lokal sekarang; commit setelah C-0015 ada di `main`. Isi manifest: file, pembuat, tool, asal, lisensi, status, ukuran, SHA-256.
 - Tempatnya repo `rfl`, folder `asset_src/`, lewat Git LFS (DN-010). Repo ini **public**: file yang sudah
-  di-push tidak bisa ditarik kembali. Push hanya file yang barisnya sudah ditandai `publish` oleh Budi.
+  di-push tidak bisa ditarik kembali. Push (di branch mana pun) hanya file yang sudah ditandai
+  `publish` oleh Budi sendiri.
 - Lisensi belum jelas, hasil generator, atau elemen stock/template: tandai `blocked`, jangan commit,
   serahkan langsung ke Budi.
 - Manifest lengkap diserahkan langsung ke Budi. Di repo hanya ada baris `publish`, dengan kode pemilik.
