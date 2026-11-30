@@ -15,7 +15,7 @@ pad atau keyboard → pukul dummy → kembali ke menu.**
 | Rab 2 Des | C-0003 | APP-031 | Skrip test lokal | C-0001 |
 | Rab 2 Des | C-0015 | ART-013 | **Wajib:** semua desain dan asset di-upload, dengan manifest | DN-010 |
 | Rab 2 Des | C-0004 | APP-017 | String table ID dan EN | C-0001 |
-| Kam 3 Des | C-0006 | ART-012 | Model karakter utama (remodel Blender) | Jawaban C-0015 dan open-questions 1–7 |
+| Kam 3 Des | C-0006 | ART-012 | Model karakter utama (remodel Blender) | Jawaban C-0015 dan open-questions 1–6 |
 | Kam 3 Des | C-0005 | APP-016 | Port simulasi, 7.1 dan 7.3 beres | C-0002, C-0003 |
 | Jum 4 Des | C-0007 | APP-032 | Input pad dan keyboard | C-0005 |
 | Jum 4 Des | C-0008 | APP-034 | Menu utama dan pilih Training | C-0001, C-0004, C-0007 |
@@ -87,15 +87,14 @@ terlihat meleset. DOC-008 (C-0014) pindah ke minggu depan.
 
 ### C-0015 Upload desain dan asset (wajib)
 - Tidak boleh ada desain atau asset yang hanya ada di Canva atau di komputer pribadi.
-- Mulai dari manifest hari ini: file, pembuat, tool, asal, lisensi, status, ukuran, SHA-256.
+- Daftar file boleh disiapkan lokal sekarang; commit setelah C-0015 ada di `main`. Isi manifest: file, pembuat, tool, asal, lisensi, status, ukuran, SHA-256.
 - Tempatnya repo `rfl`, folder `asset_src/`, lewat Git LFS (DN-010). Repo ini **public**: file yang sudah
   di-push tidak bisa ditarik kembali. Push hanya file yang barisnya sudah ditandai `publish` oleh Budi.
 - Lisensi belum jelas, hasil generator, atau elemen stock/template: tandai `blocked`, jangan commit,
   serahkan langsung ke Budi.
 - Urutan PR: `.gitattributes` dan manifest dulu, lalu file per folder.
 - Export Canva lengkap (PDF dan PNG per lembar karakter), ditambah file sumber `.blend` dan tekstur.
-- Ubah izin link Canva dari edit menjadi lihat saja.
-- Setelah itu, pekerjaan baru di-upload di hari kerja yang sama.
+- Pekerjaan baru di-commit, atau diserahkan ke Budi kalau `blocked`, di hari kerja yang sama.
 
 ### C-0007 Input
 - Tekanan tombol ditangkap setiap frame render, lalu satu `InputFrame` diambil per tick.
@@ -135,6 +134,7 @@ terlihat meleset. DOC-008 (C-0014) pindah ke minggu depan.
 | Target | Card | Tiket | Hasil |
 |---|---|---|---|
 | Sen 30 Nov | C-0011 | DOC-010 | DN-001 sampai DN-010, CR-01, CR-02, card, dan jawaban open-questions |
+| Rab 2 Des | C-0015 | ART-013 | Menandai `publish`/`blocked`, membuka file dan mencocokkan SHA-256 |
 | Sel 1 Des | C-0010 | DOC-009 | Aturan agent |
 | Sab 5 Des | C-0012 | DOC-011 | Replan dua orang dan lima keputusan intake note |
 | Sab 5 Des | C-0013 | DOC-012 | Review minggu ini |

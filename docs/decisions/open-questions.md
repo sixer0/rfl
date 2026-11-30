@@ -27,5 +27,5 @@ makes SARDULA the player robot of Story mode, after the demo, and gives the demo
 7 | 2026-11-30 | C-BUD | cards C-0005, C-0007, C-0009 | Design document or manual and tickets? The document
 says no jumping, light and heavy punches with stick direction and no kick buttons, 5 rounds of 2 minutes,
 10% corner heal and Unity 6.6 in one place, 6.3 in another. Tickets and code at 8beff27 have jump, four
-limb buttons and 90 s rounds; the ticket text heals 30%. Until answered, tickets hold.
+limb buttons and 90 s rounds; the ticket text heals 30%. Until answered, the tickets stay in force and work continues.
 ```

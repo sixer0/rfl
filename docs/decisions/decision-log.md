@@ -15,7 +15,8 @@ Evidence: nothing may exist only in Canva or on one computer. Files pushed here 
 good, even if deleted later; some generator licences are open (intake note, decision 4).
 Choice: this repository, file by file after Budi marks the manifest row publish. Blocked files
 (unclear licence, uncleared generator output, third-party elements) are never pushed; Rafif hands
-them to Budi, who keeps two copies. C-BUD recommended a private repository.
+them to Budi, who keeps two copies. manifest.csv covers custody of every file; PROVENANCE.md covers shipped files
+only; ledger.csv stays the census. C-BUD recommended a private repository.
 Revisit: when a blocked licence is cleared, or storage passes the Git LFS quota.
 Status: proposed
 
