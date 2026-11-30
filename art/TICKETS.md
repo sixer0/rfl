@@ -129,7 +129,8 @@ Window: this week (by 5 Dec 2026) · Depends: — · Done when: the STANDARD pre
 Assignee: Rafif (RAF)
 Source: the Canva design document of open question 4 (look and proportions); final remodel in Blender by RAF + AI-RAF (DN-009); existing work as listed by ART-013
 
-- [ ] Work starts from the prototype Budi gave Rafif, as reference; questions 1 to 6 and the design revision settled before the final model merges; a mesh traced, retopologised or baked from generator output is not pushed to this repository until its licence is approved in writing
+- [ ] Every file passes the ART-013 list before any push; no push before DN-013 is in force and the Git LFS rules are in main
+- [ ] Local work may start from the prototype, as reference; Budi holds the dated export of Game Plan v1.2 and questions 1 to 6 are answered before the final model is pushed; a mesh traced, retopologised or baked from generator output is not pushed to this repository until its licence is approved in writing
 - [ ] Final mesh remodelled in Blender from the design document; generator output is reference only and no generated mesh or texture is shipped
 - [ ] Joints: Hips, Spine, Head, and Left/Right UpperArm, LowerArm, Hand, UpperLeg, LowerLeg, Foot
 - [ ] Height 2.3 m within 2 % unless the exported design document names another (open question 1); pivot at foot base, import scale 1, forward +Z
@@ -144,19 +145,21 @@ Window: this week (by 5 Dec 2026) · Depends: — · Done when: every design and
 Assignee: Rafif (RAF)
 Source: Budi's instructions of 30 Nov 2026; DN-010 as changed by DN-013
 
-- [ ] Before any push to any branch, the author runs the list below on every file: a pushed branch is public before Budi can check it
+- [ ] Before any push to any branch, Rafif himself (no agent) runs the list below on every file of every commit: a pushed branch is public before Budi can check it, and a file removed in a later commit stays public
 - [ ] Own work, or a licence that allows publication in a public repository; no generator output (DN-009), no stock, template or third-party element without such a licence
+- [ ] Nothing Budi has asked to withhold; design documents and their exports only after Budi's written yes
+- [ ] Embedded fonts, linked files, names, faces and text inside images, PDF and .blend checked too
 - [ ] Doubt means no push: the file stays local, Rafif tells Budi, and Budi decides in writing
 - [ ] No asset from swarm
 - [ ] Git LFS on for everything under asset_src/design/, asset_src/art/, asset_src/audio/ and for binaries under Assets/RFL/Art/, in .gitattributes before the first binary; git lfs install documented; quota checked; no file over 100 MB
 - [ ] Layout: asset_src/design/ (Canva and document exports), asset_src/art/, asset_src/audio/
-- [ ] Canva design document exported in full and kept by Rafif and Budi: PDF, and PNG per character sheet at original resolution, with title, revision and export date; pushed only when it passes the list above
+- [ ] Canva design document exported in full and kept by Rafif and Budi: PDF, and PNG per character sheet at original resolution, with title, revision and export date; not pushed without Budi's written yes
 - [ ] Every document the design refers to exported and kept the same way
 - [ ] Questions 4 and 5 answered before a design file or a model that may come from a generator is pushed
 - [ ] Design document shared with named people only
 - [ ] Source files pushed where they pass the list: .blend, textures, references, audio, concept images; not only the exports
 - [ ] asset_src/manifest.csv row per pushed file, in the same PR: path, type, maker and holder as owner codes, tool and AI involvement, origin, licence, status (reference, draft, final), SHA-256, size
 - [ ] Files kept out (generator output, unclear licence, third-party elements) are named to Budi directly; Rafif keeps them, with a second copy
-- [ ] Before the first push on any branch: no personal data, account name, local path, password or token in files or metadata
+- [ ] No personal data, account name, local path, password or token in files or metadata
 - [ ] PROVENANCE.md row per pushed file in the same commit; the copyright notice Budi gives stands beside them
 - [ ] Budi checks each asset PR against this list, opens the files from a fresh clone and compares SHA-256; only Budi merges

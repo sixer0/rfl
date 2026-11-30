@@ -16,7 +16,7 @@ Tidak ada tiket yang diikat ke hari tertentu. Yang penting semuanya terkirim min
 | C-0001 | APP-001 | Boot scene dan setting proyek | Take-over check (C-0017) |
 | C-0002 | APP-003 | Tiket fixed-point ditutup dengan bukti | C-0001 |
 | C-0004 | APP-017 | String table ID dan EN | C-0001 |
-| C-0006 | ART-012 | Model karakter utama (remodel Blender) | Mulai dari prototype; merge: open-questions 1–6 |
+| C-0006 | ART-012 | Model karakter utama (remodel Blender) | Lokal dari prototype; push: DN-013, Git LFS, export v1.2, open-questions 1–6 |
 | C-0005 | APP-016 | Port simulasi, 7.1 dan 7.3 beres | C-0002, C-0003 |
 | C-0016 | APP-036 | Kontrol dan aturan mengikuti dokumen desain | C-0005, export Canva v1.2 |
 | C-0007 | APP-032 | Input pad dan keyboard | C-0016 |
@@ -47,10 +47,10 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 
 1. Persetujuanmu atas DN-001 sampai DN-011 sudah diterima (PR 15, 30 Nov, 09:18 UTC) dan ditautkan di
    decision log. Tidak ada yang perlu ditulis lagi.
-2. Lakukan **take-over check** di `tools/ci_handoff.md` dulu (boleh sekarang), lalu mulai C-0001 setelah PR
-   catatan yang memuat persetujuanmu di-merge. Push asset menunggu DN-013: setelah
+2. Lakukan **take-over check** di `tools/ci_handoff.md` dulu (boleh sekarang), lalu C-0001. DN-001 sampai
+   DN-012 sudah berlaku. Push asset menunggu DN-013: setelah
    itu lewat PR, dan Budi mengecek di sana.
-   C-0006 boleh mulai dari prototype. C-0016 menunggu export Canva bertanggal (Game Plan v1.2) ada pada Budi.
+   C-0006 boleh dikerjakan lokal dari prototype; push model final menunggu export dan DN-013. C-0016 menunggu export Canva bertanggal (Game Plan v1.2) ada pada Budi.
    **C-0007, C-0008 dan C-0009 ikut menunggu C-0016**, jadi demo minggu ini bergantung pada export itu.
 3. Pakai branch baru dari `main`, satu branch per card. Jangan push lagi ke branch PR 7 dan PR 8.
 4. Cek author sebelum push; alamatnya harus noreply:
@@ -94,10 +94,11 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 - Nama joint persis seperti di card. Cek metadata file supaya tidak memuat nama atau path pribadi.
 
 ### C-0015 Upload desain dan asset (wajib)
-- Asset naik **lewat PR**, dan Budi mengecek di PR itu (DN-013, berlaku setelah kamu menyetujuinya dan PR-nya
-  di-merge). Sampai itu, jangan push file asset.
+- Asset naik **lewat PR**, dan Budi mengecek di PR itu (DN-013). Tulis persetujuanmu di PR 25 dengan SHA; DN-013
+  berlaku setelah PR 25 dan PR catatan yang menautkan persetujuanmu di-merge. Sampai itu, jangan push asset.
 - Repo ini **public**: branch yang di-push sudah terlihat umum sebelum Budi mengecek, dan tidak bisa ditarik.
-  Jalankan daftar di card pada setiap file **sebelum push**. Ragu berarti tidak di-push; tanya Budi.
+  Jalankan daftar di card **sendiri, bukan agent**, pada setiap file di setiap commit **sebelum push**. Ragu
+  berarti tidak di-push; tanya Budi. Dokumen desain dan export-nya tidak di-push tanpa izin tertulis Budi.
 - Hasil generator (termasuk prototype bila dibuat generator) hanya acuan dan tidak di-push (DN-009).
 - Urutan PR: `.gitattributes` (Git LFS) dulu, lalu file per folder beserta baris manifest dan PROVENANCE.
 - File yang ditahan: sebutkan ke Budi, dan simpan dua salinan.

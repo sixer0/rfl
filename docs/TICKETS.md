@@ -134,7 +134,7 @@ Window: this week (by 5 Dec 2026) · Depends: — · Done when: every asset pull
 Assignee: Budi (BUD) with C-BUD
 
 - [ ] Each asset PR checked against the ART-013 list before merge; reviewer agents check it first
-- [ ] Files that should not have been pushed: PR not merged, branch deleted, Budi told that copies may remain
+- [ ] Files that should not have been pushed: stop, tell Budi, PR not merged, secrets rotated, branch deleted; LFS objects, PR refs and copies may remain
 - [ ] Budi's answer for each file in doubt recorded
 - [ ] Copyright notice given
 
