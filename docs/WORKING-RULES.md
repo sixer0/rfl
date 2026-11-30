@@ -102,7 +102,7 @@ The project is worked by two people only, Budi and Rafif. No one else contribute
 - Where a playtest and a written value disagree, the playtest wins and the change goes
   through the CR path.
 - Every generated or bought asset gets one row in
-  `Assets/_Project/Art/Generated/PROVENANCE.md`: tool, prompt or reference image, licence,
+  `asset_src/Art/Generated/PROVENANCE.md`: tool, prompt or reference image, licence,
   rights holder. Paid AI tools ship only with commercial terms, on adult accounts, rights
   assigned to the legal holder; every track passes a Content ID check; free tiers and
   beta features never ship.

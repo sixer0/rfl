@@ -308,7 +308,7 @@ Source: first box of APP-002; DN-007
 - [ ] .github/workflows/core-tests.yml: three systems, actions pinned by commit, packages locked
 - [ ] No secret, environment, write permission or pull_request_target in any workflow
 - [ ] A failing test and a compile error each shown red once on GitHub
-- [ ] core-tests added by Budi to the required checks of protect-main
+- [x] core-tests added by Budi to the required checks of protect-main
 - [ ] No build file outside tools/core_tests can change the run; minimum test count enforced; Sim and Data build as Unity builds them
 - [ ] tools/ci_handoff.md: how to run, read results, what is not covered, what not to touch
 - [ ] Rafif repeats the red and green run and takes over day-to-day upkeep; .github/ and tools/ stay reviewed by Budi
