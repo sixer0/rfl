@@ -19,7 +19,7 @@ Assignee:
 - [ ] One hero shot reference in the page
 
 ## ART-002 · STANDARD body and skeleton
-Window: day 1–3 · Depends: ART-001 · Done when: FBX imports with one mesh, one rig, zero scale warnings; real size about 1.9 m
+Window: day 1–3 · Depends: ART-001, ART-012 · Done when: FBX imports with one mesh, one rig, zero scale warnings; real size about 1.9 m
 Assignee:
 
 - [ ] Blockout body first; refine only after the grey box passes review
@@ -121,3 +121,18 @@ Source: Rafif's local project, not pushed, `RFL_ARN_LeagueRing`
 - [ ] Budi decides: keep, defer or drop
 - [ ] Grey-box stand-in, or replacement for ART-006 through a CR
 - [ ] Licence checked and PROVENANCE.md row per file (DOC-007)
+
+# New this week (30 Nov – 5 Dec 2026)
+
+## ART-012 · Main character model v0
+Window: 2–3 Dec 2026 · Depends: — · Done when: the STANDARD prefab imports with zero errors and zero scale warnings, all named joints turn freely, and its PROVENANCE.md row is complete
+Assignee: Rafif (RAF)
+Source: made by Rafif in Blender or from Unity primitives (DN-009); original design
+
+- [ ] Blockout robot: head, torso, two arms, legs as separate rigid pieces
+- [ ] Joints: hips, spine, head, and shoulder, elbow, hand, thigh, knee, foot on both sides
+- [ ] Height per the answer in open-questions.md; pivot at foot base, import scale 1, forward +Z
+- [ ] Hero livery and sparring-unit livery as two materials on the same body
+- [ ] Front and back, left and right read apart at the training camera distance
+- [ ] Prefab at Assets/RFL/Art/Robots/; every file 10 MB or smaller; no generator output
+- [ ] PROVENANCE.md row per file in the same commit
