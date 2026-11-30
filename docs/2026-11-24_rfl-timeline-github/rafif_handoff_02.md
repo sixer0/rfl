@@ -84,12 +84,15 @@ terlihat meleset. DOC-008 (C-0014) pindah ke minggu depan.
   remodel dijiplak langsung dari mesh hasil generator, dan tunggu jawaban open-questions 5.
 - Jangan mengambil aset dari repo `swarm`; repo itu hanya pembanding.
 - Nama joint persis seperti di card. Cek metadata file supaya tidak memuat nama atau path pribadi.
-- Hapus baris "no binaries ship yet" di `.gitattributes` hanya lewat card ini, setelah DN-009 disetujui.
 
 ### C-0015 Upload desain dan asset (wajib)
 - Tidak boleh ada desain atau asset yang hanya ada di Canva atau di komputer pribadi.
 - Mulai dari manifest hari ini: file, pembuat, tool, asal, lisensi, status, ukuran, SHA-256.
-- Tunggu DN-010 sebelum upload. **Jangan upload ke repo `rfl`:** repo ini public.
+- Tempatnya repo `rfl`, folder `asset_src/`, lewat Git LFS (DN-010). Repo ini **public**: file yang sudah
+  di-push tidak bisa ditarik kembali. Push hanya file yang barisnya sudah ditandai `publish` oleh Budi.
+- Lisensi belum jelas, hasil generator, atau elemen stock/template: tandai `blocked`, jangan commit,
+  serahkan langsung ke Budi.
+- Urutan PR: `.gitattributes` dan manifest dulu, lalu file per folder.
 - Export Canva lengkap (PDF dan PNG per lembar karakter), ditambah file sumber `.blend` dan tekstur.
 - Ubah izin link Canva dari edit menjadi lihat saja.
 - Setelah itu, pekerjaan baru di-upload di hari kerja yang sama.

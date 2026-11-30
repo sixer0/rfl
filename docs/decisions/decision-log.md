@@ -9,13 +9,14 @@ their comment in the Status line themselves, in the PR that closes C-0011.
 
 ```text
 DN-010 | 2026-11-30 | decider: BUD
-All designs and asset sources are stored by the project, in a private repository with Git LFS.
-Options: private repository vs this public repository vs a folder on Budi's computer only.
-Evidence: Budi asked that nothing exists only in Canva or on a personal computer; this repository
-is public; generator licences are open (DN-009); the intake note counts 1.4 GB of sources.
-Choice: private repository for sources, design exports and blocked files, with Rafif as writer;
-only cleared, shippable files enter this repository. Budi creates it and keeps a second copy.
-Revisit: when every licence is cleared, or storage passes the Git LFS quota.
+Designs and asset sources are stored in this public repository, under asset_src/, with Git LFS.
+Options: this public repository vs a private repository vs a folder on Budi's computer only.
+Evidence: nothing may exist only in Canva or on one computer. Files pushed here are public for
+good, even if deleted later; some generator licences are open (intake note, decision 4).
+Choice: this repository, file by file after Budi marks the manifest row publish. Blocked files
+(unclear licence, uncleared generator output, third-party elements) are never pushed; Rafif hands
+them to Budi, who keeps two copies. C-BUD recommended a private repository.
+Revisit: when a blocked licence is cleared, or storage passes the Git LFS quota.
 Status: proposed
 
 DN-009 | 2026-11-30 | decider: BUD
@@ -24,9 +25,9 @@ of this training slice is a Blender remodel.
 Options: Blender remodel from the design document vs shipping generated meshes vs buying now.
 Evidence: Budi named both sources; intake-note decision 4 on generator licences is open; lever
 L2 buys robot art; .gitattributes holds binaries back until a decision.
-Choice: Blender remodel, files up to 10 MB without Git LFS. Generated meshes and textures are
+Choice: Blender remodel; shipped files up to 10 MB each, through Git LFS (DN-010). Generated meshes and textures are
 reference only. ART-002 and lever L2 stay until Budi decides otherwise. Design pages are cited
-by title and revision; the document is not copied into this public repository.
+by title and revision; their exports enter this repository only as DN-010 allows.
 Revisit: when the final body is chosen for ART-002, or a file would exceed 10 MB.
 Status: proposed
 
