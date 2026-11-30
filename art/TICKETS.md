@@ -125,11 +125,11 @@ Source: Rafif's local project, not pushed, `RFL_ARN_LeagueRing`
 # New this week (30 Nov – 5 Dec 2026)
 
 ## ART-012 · Main character model
-Window: 1–3 Dec 2026 · Depends: ART-013 · Done when: the STANDARD prefab imports with zero errors and zero scale warnings, every joint of the list turns freely, the model matches the views Budi names in open-questions.md, and its PROVENANCE.md row is complete
+Window: 2–3 Dec 2026 · Depends: ART-013 · Done when: the STANDARD prefab imports with zero errors and zero scale warnings, every joint of the list turns freely, the model matches the views Budi names in open-questions.md, and its PROVENANCE.md row is complete
 Assignee: Rafif (RAF)
 Source: the Canva design document of open question 4 (look and proportions); final remodel in Blender by RAF + AI-RAF (DN-009); existing work as listed by ART-013
 
-- [ ] Questions 1 to 7 answered by Budi before any model file is pushed; a mesh traced, retopologised or baked from generator output is not pushed until its licence is approved in writing
+- [ ] Questions 1 to 6 answered by Budi before the final model is pushed; a mesh traced, retopologised or baked from generator output is not pushed to this repository until its licence is approved in writing
 - [ ] Final mesh remodelled in Blender from the design document; generator output is reference only and no generated mesh or texture is shipped
 - [ ] Joints: Hips, Spine, Head, and Left/Right UpperArm, LowerArm, Hand, UpperLeg, LowerLeg, Foot
 - [ ] Height per the answer in open-questions.md; pivot at foot base, import scale 1, forward +Z
@@ -150,9 +150,9 @@ Source: Budi's instruction of 30 Nov 2026; storage in this repository per DN-010
 - [ ] Canva design document exported in full: PDF, and PNG per character sheet at original resolution, with title, revision and export date
 - [ ] Every document the design refers to exported too: Game Architecture doc, Demo Robots sheet as CSV
 - [ ] Source files uploaded: .blend, textures, references, audio, concept images; not only the exports
-- [ ] Manifest row per file: path, type, maker, tool and AI involvement, origin, licence, holder, status (reference, draft, final), SHA-256, size
+- [ ] Manifest row per file: path, type, maker and holder as owner codes, tool and AI involvement, origin, licence, status (reference, draft, final), SHA-256, size
 - [ ] Files with unclear licence, generator output not cleared, or third-party elements are marked blocked: never committed, handed to Budi directly, kept by Budi in two copies
 - [ ] No personal data, account name, local path, password or token in files or metadata
 - [ ] Published files get a PROVENANCE.md row; the copyright notice Budi gives stands beside them
 - [ ] Budi opens the files from a fresh clone, and the blocked ones from Budi's copy, and compares SHA-256
-- [ ] Standing rule: new or changed design and asset work is committed on a branch, or handed over if blocked, the same working day
+- [ ] Same-day rule for new and changed work added to WORKING-RULES through its own CR by Budi, or recorded as refused

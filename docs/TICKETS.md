@@ -91,6 +91,7 @@ character with pad or keyboard, hit a dummy, return to the menu.
 | Wed 2 Dec | Local test entry script | APP-031 | RAF + AI-RAF |
 | Wed 2 Dec | All designs and assets uploaded, with manifest | ART-013 | RAF + AI-RAF |
 | Wed 2 Dec | String tables, ID and EN | APP-017 | RAF + AI-RAF |
+| Wed 2 Dec | Manifest rows marked publish or blocked; uploaded files opened and hashes compared | ART-013 | BUD |
 | Thu 3 Dec | Main character model, Blender remodel | ART-012 | RAF + AI-RAF |
 | Thu 3 Dec | Simulation port, 7.1 and 7.3 fixed | APP-016 | RAF + AI-RAF |
 | Fri 4 Dec | Player input | APP-032 | RAF + AI-RAF |
