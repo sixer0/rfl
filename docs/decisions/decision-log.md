@@ -6,10 +6,10 @@ Newest on top. DN-001 to DN-011 were drafted by C-BUD on 2026-11-30. How an acce
   and the commit of the text then in main. It takes effect when Budi merges that change (DN-012).
 - **Rafif** writes on the PR the entry names (PR 15 for DN-001 to DN-011) in Rafif's own words, naming the DN and the commit. A comment on
   an earlier commit does not count when that entry changed. No agent writes it for Rafif.
-- An entry with two deciders is in force only when both lines are there (one exception: DN-013, departure 9). An unanswered item stays open.
+- An entry with two deciders is in force only when both lines are there. An unanswered item stays open.
 
 ```text
-DN-013 | 2026-11-30 | decider: BUD and RAF (replaces parts of DN-010 and DN-012, named below)
+DN-013 | 2026-11-30 | decider: BUD (directive as repository admin; replaces parts of DN-010 and DN-012, named below)
 Rafif brings assets in through pull requests; Budi checks them there. No publish mark before the push.
 Options (written by C-BUD afterwards, not shown in a picker): publish mark before any push vs check in the PR.
 Evidence: Budi in the session, 30 Nov, free text: "rafif jika menaikkan asset tetap lewaty jalur PR dan saya
@@ -27,12 +27,10 @@ by Rafif in two copies; asset_src/manifest.csv has a row per pushed file. In DN-
 "only as (b) allows". For ART-012, (c) replaces the second sentence of
 the answer to open question 7. In DN-012, "publish marks" falls away; merges stay Budi's alone. Everything else in
 DN-010 stays. C-BUD noted that a pushed branch is public before the check, and recommended a private repository.
-Revisit: if a file is pushed that fails the list, or the repository becomes private. If RAF rejects this entry,
-the card texts of b4ab705 return.
-Status: BUD accepted 2026-11-30; the commit of the text Budi and Rafif spoke about is not recorded, Budi's merge
-decides on this text. Budi in the session: "DN 13 sudah saya dan rafif setujui langsung jadi langsung
-apply saja". RAF: agreement reported by Budi; no words of Rafif are on GitHub when this is written, and which
-text Rafif read is not recorded. In force when Budi merges this line (departure 9). Until then DN-010 holds.
+Revisit: if a file is pushed that fails the list, or the repository becomes private.
+Status: BUD, 2026-11-30, in the session: "atau anggap DN 013 sebagai arahan langsung dari saya. tidak perlu
+persetujuan rafif, karena ini aturan saya sebagai admin". In force when Budi merges this line; until then
+DN-010 holds. Rafif's acceptance is not part of this entry (departure 9).
 
 DN-012 | 2026-11-30 | decider: BUD (replaces the confirmation sentence of DN-005, for Budi only)
 Budi's decisions and review confirmations are taken by option picker and recorded by C-BUD.

@@ -94,9 +94,9 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 - Nama joint persis seperti di card. Cek metadata file supaya tidak memuat nama atau path pribadi.
 
 ### C-0015 Upload desain dan asset (wajib)
-- Asset naik **lewat PR**, dan Budi mengecek di PR itu (DN-013). DN-013
-  berlaku setelah PR 25 di-merge; sampai itu jangan push asset. Budi menyatakan kamu sudah setuju langsung.
-  Diam tidak dihitung setuju: sebelum push asset pertama, baca DN-013 dan tulis satu baris di PR 25.
+- Asset naik **lewat PR**, dan Budi mengecek di PR itu (DN-013, arahan Budi
+  sebagai admin, berlaku setelah PR 25 di-merge; sampai itu jangan push asset). Baca DN-013 sebelum push pertama.
+  Karyamu tetap milikmu (DN-010): kalau ada file yang tidak ingin kamu publikasikan, jangan push dan beri tahu Budi.
 - Repo ini **public**: branch yang di-push sudah terlihat umum sebelum Budi mengecek, dan tidak bisa ditarik.
   Jalankan daftar di card **sendiri, bukan agent**, pada setiap file di setiap commit **sebelum push**. Ragu
   berarti tidak di-push; tanya Budi. Dokumen desain dan export-nya tidak di-push tanpa izin tertulis Budi.
