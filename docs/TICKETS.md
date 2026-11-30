@@ -65,3 +65,14 @@ Assignee:
 - [ ] Assets/_Project/Art/Generated/PROVENANCE.md created
 - [ ] Row per file: tool, prompt or reference, licence, rights holder
 - [ ] Licence filled for every shipped item
+
+# Ticket for work found in Rafif's PRs (added 2026-11-30)
+
+## DOC-008 · Project Fighter intake note
+Window: to be set by Budi · Depends: — · Done when: note in main and its five decisions answered
+Assignee: Rafif (RAF)
+Source: PR 3, landed in main as PR 9 (`2788be3`)
+
+- [x] Note in the mission folder
+- [ ] Corrections 3.2 to 3.6 applied
+- [ ] Budi answers decisions 1 to 5; answers recorded in decision-log.md

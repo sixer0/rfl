@@ -159,3 +159,164 @@ Assignee:
 - [ ] Smoke test: boot → training → full match → quit, zero errors in Player.log
 - [ ] Evidence pack docs/reports/gate-MVP.md with counts and captures
 - [ ] Review ends in pass, pass with conditions, fix list or stop
+
+# Tickets for work found in Rafif's PRs (added 2026-11-30)
+
+Work built in PRs 7 and 8 that no ticket named. The code exists on Rafif's branches and is
+not in main. Boxes stay empty until reviewed code lands. `Source` says where the code is;
+finding numbers (7.1, 8.3 ...) refer to
+`docs/2026-11-24_rfl-timeline-github/rafif_review_handoff.md`.
+
+# Rework for the MVP
+
+## APP-016 · Baseline fight-simulation port
+Window: to be set by Budi · Depends: APP-003, APP-006 (input frame) · Done when: trade and time-out dash regression tests pass with every ported test; missing mechanics and differing values are listed against APP-005 to APP-009
+Assignee: Rafif (RAF)
+Source: PR 7, commit `8beff27`, `Assets/RFL/Sim/`, `StarterMoves.cs`, `StarterTypes.cs`
+
+- [ ] Budi and Rafif decide in writing whether tuning values may stay in C# until APP-005 (SDLC rules 14, 18; finding 7.5)
+- [ ] 7.1: simultaneous jabs both deal their damage; regression test
+- [ ] 7.3: a dash asked for on the time-out tick does not repeat in RoundOver; regression test
+- [ ] 7.4: stun-frame convention decided and documented; advantage test per starter move
+- [ ] Determinism test uses the full input set over one full round, with a golden hash (7.7)
+- [ ] Jump, crouch, walk, dash and wake-up listed in the card as carried behaviour
+- [ ] List of what is absent: parry, sidestep, chord, throw, submission, per-part pools, groggy immunity (7.2)
+
+## APP-017 · String-table importer and localization runtime
+Window: to be set by Budi · Depends: APP-001 · Done when: importer rejects every bad fixture; language switches at runtime; 0 missing keys in ID and EN
+Assignee: Rafif (RAF)
+Source: PR 8, commit `02e5c9c`, `CsvTable`, `StringRow`, `StringTableImporter`, `Loc`, `LocLabel`, `Localization/`, `AddressableAssetsData/`
+
+- [ ] Import ui_strings.csv into the ID and EN tables; copy itself stays in STO-007
+- [ ] CSV tests: quotes, commas, CRLF, BOM, unterminated quote
+- [ ] Reject a row whose {n} placeholders differ between ID and EN
+- [ ] Missing key warns once, not every frame
+- [ ] Addressables listed as a direct package; only resolvable entries in EditorBuildSettings
+
+## APP-018 · Profile store and settings service
+Window: to be set by Budi · Depends: APP-001, APP-017 · Done when: profile tests pass, including newer schema, out-of-range values and failed save
+Assignee: Rafif (RAF)
+Source: PR 8, commit `02e5c9c`, `Game/Profile/`
+
+- [ ] Atomic save, corrupt file kept as .bad
+- [ ] 8.7: a newer schema is never downgraded or overwritten
+- [ ] 8.8: a failed save does not leave the menu stuck
+- [ ] Volume and resolution values clamped on load
+- [ ] No write outside Application.persistentDataPath
+
+## APP-019 · Scene builder tool
+Window: to be set by Budi · Depends: APP-001 · Done when: running it twice leaves no diff and loses no unsaved or committed scene edit
+Assignee: Rafif (RAF)
+Source: PR 8, commit `02e5c9c`, `Editor/ProjectSetup.cs`, `Menu.unity`, `GreyBox.unity`
+
+- [ ] 8.9: offer to save open scenes before NewScene
+- [ ] 8.9: remove the unconditional template deletes
+- [ ] 8.9: keep bundleVersion and app identifier when already set
+- [ ] Generated scenes contain no reference to art that is not in the repository
+
+## APP-020 · Grey-box match view
+Window: to be set by Budi · Depends: APP-006, APP-016 · Done when: one full match plays in capsules from simulation state only; two runs with the same inputs give equal hashes
+Assignee: Rafif (RAF)
+Source: PR 8, commit `02e5c9c`, `GreyBoxController`, `RobotView`, `MatchRequest`, `GameServices`
+
+- [ ] 60 Hz accumulator drives Simulation.Tick; view never writes MatchState
+- [ ] Capsule robots, placeholder ring, follow camera
+- [ ] Unused art-prefab path removed from RobotView
+- [ ] PlayMode walk test counts ticks, not real time
+- [ ] Pause on controller disconnect
+
+## APP-021 · Corner-break choice
+Window: to be set by Budi · Depends: APP-009, APP-020 · Done when: a match with a corner break replays to the same hash from seed and recorded inputs
+Assignee: Rafif (RAF)
+Source: PR 8, commit `02e5c9c`, `CornerBreak.uxml`, `GreyBoxController` corner-break code
+
+- [ ] 8.6: choice travels in the input stream or MatchState
+- [ ] 8.6: countdown runs on ticks and its length is tuning data
+- [ ] Both sides have a defined choice rule
+- [ ] Screen text in ID and EN through STO-007
+
+## APP-022 · Results screen and rematch flow
+Window: to be set by Budi · Depends: APP-009, APP-011, APP-020 · Done when: match end shows winner and score; rematch and main menu both work on pad and keyboard
+Assignee: Rafif (RAF)
+Source: PR 8, commit `02e5c9c`, `Results.uxml`, `GreyBoxController` results code
+
+- [ ] Winner and round score
+- [ ] Rematch and main menu; no robot select in the MVP
+- [ ] PlayMode test covers both exits
+
+# Held: built, but not approved for the MVP
+
+A ticket here records work that exists. It is not approval: no card, no merge until Budi
+decides. Yes means the decision goes to `decision-log.md`, a scope change goes through a
+CR; no means the ticket is closed and the code dropped. Assignee stays blank until then.
+
+## APP-023 · Audio and display settings tabs
+Window: held · Depends: APP-011, APP-018, Budi decision · Done when: every option applies, persists and has ID and EN text
+Assignee:
+Source: PR 8, commit `02e5c9c`, `SettingsScreen`, `SettingsTab`
+
+- [ ] Budi decides: keep, defer or drop
+- [ ] Four volume sliders
+- [ ] Window mode, resolution and VSync; VSync default follows CODING-STANDARD
+
+## APP-024 · Screenshot runner and debug hooks
+Window: held · Depends: APP-020, Budi decision · Done when: a release build contains neither the runner nor the DevSet hooks
+Assignee:
+Source: PR 8, commit `02e5c9c`, `ShotRunner.cs`, `DevSet*` in `GreyBoxController`
+
+- [ ] Budi decides: keep, defer or drop
+- [ ] 8.3: own assembly limited to editor and development builds
+- [ ] 8.5: DevSet hooks compiled out of release builds
+- [ ] A step that times out fails the run
+
+## APP-025 · Player build script
+Window: held · Depends: APP-002, Budi decision · Done when: both targets build headless and a failed build exits non-zero
+Assignee:
+Source: PR 8, commit `02e5c9c`, `Editor/BuildScript.cs`
+
+- [ ] Budi decides: keep, defer or drop
+- [ ] Windows and macOS targets, Addressables built first
+- [ ] IL2CPP set for Windows; CI use stays in APP-002 and APP-015
+
+## APP-026 · Versus: player against player
+Window: held · Depends: APP-021, MVP review, Budi decision · Done when: two devices finish a match
+Assignee:
+Source: PR 8, commit `02e5c9c`, `VersusScreen`, P2 join in `RobotSelectScreen`
+
+- [ ] Budi decides: keep, defer or drop
+- [ ] Until approved, APP-011 ships the visible Versus stub
+- [ ] Both sides choose at the corner break
+
+## APP-027 · Versus CPU and difficulty screen
+Window: held · Depends: APP-006, MVP review, Budi decision · Done when: each level behaves as its on-screen description says
+Assignee:
+Source: PR 8, commit `02e5c9c`, `DifficultyScreen`, `CpuLevel`
+
+- [ ] Budi decides: keep, defer or drop
+- [ ] CPU behaviour does not exist yet: today it returns no input
+- [ ] 8.2: no difficulty text ships before the behaviour it describes
+
+## APP-028 · Robot select and POWER, SPEED types
+Window: held · Depends: STO-005, MVP review, Budi decision · Done when: each selectable type plays from imported data
+Assignee:
+Source: PR 7, commit `8beff27` and PR 8, commit `02e5c9c`, `RobotSelectScreen`, `StarterTypes`
+
+- [ ] Budi decides: keep, defer or drop
+- [ ] Until approved, one robot in a mirror match
+- [ ] POWER and SPEED rows stored marked future (STO-005)
+
+## APP-029 · Versus intro sequence
+Window: held · Depends: APP-020, Budi decision · Done when: intro plays once, can be skipped, and does not replay on training reset
+Assignee:
+Source: PR 8, commit `02e5c9c`, `Intro.uxml`, intro code in `GreyBoxController`
+
+- [ ] Budi decides: keep, defer or drop
+- [ ] Training instant reset (APP-010) skips it
+
+## APP-030 · Art import tool
+Window: held · Depends: ART-010, ART-011, Budi decision · Done when: re-import of an approved asset gives no diff
+Assignee:
+Source: Rafif's local project, `Editor/ArtImport.cs`, not pushed
+
+- [ ] Budi decides: keep, defer or drop
+- [ ] Waits for the art licence and Git LFS decision

@@ -96,3 +96,28 @@ Assignee:
 
 Deferred after the MVP review: extra liveries, store capsules and screenshots, trailer
 stills, extra arenas.
+
+# Held: art found in Rafif's intake note (added 2026-11-30)
+
+Built locally and not pushed (intake note, decision 4). These tickets record the work and
+do not approve it. The STANDARD body stays under ART-002. Nothing enters the repository
+before the licence and Git LFS decision.
+
+## ART-010 · POWER and SPEED robot bodies
+Window: held · Depends: ART-002, APP-028, Budi decision · Done when: licence approved in writing and both bodies meet the ART-002 checks
+Assignee:
+Source: Rafif's local project, not pushed
+
+- [ ] Budi decides: keep, defer or drop
+- [ ] Licence terms of the generator checked against the sale territories
+- [ ] PROVENANCE.md row per file (DOC-007)
+- [ ] Shared skeleton with STANDARD
+
+## ART-011 · League ring
+Window: held · Depends: Budi decision · Done when: licence approved in writing; role against ART-006 stated
+Assignee:
+Source: Rafif's local project, not pushed, `RFL_ARN_LeagueRing`
+
+- [ ] Budi decides: keep, defer or drop
+- [ ] Grey-box stand-in, or replacement for ART-006 through a CR
+- [ ] Licence checked and PROVENANCE.md row per file (DOC-007)
