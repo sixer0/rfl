@@ -89,6 +89,7 @@ character with pad or keyboard, hit a dummy, return to the menu.
 | Tue 1 Dec | Boot scene and project settings | APP-001 | RAF + AI-RAF |
 | Tue 1 Dec | Fixed-point ticket closed with evidence | APP-003 | RAF + AI-RAF |
 | Wed 2 Dec | Local test entry script | APP-031 | RAF + AI-RAF |
+| Wed 2 Dec | All designs and assets uploaded, with manifest | ART-013 | RAF + AI-RAF |
 | Wed 2 Dec | String tables, ID and EN | APP-017 | RAF + AI-RAF |
 | Thu 3 Dec | Main character model, Blender remodel | ART-012 | RAF + AI-RAF |
 | Thu 3 Dec | Simulation port, 7.1 and 7.3 fixed | APP-016 | RAF + AI-RAF |
@@ -98,7 +99,7 @@ character with pad or keyboard, hit a dummy, return to the menu.
 | Sat 5 Dec | Two-person capacity replan | DOC-011 | BUD + C-BUD |
 | Sat 5 Dec | Week review | DOC-012 | BUD + C-BUD |
 
-Asset work has run in parallel since last week, so ART-012 does not wait for the code. The
+Asset work has run in parallel since last week, so ART-012 waits for the upload of ART-013, not for the code. The
 dates are proposals; the code chain APP-016, APP-032, APP-034, APP-033 sets the pace. Hours and rest days follow
 WORKING-RULES. If time runs short: first simpler surface detail, then fewer poses, then the
 whole of APP-033 moves to the next week. Regression tests, provenance and review are never cut.
@@ -115,11 +116,12 @@ Source: Rafif's review of commit `9f17d78`
 - [ ] Seat wording, RSK-03 response and README team summary match the roles
 
 ## DOC-010 · Decisions and cards for the week
-Window: 30 Nov 2026 · Depends: — · Done when: DN-001 to DN-009 accepted or rejected in writing; cards C-0001 to C-0014 exist; every open question of the week answered
+Window: 30 Nov 2026 · Depends: — · Done when: DN-001 to DN-010 accepted or rejected in writing; cards C-0001 to C-0015 exist; every open question of the week answered
 Assignee: Budi (BUD) with C-BUD
 
-- [ ] DN-001 to DN-009 decided by Budi; DN-001, DN-002, DN-003, DN-007 and DN-008 also by Rafif
-- [ ] Cards C-0001 to C-0014 under docs/cards/
+- [ ] DN-001 to DN-010 decided by Budi; DN-001, DN-002, DN-003, DN-007 and DN-008 also by Rafif
+- [ ] Cards C-0001 to C-0015 under docs/cards/
+- [ ] CR-01 and CR-02 decided by Budi in writing
 - [ ] decision-log.md and open-questions.md under docs/decisions/
 
 ## DOC-011 · Two-person capacity replan

@@ -125,11 +125,11 @@ Source: Rafif's local project, not pushed, `RFL_ARN_LeagueRing`
 # New this week (30 Nov – 5 Dec 2026)
 
 ## ART-012 · Main character model
-Window: 1–3 Dec 2026 · Depends: — · Done when: the STANDARD prefab imports with zero errors and zero scale warnings, every joint of the list turns freely, the model matches the design document's approved views, and its PROVENANCE.md row is complete
+Window: 1–3 Dec 2026 · Depends: ART-013 · Done when: the STANDARD prefab imports with zero errors and zero scale warnings, every joint of the list turns freely, the model matches the views Budi names in open-questions.md, and its PROVENANCE.md row is complete
 Assignee: Rafif (RAF)
-Source: the team's Canva design document (look and proportions); final remodel in Blender by RAF + AI-RAF; asset work already in progress since last week (DN-009)
+Source: the Canva design document of open question 4 (look and proportions); final remodel in Blender by RAF + AI-RAF (DN-009); existing work as listed by ART-013
 
-- [ ] State of the existing work listed: file, tool, origin, done or not done
+- [ ] Questions 1 to 7 answered by Budi before any model file is pushed; a mesh traced, retopologised or baked from generator output is not pushed until its licence is approved in writing
 - [ ] Final mesh remodelled in Blender from the design document; generator output is reference only and no generated mesh or texture is shipped
 - [ ] Joints: Hips, Spine, Head, and Left/Right UpperArm, LowerArm, Hand, UpperLeg, LowerLeg, Foot
 - [ ] Height per the answer in open-questions.md; pivot at foot base, import scale 1, forward +Z
@@ -138,3 +138,18 @@ Source: the team's Canva design document (look and proportions); final remodel i
 - [ ] Prefab at Assets/RFL/Art/Robots/; every file 10 MB or smaller; sizes quoted in the PR
 - [ ] PROVENANCE.md row per file in the same commit: tool, AI involvement, design-document revision, licence, holder
 - [ ] No personal name, address or local path in file metadata or captures
+
+## ART-013 · Mandatory upload of designs and assets
+Window: 30 Nov – 2 Dec 2026 · Depends: — · Done when: every design and asset made so far is in the project storage with a manifest row, Budi has opened each listed file from there, and nothing exists only in Canva or on a personal computer
+Assignee: Rafif (RAF)
+Source: Budi's instruction of 30 Nov 2026; storage place per DN-010
+
+- [ ] DN-010 decided: where the files go. Until then only the manifest is written, nothing is uploaded
+- [ ] Canva design document exported in full: PDF, and PNG per character sheet at original resolution, with title, revision and export date
+- [ ] Every document the design refers to exported too: Game Architecture doc, Demo Robots sheet as CSV
+- [ ] Source files uploaded: .blend, textures, references, audio, concept images; not only the exports
+- [ ] Manifest row per file: path, type, maker, tool and AI involvement, origin, licence, holder, status (reference, draft, final), SHA-256, size
+- [ ] Files whose licence is unclear are marked blocked in the manifest and kept out of any public place
+- [ ] No personal data, account name, local path, password or token in files or metadata
+- [ ] Budi opens the files from the storage on another computer and compares SHA-256
+- [ ] Standing rule: new or changed design and asset work is uploaded the same working day
