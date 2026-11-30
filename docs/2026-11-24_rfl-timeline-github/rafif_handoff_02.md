@@ -13,7 +13,7 @@ Tidak ada tiket yang diikat ke hari tertentu. Yang penting semuanya terkirim min
 | Card | Tiket | Hasil | Menunggu |
 |---|---|---|---|
 | C-0015 | ART-013 | **Wajib:** semua desain dan asset di-upload, dengan manifest | DN-010, tanda publish dari Budi |
-| C-0001 | APP-001 | Boot scene dan setting proyek | CI dari Budi (C-0017) |
+| C-0001 | APP-001 | Boot scene dan setting proyek | `core-tests` jadi check wajib (C-0017) |
 | C-0002 | APP-003 | Tiket fixed-point ditutup dengan bukti | C-0001 |
 | C-0004 | APP-017 | String table ID dan EN | C-0001 |
 | C-0006 | ART-012 | Model karakter utama (remodel Blender) | Upload C-0015 dan open-questions 1–6 |
@@ -61,7 +61,6 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 ### C-0001 Boot scene
 - `Boot.unity`: Main Camera dan Directional Light, build scene 0, commit `.meta`.
 - `vSyncCount: 1` di level PC. `* text=auto` di baris pertama `.gitattributes`.
-- Sebelum `run-tests.sh` ada, kutip run EditMode langsung dari Unity beserta versinya (DN-007).
 
 ### C-0002 Fixed-point
 - Tidak ada kode baru. Cocokkan setiap box dengan kode dan test di `main`, lalu kutip buktinya.
@@ -69,7 +68,8 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 ### C-0003 dan C-0017 Pipeline CI (dikerjakan Budi dan C-BUD, lalu diserahkan ke kamu)
 - Petunjuk pakai ada di `tools/ci_handoff.md` setelah PR-nya di-merge.
 - Kamu mengulang satu run merah dan satu run hijau, lalu memegang pemakaian harian.
-- Perubahan di `.github/` dan `tools/` tetap direview Budi.
+- Tidak ada secret atau lisensi Unity di CI. Test simulasi dan data jalan dengan .NET tanpa Unity.
+- Pasang .NET SDK 10 atau lebih baru di Mac. Perubahan di `.github/` dan `tools/` tetap direview Budi.
 
 ### C-0004 String table
 - Daftar file ada di baris Source tiket. Inline `LocDir`, dan jangan bawa `ProjectSetup` atau `Glyphs`.
@@ -127,12 +127,13 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 - Output test beserta jumlahnya, versi Unity, watchdog dan csharpier.
 - Agent dan model yang dipakai, serta apa yang belum diverifikasi.
 - Verdict review disiapkan agent reviewer terpisah, lalu dikonfirmasi Budi (DN-005).
-- Check `unity-linux` hijau, ditambah run Mac lewat `tools/run-tests.sh` (DN-007). Windows belum dicek CI.
+- Check `core-tests` hijau di Linux, Mac dan Windows. Kalau menyentuh kode Unity, tambah run Mac
+  `tools/run-tests.sh --editmode` (dan `--playmode`) di Unity 6000.3.28f1 (DN-007).
 
 ## 6. Berhenti dan tulis di open-questions.md kalau
 
 - Manual tidak menjawab atau saling bertentangan.
-- Perlu menyentuh file di luar card, atau mengubah `InputFrame`.
+- Perlu menyentuh file di luar card, atau mengubah `InputFrame` (perlu DN baru, termasuk untuk C-0016).
 - Test baru hanya lulus dengan mengubah nilai tuning, atau test lama selain rope-stun 7.4.
 - Ada aset yang asal atau lisensinya tidak jelas.
 

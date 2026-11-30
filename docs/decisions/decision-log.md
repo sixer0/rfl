@@ -8,18 +8,18 @@ entry is accepted; a rejected entry is removed or rewritten first. Deciders put 
 their comment in the Status line themselves, in the PR that closes C-0011.
 
 ```text
-DN-011 | 2026-11-30 | decider: BUD and RAF (changes what SDLC rules 6 to 8 point at)
+DN-011 | 2026-11-30 | decider: BUD and RAF (exception to SDLC rules 7 and 8; their text follows in a later CR)
 The Canva design document is the main source of truth for game design, look and controls.
 Options: design document vs production manual and tickets as first source.
 Evidence: Budi's instruction of 30 Nov; the document and the tickets differ (open question 7).
 Choice: the design document wins over the manual and the tickets on game design, look and controls. It
 counts only as an exported, dated revision named by Budi, not as the live link. Process rules,
-engineering standards and determinism stay with the repository documents. Unity stays 6000.3.28f1: the document names two versions.
+engineering standards and determinism stay with the repository documents. Unity stays 6000.3.28f1.
 Where the document contradicts itself or is silent: open-questions.md.
 Revisit: at each new exported revision.
 Status: proposed
 
-DN-010 | 2026-11-30 | decider: BUD and RAF (for RAF's own work)
+DN-010 | 2026-11-30 | decider: BUD and RAF (RAF for RAF's own work; BUD and RAF for the exception, C-0015 only, to one PR per card and all boxes ticked)
 Designs and asset sources are stored in this public repository, under asset_src/, with Git LFS.
 Options: this public repository vs a private repository vs a folder on Budi's computer only.
 Evidence: nothing may exist only in Canva or on one computer. Files pushed here are public for
@@ -55,16 +55,18 @@ Choice: read the PDF; quote chapter and page in the PR. An unclear value goes to
 Revisit: when docs/manual/ lands.
 Status: proposed
 
-DN-007 | 2026-11-30 | decider: BUD and RAF (waiver of SDLC rule 11)
-Budi's side builds the CI pipeline first and hands it to Rafif; a narrow waiver covers the gap.
-Options: interim waiver for every card vs build the Linux pipeline first.
-Evidence: no Unity job exists; rule 11 read strictly blocks every merge, the pipeline included.
-Choice: pipeline first (APP-031, APP-035, by BUD + C-BUD, then handed to RAF). Until unity-linux is a
-required check, only the documents of PRs 13 to 16 and the pipeline itself may merge, the pipeline with a
-quoted Mac run. After that every code card needs unity-linux green plus a Mac run through
-tools/run-tests.sh. Waived until APP-002 lands: Windows and hosted Mac jobs. Rule 12 is not waived; no
-gate or release passes on this waiver. Runner on a personal PC: not used while the repository is public.
-Revisit: ends on 11 Dec 2026 or when APP-002 lands, whichever is first.
+DN-007 | 2026-11-30 | decider: BUD and RAF (waiver of SDLC rule 11 and, for the pipeline PR, of two GIT-WORKFLOW rules)
+Budi's side builds a CI pipeline without secrets first and hands it to Rafif; a narrow waiver covers the gap.
+Options: waiver for every card; Unity in CI with licence secrets; engine-free tests without secrets.
+Evidence: RFL.Sim and RFL.Data do not reference Unity, and their tests run with .NET on Linux, Mac and
+Windows. Both reviewers found that Unity in CI would run pull-request code beside the licence secrets.
+Choice: engine-free tests (APP-031, APP-035, by BUD + C-BUD, then handed to RAF). Until core-tests is a required
+check, only documents, the asset manifest and the pipeline may merge. After that every code card needs
+core-tests green, plus a Mac run of the Unity suites on 6000.3.28f1 when it touches Unity code. Waived until
+APP-002 lands: Unity jobs in CI. Rule 12 is not waived; no gate or release passes on this waiver. No licence
+secret and no self-hosted runner while the repository is public. The pipeline PR may carry C-0003 and
+C-0017 together and merge with the boxes open that only GitHub, Budi or Rafif can close afterwards.
+Revisit: ends on 11 Dec 2026 or when APP-002 lands; Budi and Rafif decide the Unity route before that date.
 Status: proposed
 
 DN-006 | 2026-11-30 | decider: BUD
