@@ -40,8 +40,48 @@ if [ "$mode" = core ]; then
         echo "$stray"
         exit 1
     fi
-    minimum=$(tr -d ' \r\n' < tools/core_tests/minimum_tests.txt)
-    case "$minimum" in ""|*[!0-9]*) echo "FAIL: tools/core_tests/minimum_tests.txt"; exit 1 ;; esac
+    # Links first: nothing is deleted through one.
+    for dir in tools tools/core_tests tools/core_tests/sim tools/core_tests/data tools/core_tests/tests; do
+        if [ -L "$dir" ] || [ ! -d "$dir" ]; then
+            echo "FAIL core suite: $dir is a link or missing"
+            exit 1
+        fi
+    done
+    # One core run at a time: the generated folders and the result file are shared.
+    lock="$out/core.lock"
+    if ! mkdir "$lock" 2>/dev/null; then
+        echo "FAIL core suite: another run is active; if none is, delete $lock"
+        exit 1
+    fi
+    trap 'rmdir "$lock" 2>/dev/null' EXIT
+    trap 'exit 130' INT TERM
+    # Only these files may build the suite; generated folders are made fresh every time.
+    rm -rf tools/core_tests/sim/obj tools/core_tests/sim/bin tools/core_tests/data/obj \
+        tools/core_tests/data/bin tools/core_tests/tests/obj tools/core_tests/tests/bin
+    expected="tools/core_tests/.gitignore
+tools/core_tests/data/RFL.Data.csproj
+tools/core_tests/data/packages.lock.json
+tools/core_tests/nuget.config
+tools/core_tests/sim/RFL.Sim.csproj
+tools/core_tests/sim/packages.lock.json
+tools/core_tests/tests/RFL.Tests.EditMode.csproj
+tools/core_tests/tests/RepositoryRoot.cs
+tools/core_tests/tests/packages.lock.json"
+    found=$(find tools/core_tests ! -type d ! -name .DS_Store | LC_ALL=C sort)
+    if [ "$found" != "$expected" ]; then
+        echo "FAIL core suite: tools/core_tests holds other files than expected:"
+        printf '%s\n' "$expected" > "$out/core-expected.txt"
+        printf '%s\n' "$found" | diff "$out/core-expected.txt" - || true
+        exit 1
+    fi
+    links=$(find tools/core_tests -type l; find minimum_tests.txt -type l 2>/dev/null)
+    if [ -n "$links" ]; then
+        echo "FAIL core suite: links are not allowed here:"
+        echo "$links"
+        exit 1
+    fi
+    minimum=$(tr -d ' \r\n' < minimum_tests.txt)
+    case "$minimum" in ""|*[!0-9]*) echo "FAIL: minimum_tests.txt"; exit 1 ;; esac
     results="$out/core-results.trx"
     rm -f "$results"
     unset VSTestTestCaseFilter VSTestListTests

@@ -42,11 +42,15 @@ version and the commit in the PR.
   .NET types do not compile. Code inside `#if UNITY_...` is not compiled here at all.
 - A change to Sim or Data also needs `tools/run-tests.sh --editmode` on your Mac, quoted in the PR.
 - An EditMode test that needs Unity goes in `Assets/RFL/Tests/EditMode/Unity/`. No file in `tools/` changes for that.
-- `tools/core_tests/minimum_tests.txt`: the run fails below this count. Raise it when tests are added
-  (your card allows that one line); lowering it needs Budi.
-- Build files (`Directory.*`, `nuget.config`, `global.json`, `*.runsettings`) outside `tools/core_tests` fail the run.
+- `minimum_tests.txt` in the root: the run fails below this count. Raise it when tests are added (every
+  card allows that line); lowering it needs Budi.
+- Build files (`Directory.*`, `nuget.config`, `global.json`, `*.runsettings`) outside `tools/core_tests`, and any unexpected file inside it, fail the run.
+  That includes a worktree inside the checkout (use `../wt-...`) and IDE files in `tools/core_tests`.
+- One core run at a time per checkout: `watchdog.sh` beside `run-tests.sh` stops with a lock message.
 - New package: Budi's review first, then restore with a new lock file on the reviewed content.
-- A PR that touches `.github/` or `tools/` can change its own checker: its green is no evidence. Budi
+- A PR that touches `.github/` or `tools/`, or lowers `minimum_tests.txt`, can change its own checker: its
+  green is no evidence. CI also fails when the minimum drops below `main`; a wanted drop needs a DN
+  that names the PR; Budi alone then merges that PR with `core-minimum` as the only red job. Budi
   reads it and runs `main`'s version of the check on it.
 
 ## Take-over check
@@ -64,6 +68,7 @@ version and the commit in the PR.
 - add a self-hosted runner while the repository is public
 - make a missing tool pass, or run an unreviewed branch's tests on your machine
 - merge, or ask to merge, with `core-tests` red: an admin bypass does not make it green
+  (only exception: the DN for a lower minimum, above)
 
 ## Once, by Budi
 
