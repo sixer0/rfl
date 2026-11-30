@@ -42,9 +42,9 @@ version and the commit in the PR.
   .NET types do not compile. Code inside `#if UNITY_...` is not compiled here at all.
 - A change to Sim or Data also needs `tools/run-tests.sh --editmode` on your Mac, quoted in the PR.
 - An EditMode test that needs Unity goes in `Assets/RFL/Tests/EditMode/Unity/`. No file in `tools/` changes for that.
-- `tools/core_tests/minimum_tests.txt`: the run fails below this count. Raise it when tests are added
-  (your card allows that one line); lowering it needs Budi.
-- Build files (`Directory.*`, `nuget.config`, `global.json`, `*.runsettings`) outside `tools/core_tests` fail the run.
+- `minimum_tests.txt` in the root: the run fails below this count. Raise it when tests are added (every
+  card allows that line); lowering it needs Budi.
+- Build files (`Directory.*`, `nuget.config`, `global.json`, `*.runsettings`) outside `tools/core_tests`, and any unexpected file inside it, fail the run.
 - New package: Budi's review first, then restore with a new lock file on the reviewed content.
 - A PR that touches `.github/` or `tools/` can change its own checker: its green is no evidence. Budi
   reads it and runs `main`'s version of the check on it.

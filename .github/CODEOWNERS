@@ -7,3 +7,4 @@ Directory.*.rsp @sixer0
 nuget.config @sixer0
 global.json @sixer0
 *.runsettings @sixer0
+/minimum_tests.txt @sixer0

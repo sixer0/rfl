@@ -70,7 +70,7 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 - Petunjuk pakai ada di `tools/ci_handoff.md` setelah PR-nya di-merge.
 - Kamu mengulang satu run merah dan satu run hijau, lalu memegang pemakaian harian.
 - Tidak ada secret atau lisensi Unity di CI. Test simulasi dan data jalan dengan .NET tanpa Unity.
-- Pasang .NET SDK 11.0.100 di Mac. Naikkan `tools/core_tests/minimum_tests.txt` setiap menambah test
+- Pasang .NET SDK 11.0.100 di Mac. Naikkan `minimum_tests.txt` di root repo setiap menambah test
   (baris itu boleh diubah dari card mana pun). Test yang butuh Unity masuk `Tests/EditMode/Unity/`. Perubahan di `.github/` dan `tools/` tetap direview Budi.
 
 ### C-0004 String table
