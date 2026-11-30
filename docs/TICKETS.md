@@ -62,7 +62,7 @@ Assignee:
 Window: ongoing from day 2 · Depends: — · Done when: every generated or bought asset has one row
 Assignee:
 
-- [ ] Assets/_Project/Art/Generated/PROVENANCE.md created
+- [ ] asset_src/Art/Generated/PROVENANCE.md created
 - [ ] Row per file: tool, prompt or reference, licence, rights holder
 - [ ] Licence filled for every shipped item
 
@@ -109,9 +109,10 @@ Window: this week (by 5 Dec 2026) · Depends: — · Done when: DN-001 to DN-011
 Assignee: Budi (BUD) with C-BUD
 
 - [ ] DN-001 to DN-011 decided by Budi; DN-001, DN-002, DN-003, DN-007, DN-008, DN-010 and DN-011 also by Rafif
-- [ ] Cards C-0001 to C-0021 under docs/cards/
-- [ ] CR-01, CR-02 and CR-03 decided by Budi in writing
-- [ ] decision-log.md and open-questions.md under docs/decisions/
+- [x] Cards C-0001 to C-0021 under docs/cards/
+- [x] CR-01, CR-02 and CR-03 decided by Budi, recorded under DN-012
+- [ ] DN-012 and CR-04 in main by Budi's merge
+- [x] decision-log.md and open-questions.md under docs/decisions/
 
 ## DOC-011 · Two-person capacity replan
 Window: this week (by 5 Dec 2026) · Depends: — · Done when: TIMELINE.md capacity and dates are modelled for Budi and Rafif only, or Budi records which dates stand

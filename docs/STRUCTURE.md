@@ -106,8 +106,8 @@ Status: closed
 stamina and parts, or only positions? Manual silent. Card stopped at box "instant reset".
 ```
 
-The line that answers it is appended below by Budi at the next triage; the agent never
-answers for itself.
+Budi's answer is recorded below it at the next triage (DN-012); the agent never answers
+for itself.
 
 ## Gate evidence pack — `docs/reports/gate-G1.md`
 

@@ -44,6 +44,7 @@ The project is worked by two people only, Budi and Rafif. No one else contribute
 - The agent never commits, pushes or opens a pull request on its own judgement. Rafif reads
   the diff before each push, because a push to this repository is public. The agent never merges,
   approves, approves a CI run, changes a gate or a decision, or speaks for a person.
+  Recording Budi's picked answer under DN-012 is not a change of a decision.
 - The same limits bind C-BUD on BUD + C-BUD cards, with Budi as supervisor.
 - Rafif is accountable for every line in his pull requests, whoever typed it. "The agent
   wrote it" is never an answer at review; Rafif MUST be able to explain any line he submits.
@@ -102,7 +103,7 @@ The project is worked by two people only, Budi and Rafif. No one else contribute
 - Where a playtest and a written value disagree, the playtest wins and the change goes
   through the CR path.
 - Every generated or bought asset gets one row in
-  `Assets/_Project/Art/Generated/PROVENANCE.md`: tool, prompt or reference image, licence,
+  `asset_src/Art/Generated/PROVENANCE.md`: tool, prompt or reference image, licence,
   rights holder. Paid AI tools ship only with commercial terms, on adult accounts, rights
   assigned to the legal holder; every track passes a Content ID check; free tiers and
   beta features never ship.
