@@ -6,53 +6,57 @@ You run and read it every day; changes in `.github/` and `tools/` are reviewed b
 ## Before you push
 
 ```bash
-tools/run-tests.sh
+tools/run-tests.sh              # core suite: Sim and Data, .NET SDK 10 or newer, no Unity
+tools/run-tests.sh --editmode   # Unity EditMode, Unity 6000.3.28f1, project closed
 tools/run-tests.sh --playmode   # fails while no PlayMode test exists
-bash tools/watchdog.sh          # documents, then the EditMode suite
+bash tools/watchdog.sh          # documents, then the core suite
 ```
 
-Needs Unity 6000.3.28f1 from the Hub, project closed. Other location: set `UNITY_PATH`. Results
-and log are in `Logs/tests/`. Quote the count line, the Unity version and the commit in the PR.
+Other Unity location: set `UNITY_PATH`. Results and logs: `Logs/tests/`. Quote the count line, the
+version and the commit in the PR.
 
 | Output | Meaning |
 |---|---|
-| `N passed, 0 failed` and `ok` | Tests ran and passed |
-| `no result file` | Compile error, missing licence, or Unity did not start: read the log |
+| `N passed, 0 failed, 0 skipped or other` and `ok` | Tests ran and all passed |
+| `no result file` | Compile error, or nothing ran: read the output above it |
 | `0 tests ran` | Nothing was tested. This is a failure |
+| `skipped or other` above 0 | An ignored or inconclusive test. This is a failure |
+| `lock file is inconsistent` | A package changed without `packages.lock.json` |
 | `is not Unity <version>` | Wrong editor. `RFL_ANY_UNITY=1` only in a throw-away copy: it rewrites project files |
-| `skipped: 0 Unity tests run` | Only in the docs job. Never evidence |
+| `skipped: 0 tests run` | Only in the docs job. Never evidence |
 
 ## On GitHub
 
 - `watchdog`: documents only. Green says nothing about tests.
-- `unity-linux`: EditMode on Unity 6000.3.28f1. Waits for Budi's approval on every run, because
-  it can read the licence secrets. Not approved means not run. Results: artifact `unity-linux-results`.
-- Windows and Mac have no job yet (APP-002). PlayMode runs on your Mac until a card adds the job.
+- `core-tests`: the core suite on Linux, Mac and Windows. It uses no secret, so every pull request
+  runs it without approval.
+- Not covered: Unity itself (scenes, prefabs, Game and Editor code, PlayMode). Run those on your Mac
+  and quote them. Green `core-tests` says nothing about them.
+- Read the count in the log. Fewer tests than `main` needs a reason in the PR.
+
+## Rules for code in the core suite
+
+- `Assets/RFL/Sim` and `Assets/RFL/Data` never use Unity. If they do, the suite stops compiling.
+- An EditMode test that needs Unity gets a `Compile Remove` line in `tools/core_tests/RFL.CoreTests.csproj`.
+  Budi reviews each line.
+- New package: change the version, run `dotnet restore tools/core_tests`, commit the lock file.
 
 ## Take-over check
 
-1. Branch from `main`, add one failing EditMode test, open a draft PR: `unity-linux` must be red.
-2. Remove the test: it must be green, with the count in the log. Close the PR without merging.
-3. Write the two run links in card C-0017.
-
-## Changing the Unity version
-
-In one PR: `ProjectVersion.txt`, the version line and the image tag with its digest in
-`unity-tests.yml`, and this file. Needs a DN.
+1. Branch from `main`, add one failing EditMode test, open a draft PR: `core-tests` must be red on all three.
+2. Replace it with a compile error: red. Remove it: green, with the same count as `main`. Close without merging.
+3. Write the run links in card C-0017.
 
 ## Do not
 
-- set `RFL_DOCS_ONLY` outside the docs step, or make a missing Unity pass
+- set `RFL_DOCS_ONLY` outside the docs step, or make a missing tool pass
 - delete, skip or weaken a test to get green
-- print, copy or upload a secret, or add a job that uses the `unity-ci` environment
-- use a tag instead of a commit or digest for an action or image
+- add a secret, an environment, `pull_request_target` or write permissions to a workflow
+- use a tag instead of a commit for an action
 - add a self-hosted runner while the repository is public
+- run an unreviewed branch on your machine; `RFL_DOCS_ONLY=1 bash tools/watchdog.sh` checks documents only
 
 ## Once, by Budi
 
-1. Create a Unity account used for CI only. Activate a Personal licence for it in Unity Hub; the file is
-   `/Library/Application Support/Unity/Unity_lic.ulf` on Mac. Sign out of the Hub afterwards.
-2. GitHub, Settings, Environments: create `unity-ci`, required reviewer Budi, administrators may not bypass.
-3. Put `UNITY_LICENSE` (whole file), `UNITY_EMAIL` and `UNITY_PASSWORD` in that environment, not in the repository secrets.
-4. After the first green run: add `unity-linux` to the required checks of `protect-main`, and turn on
-   review from code owners.
+After the first green run on `main`, add `core-tests` to the required checks of `protect-main`.
+The `unity-ci` environment that GitHub created is unused and holds no secret; delete it when convenient.

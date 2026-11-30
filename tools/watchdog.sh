@@ -64,7 +64,7 @@ else
     bad "verdicts.md found"
 fi
 
-# 5. Unity suites. Only the docs CI job may skip them (RFL_DOCS_ONLY=1, exit 77).
+# 5. Core suite. Only the docs CI job may skip them (RFL_DOCS_ONLY=1, exit 77).
 if [ ! -x tools/run-tests.sh ]; then
     bad "run-tests.sh missing or not executable"
 else
@@ -73,7 +73,7 @@ else
     if [ "$code" -eq 0 ]; then
         ok "run-tests.sh"
     elif [ "$code" -eq 77 ] && [ "${RFL_DOCS_ONLY:-}" = "1" ]; then
-        printf 'skip %s\n' "skipped: 0 Unity tests run"
+        printf 'skip %s\n' "skipped: 0 tests run"
     else
         bad "run-tests.sh (exit $code)"
     fi

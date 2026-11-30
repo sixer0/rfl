@@ -1,28 +1,56 @@
 #!/usr/bin/env bash
-# Run the RFL test suites headless on this machine.
-#   tools/run-tests.sh              EditMode suite
-#   tools/run-tests.sh --playmode   PlayMode suite
+# Run the RFL test suites headless.
+#   tools/run-tests.sh              core suite, .NET, no Unity (Linux, Mac, Windows)
+#   tools/run-tests.sh --editmode   Unity EditMode suite
+#   tools/run-tests.sh --playmode   Unity PlayMode suite
 # Unity: UNITY_PATH (the editor binary), or the Hub install of the project version.
-# Results and log: Logs/tests/. Exit 0 only when tests ran and all passed.
+# Results and logs: Logs/tests/. Exit 0 only when tests ran and all passed.
 set -u
 cd "$(dirname "$0")/.." || exit 1
 
-platform=EditMode
+mode=core
 case "${1:-}" in
     "") ;;
-    --playmode) platform=PlayMode ;;
-    *) echo "usage: tools/run-tests.sh [--playmode]"; exit 2 ;;
+    --editmode) mode=EditMode ;;
+    --playmode) mode=PlayMode ;;
+    *) echo "usage: tools/run-tests.sh [--editmode|--playmode]"; exit 2 ;;
 esac
 
 # Only the docs CI job sets this. 77 means: nothing ran.
 if [ "${RFL_DOCS_ONLY:-}" = "1" ]; then
-    echo "skipped: 0 Unity tests run (RFL_DOCS_ONLY=1)"
+    echo "skipped: 0 tests run (RFL_DOCS_ONLY=1)"
     exit 77
 fi
 
+python=$(command -v python3 || command -v python) || { echo "FAIL: python not found"; exit 1; }
+out="Logs/tests"
+mkdir -p "$out"
+out=$(cd "$out" && pwd)
+
+check() { "$python" -I tools/check_test_results.py "$1" "$2"; }
+
+if [ "$mode" = core ]; then
+    command -v dotnet >/dev/null || { echo "FAIL: .NET SDK 10 or newer not found"; exit 1; }
+    results="$out/core-results.trx"
+    rm -f "$results"
+    echo "core suite, .NET SDK $(dotnet --version)"
+    dotnet test tools/core_tests/RFL.CoreTests.csproj --nologo -v quiet \
+        -p:RestoreLockedMode=true \
+        --logger "trx;LogFileName=core-results.trx" --results-directory "$out"
+    code=$?
+    check "$results" RFL.Tests.EditMode
+    checked=$?
+    if [ "$code" -ne 0 ] || [ "$checked" -ne 0 ]; then
+        echo "FAIL core suite: dotnet test exit $code"
+        exit 1
+    fi
+    echo "ok   core suite"
+    exit 0
+fi
+
 version=$(sed -n 's/^m_EditorVersion: //p' ProjectSettings/ProjectVersion.txt | tr -d '\r')
-if [ -z "$version" ]; then
-    echo "FAIL: no Unity version in ProjectSettings/ProjectVersion.txt"
+if ! printf '%s\n' "$version" | grep -Eqx '[0-9]+\.[0-9]+\.[0-9]+[abfp][0-9]+'; then
+    echo "FAIL: no valid Unity version in ProjectSettings/ProjectVersion.txt"
     exit 1
 fi
 unity="${UNITY_PATH:-/Applications/Unity/Hub/Editor/$version/Unity.app/Contents/MacOS/Unity}"
@@ -46,23 +74,19 @@ if [ -e Temp/UnityLockfile ] && command -v lsof >/dev/null && lsof Temp/UnityLoc
     exit 1
 fi
 
-assembly="RFL.Tests.$platform"
-out="Logs/tests"
-mkdir -p "$out"
-results="$PWD/$out/$platform-results.xml"
-log="$PWD/$out/$platform.log"
+assembly="RFL.Tests.$mode"
+results="$out/$mode-results.xml"
+log="$out/$mode.log"
 rm -f "$results" "$log"
-
 echo "Unity project version $version, editor $unity"
 graphics=""
-[ "$platform" = EditMode ] && graphics="-nographics"
+[ "$mode" = EditMode ] && graphics="-nographics"
 # shellcheck disable=SC2086  # $graphics is empty or one flag
 "$unity" -batchmode $graphics -projectPath "$PWD" -runTests \
-    -testPlatform "$platform" -assemblyNames "$assembly" \
+    -testPlatform "$mode" -assemblyNames "$assembly" \
     -testResults "$results" -logFile "$log"
 code=$?
-
-python3 tools/check_test_results.py "$results" "$assembly"
+check "$results" "$assembly"
 checked=$?
 if [ "$code" -ne 0 ] || [ "$checked" -ne 0 ]; then
     [ -f "$log" ] && grep -E 'error CS[0-9]+|No valid Unity Editor license|Scripts have compiler errors' "$log" | sort -u | head -20
