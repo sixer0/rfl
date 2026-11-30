@@ -152,6 +152,28 @@ git tag -a REL-001 -m "gate: G5 release candidate"
 git push origin REL-001
 ```
 
+## Line endings and Unity merges
+
+- `.gitattributes` normalises every text file (`* text=auto`) and stores Unity YAML, C#,
+  shell and Python files with LF. Unity writes new scripts with LF too (Editor settings,
+  line endings for new scripts: Unix).
+- `.unity`, `.prefab`, `.asset` and `.mat` files merge through Unity's YAML merge tool
+  (`merge=unityyamlmerge`). Git only finds the tool after you set the driver once per
+  clone. macOS, Unity 6000.3.28f1:
+
+```bash
+git config merge.unityyamlmerge.name "Unity SmartMerge (UnityYAMLMerge)"
+git config merge.unityyamlmerge.driver "'/Applications/Unity/Hub/Editor/6000.3.28f1/Unity.app/Contents/Helpers/UnityYAMLMerge' merge -h -p --force %O %B %A %A"
+git config merge.unityyamlmerge.recursive binary
+```
+
+- Windows uses the same arguments; its tool path is recorded when the Windows PC is
+  checked (APP-002).
+- When both sides change the same field, git reports a conflict and the file keeps your
+  side, without conflict markers. Resolve it in Unity, then `git add` the file.
+- The test runner writes `Assets/InitTestScene*.unity` while tests run; `.gitignore`
+  keeps those files out.
+
 ## Daily loop with git
 
 1. Morning: `git fetch origin`, rebase the open branch onto `origin/main`.

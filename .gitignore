@@ -30,3 +30,4 @@
 *.apk
 *.aab
 TestResults*.xml
+/[Aa]ssets/InitTestScene*.unity*
