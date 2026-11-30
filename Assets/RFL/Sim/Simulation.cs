@@ -104,13 +104,18 @@ namespace RFL.Sim
             Separate(ref s.P1, ref s.P2);
             UpdateFacing(ref s);
 
-            // Both attacks resolve against the same positions, so trades are possible.
+            // Both attacks resolve against the same positions, so trades are possible. Each hit's move and
+            // counter state are read before either hit is applied: the first hit clears the defender's move (7.1).
             bool p1Hits = Connects(s.P1, s.P2, _f2);
             bool p2Hits = Connects(s.P2, s.P1, _f1);
+            var move1 = _moves[(int)s.P1.Move];
+            var move2 = _moves[(int)s.P2.Move];
+            bool counter1 = p1Hits && IsCounter(s.P2);
+            bool counter2 = p2Hits && IsCounter(s.P1);
             if (p1Hits)
-                Resolve(ref s, ref s.P1, ref s.P2, _f1, _f2, m1, 1);
+                Resolve(ref s, ref s.P1, ref s.P2, move1, counter1, _f1, _f2, m1, 1);
             if (p2Hits)
-                Resolve(ref s, ref s.P2, ref s.P1, _f2, _f1, m2, 2);
+                Resolve(ref s, ref s.P2, ref s.P1, move2, counter2, _f2, _f1, m2, 2);
 
             Recover(ref s.P1, _f1, m1);
             Recover(ref s.P2, _f2, m2);

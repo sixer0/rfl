@@ -552,5 +552,40 @@ namespace RFL.Tests
                 );
             }
         }
+
+        // 7.1: a same-tick trade. Jab 30 x Power 3 (1100 permille) = 33; full HP 1550 -> 1517 on both sides.
+        [TestCase(-650, 650)]
+        [TestCase(650, -650)]
+        public void SimultaneousJabsBothDealTheirDamage(int p1Mm, int p2Mm)
+        {
+            var sim = Sim();
+            var s = Fight(sim, p1Mm, p2Mm);
+            int hits = 0;
+            Run(
+                sim,
+                ref s,
+                Script(30, (1, X)), // tick 0 is idle, so both robots face each other first
+                Script(30, (1, X)),
+                (t, st) =>
+                {
+                    for (int i = 0; i < st.EventCount; i++)
+                        if (st.Event(i).Type == SimEventType.Hit)
+                        {
+                            hits++;
+                            Assert.AreEqual(
+                                MoveId.Jab,
+                                st.Event(i).Move,
+                                "hit event names the jab"
+                            );
+                            Assert.AreEqual(33, st.Event(i).Damage, "hit event damage");
+                        }
+                }
+            );
+            Assert.AreEqual(2, hits, "both jabs land");
+            Assert.AreEqual(1517, s.P1.Hp, "P1 HP");
+            Assert.AreEqual(1517, s.P2.Hp, "P2 HP");
+            Assert.AreEqual(s.P1.Mode, s.P2.Mode, "both robots in the same reaction");
+            Assert.AreEqual(s.P1.Stun, s.P2.Stun, "both robots stunned for as long");
+        }
     }
 }

@@ -36,17 +36,23 @@ namespace RFL.Sim
             return ahead > Fix.Zero && nearEdge <= Fix.FromMilli(m.ReachMm);
         }
 
+        /// <summary>A hit on a robot still in the startup of its own move is a counter-hit.</summary>
+        bool IsCounter(in RobotState d) =>
+            d.Mode == RobotMode.Attack && _moves[(int)d.Move].InStartup(d.MoveFrame);
+
+        /// <summary>Applies one hit. <paramref name="m"/> and <paramref name="counter"/> are read before either hit of the tick lands.</summary>
         void Resolve(
             ref MatchState s,
             ref RobotState a,
             ref RobotState d,
+            in MoveDef m,
+            bool counter,
             in FighterDef atkBody,
             in FighterDef defBody,
             in StatusMods atkMods,
             byte side
         )
         {
-            var m = _moves[(int)a.Move];
             a.MoveConnected = true;
 
             bool guarding =
@@ -89,7 +95,6 @@ namespace RFL.Sim
                 return;
             }
 
-            bool counter = d.Mode == RobotMode.Attack && _moves[(int)d.Move].InStartup(d.MoveFrame);
             int damage = ComputeDamage(m, atkBody, atkMods, d, counter, d.ComboHits);
             d.Hp = Math.Max(0, d.Hp - damage);
             d.ComboHits++;
