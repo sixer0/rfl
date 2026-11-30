@@ -41,7 +41,7 @@ terlihat meleset. DOC-008 (C-0014) pindah ke minggu depan.
 
 ## 3. Sebelum mulai
 
-1. Tulis sendiri setuju atau keberatan atas DN-001, DN-002, DN-003, DN-007 dan DN-008 di PR 15, dengan
+1. Tulis sendiri setuju atau keberatan atas DN-001, DN-002, DN-003, DN-007, DN-008 dan DN-010 di PR 15, dengan
    SHA commit yang kamu baca. Persetujuanmu atas DN-003 pukul 07:20 UTC berlaku untuk teks lama; teksnya
    sudah berubah, jadi perlu ditulis ulang.
 2. Tunggu Budi me-merge PR 14, 13, 15 dan 16. Mulai hanya kalau card ada di `docs/cards/` pada `main`.
@@ -92,6 +92,7 @@ terlihat meleset. DOC-008 (C-0014) pindah ke minggu depan.
   di-push tidak bisa ditarik kembali. Push hanya file yang barisnya sudah ditandai `publish` oleh Budi.
 - Lisensi belum jelas, hasil generator, atau elemen stock/template: tandai `blocked`, jangan commit,
   serahkan langsung ke Budi.
+- Manifest lengkap diserahkan langsung ke Budi. Di repo hanya ada baris `publish`, dengan kode pemilik.
 - Urutan PR: `.gitattributes` dan manifest dulu, lalu file per folder.
 - Export Canva lengkap (PDF dan PNG per lembar karakter), ditambah file sumber `.blend` dan tekstur.
 - Pekerjaan baru di-commit, atau diserahkan ke Budi kalau `blocked`, di hari kerja yang sama.

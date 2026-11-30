@@ -8,14 +8,15 @@ entry is accepted; a rejected entry is removed or rewritten first. Deciders put 
 their comment in the Status line themselves, in the PR that closes C-0011.
 
 ```text
-DN-010 | 2026-11-30 | decider: BUD
+DN-010 | 2026-11-30 | decider: BUD and RAF (for RAF's own work)
 Designs and asset sources are stored in this public repository, under asset_src/, with Git LFS.
 Options: this public repository vs a private repository vs a folder on Budi's computer only.
 Evidence: nothing may exist only in Canva or on one computer. Files pushed here are public for
 good, even if deleted later; some generator licences are open (intake note, decision 4).
 Choice: this repository, file by file after Budi marks the manifest row publish. Blocked files
 (unclear licence, uncleared generator output, third-party elements) are never pushed; Rafif hands
-them to Budi, who keeps two copies. manifest.csv covers custody of every file; PROVENANCE.md covers shipped files
+them to Budi, who keeps two copies, unless the licence forbids sharing; then it is listed only. Storing a file here does
+not change who owns it. Covers work made for RFL only; nothing comes from swarm. manifest.csv covers custody of every file; PROVENANCE.md covers shipped files
 only; ledger.csv stays the census. C-BUD recommended a private repository.
 Revisit: when a blocked licence is cleared, or storage passes the Git LFS quota.
 Status: proposed
