@@ -88,7 +88,7 @@ Budi and Rafif only, so they hold only as a reference until Budi replans the cap
 |---|---|---|---|
 | RSK-01 | Scope grows one reasonable item at a time | A card names Story, Ladder or named robots | Refuse at triage; any addition names what it replaces |
 | RSK-02 | Steam paperwork overruns | Onboarding not started at D−28 | Holder named day one; bank name matches exactly |
-| RSK-03 | C-BUD seat or pair agent unavailable | Reviews or cards wait more than a day | Roles stay separate: Budi reviews by hand or Rafif codes by hand, and Budi re-dates the affected cards |
+| RSK-03 | C-BUD seat or pair agent unavailable | Reviews or cards wait more than a day | Roles stay separate: Budi reviews without agent support or Rafif codes by hand, and Budi re-dates the affected cards |
 | RSK-05 | Manual drifts from repository copy | Diff between PDF and `docs/manual/` | Rebuild from Markdown at every gate |
 | RSK-06 | Hit-stop or shake causes discomfort | Testers report nausea in blind A/B | Halve amplitude, lengthen duration; ship the slider |
 
@@ -97,5 +97,5 @@ Budi and Rafif only, so they hold only as a reference until Budi replans the cap
 | # | Decision | Default | Needed by |
 |---|---|---|---|
 | 1 | Who holds Steam, accounts, IP | Budi names the holder | D−28 |
-| 2 | Who holds the AI seat and runs the pair agent | Budi holds C-BUD in his own name; Rafif chooses his own pair agent on his own account | D−28 |
+| 2 | Who holds which AI seat | Budi holds C-BUD in his own name; Rafif's pair agent runs on Rafif's own account and is not a seat | D−28 |
 | 3 | Scope, levers, pre-approved cuts | D30 demo, L1–L3, cuts 1–5 | D−21 |

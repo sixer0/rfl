@@ -180,9 +180,9 @@ Closes C-0007 (training mode). Branch from origin/main.
 - Debug overlay behind a settings toggle, off by default
 
 Evidence: run-tests.sh output and hash line quoted above; capture G1-06.png attached.
-Code review: PASS, 0 CRITICAL, 0 HIGH, 1 MINOR (docs/state/backlog.md). Prepared by C-BUD.
-Security review: PASS, 0 CRITICAL, 0 HIGH. Prepared by C-BUD, confirmed by BUD.
-Author: RAF, paired with AI-RAF (Example Agent 2.1, model example-large). Reviewer: BUD.
+Code review: PASS, 0 CRITICAL, 0 HIGH, 1 MINOR (docs/state/backlog.md).
+Security review: PASS, 0 CRITICAL, 0 HIGH. Both by separate reviewer agents; confirmed by BUD at <sha>.
+Author: RAF, paired with AI-RAF (Example Agent 2.1, model example-large). Reviewer: BUD, line by line.
 ```
 
 ## CLAUDE.md block — root file, added at D−7
@@ -199,9 +199,9 @@ Never write a commit message that starts with "gate:" except a human approval. H
 /gate-check writes the pack and stops.
 ```
 
-Paired deny rule in `.claude/settings.json`: `"Edit(./docs/manual/)"` is refused. The rule
-stops Claude Code only. The block binds every agent: one that reads a different instruction
-file gets the same text there, and review rejects any diff under `docs/manual/` without a CR.
+Planned with DOC-004, not in force yet: a deny rule in `.claude/settings.json` refuses
+`"Edit(./docs/manual/)"`. It will stop Claude Code's Edit tool only. The block binds every agent: one
+that reads a different instruction file gets the same text there, and SDLC rule 19 applies to all.
 
 ## Tuning data — `asset_src/data/tuning.json`
 

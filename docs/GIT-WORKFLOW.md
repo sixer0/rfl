@@ -41,7 +41,7 @@ git remote set-url --push swarm DISABLED
 
 Every work row runs in its own branch, in its own worktree. Two rows never share a branch;
 one branch never carries boxes from two cards. This keeps each card isolated:
-a seat can run three cards at once without stashing or mixing diffs.
+cards can be open side by side without stashing or mixing diffs.
 
 - One branch per ticket row (one card `C-nnnn`), named `<area>-<ticket>-<slug>`, lowercase,
   hyphenated: `app-010-training-reset`, `art-004-locomotion-clips`,
@@ -115,9 +115,10 @@ Check: tools/run-tests.sh -> EditMode 214 passed, determinism hash equal on both
   Unity suites attach through `tools/run-tests.sh` once APP-002 lands.
 - Merge requires a clean review: zero HIGH and zero CRITICAL findings across code review
   (structure, duplication, dependency impact) and security review (secrets, injection,
-  permission escalation). C-BUD prepares both verdicts after the PR opens and Budi confirms
-  them; the PR author does not write them. Both verdicts are quoted in the PR body; an open HIGH or
-  CRITICAL keeps the PR out of main.
+  permission escalation). Reviewer agents on Budi's seat prepare both; an agent session that wrote
+  any part of the diff never prepares its verdict. Budi reads line by line and confirms
+  both on the PR at the commit SHA; no agent writes that confirmation. Both
+  verdicts are quoted in the PR body; an open HIGH or CRITICAL keeps the PR out of main.
 - Reversible by standard: one concern per PR, small enough to revert as a single commit.
   Rename-only changes land separately from behaviour changes; a revert of one card must
   not touch another card's output. If a PR cannot be described in one sentence of "what
@@ -152,7 +153,7 @@ git push origin REL-001
 
 1. Morning: `git fetch origin`, rebase the open branch onto `origin/main`.
 2. Work the card; commit per checklist box; run `tools/run-tests.sh` before each push.
-3. Evening: push the branch to `origin`, open or update the PR, queue the next card at
-   18:00 seat time.
+3. Evening: push the branch to `origin`, open or update the PR. Planning and review
+   may queue on Budi's seat at 18:00.
 4. At merge: delete the branch locally and on `origin`, regenerate
    `docs/state/progress.md`.
