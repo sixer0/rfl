@@ -15,7 +15,7 @@ namespace RFL.Sim
         public int MoveFrame;
         public bool MoveConnected;
         public bool LinkQueued;
-        public int Stun; // frames left in a timed mode
+        public int Stun; // whole ticks left in a timed mode; the robot acts on the tick after they run out (7.4)
         public int ModeFrame; // frames spent in the current timed mode
         public int ModeLength;
         public int Phase; // jump: 0 pre-jump, 1 air, 2 landing

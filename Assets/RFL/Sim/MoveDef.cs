@@ -5,6 +5,9 @@ namespace RFL.Sim
     /// Frame data and effects for one move (Tech Spec, Frame data). Active frames are Startup+1 .. Startup+Active,
     /// so the clip is exactly Startup + Active + Recovery frames. A string continues with <see cref="LinkMove"/>
     /// when <see cref="LinkButton"/> is pressed before <see cref="LinkUntil"/>. Integers only (PF-REQ-071).
+    /// Stun convention (7.4): <see cref="Hitstun"/> and <see cref="Blockstun"/> are whole ticks after the tick of
+    /// the hit in which the defender cannot act; the defender acts on the tick after them. So advantage on a hit
+    /// that lands on the first active frame is stun - (Active - 1 + Recovery): jab +4 on hit, -3 on block.
     /// </summary>
     public struct MoveDef
     {

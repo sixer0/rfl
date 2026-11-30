@@ -104,22 +104,23 @@ namespace RFL.Sim
                 case RobotMode.Hitstun:
                 case RobotMode.Blockstun:
                 case RobotMode.Groggy:
-                    if (--r.Stun > 0)
+                    if (r.Stun-- > 0)
                         return;
                     EndStun(ref r);
                     break;
                 case RobotMode.Overload:
-                    if (--r.Stun > 0)
+                    if (r.Stun-- > 0)
                         return;
                     r.Overload = 0; // the stall empties the gauge
                     EndStun(ref r);
                     break;
                 case RobotMode.Knockdown:
-                    if (--r.Stun > 0)
+                    if (r.Stun-- > 0)
                         return;
                     if (r.Hp <= 0)
                     {
                         r.Mode = RobotMode.Ko; // a KO'd robot stays down
+                        r.Stun = 0;
                         return;
                     }
                     r.Mode = RobotMode.WakeUp;
@@ -127,7 +128,7 @@ namespace RFL.Sim
                     r.ModeLength = WakeUpFrames;
                     return;
                 case RobotMode.WakeUp:
-                    if (--r.Stun > 0)
+                    if (r.Stun-- > 0)
                         return;
                     EndStun(ref r);
                     break;

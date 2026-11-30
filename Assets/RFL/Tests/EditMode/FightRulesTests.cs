@@ -619,5 +619,74 @@ namespace RFL.Tests
             });
             Assert.AreEqual(0, dashesInRoundOver, "dashes started during RoundOver");
         }
+
+        // 7.4: frame advantage per starter move, hand-computed from StarterMoves as
+        // stun - (Active - 1 + Recovery) for a hit on the first active frame (convention in MoveDef).
+        // Cross and Uppercut only come out of the Jab string. Uppercut launches, so it has no on-hit advantage.
+        [TestCase(MoveId.Jab, false, 4)] // 17 - (1 + 12)
+        [TestCase(MoveId.Jab, true, -3)] // 10 - (1 + 12)
+        [TestCase(MoveId.Cross, false, 1)] // 19 - (2 + 16)
+        [TestCase(MoveId.Cross, true, -6)] // 12 - (2 + 16)
+        [TestCase(MoveId.Uppercut, true, -12)] // 14 - (2 + 24)
+        [TestCase(MoveId.Straight, false, 2)] // 22 - (2 + 18)
+        [TestCase(MoveId.Straight, true, -8)] // 12 - (2 + 18)
+        [TestCase(MoveId.LowKick, false, -6)] // 16 - (2 + 20)
+        [TestCase(MoveId.LowKick, true, -10)] // 12 - (2 + 20)
+        [TestCase(MoveId.BodyKick, false, 0)] // 24 - (2 + 22)
+        [TestCase(MoveId.BodyKick, true, -10)] // 14 - (2 + 22)
+        public void FrameAdvantageMatchesTheMoveData(MoveId move, bool blocked, int expected)
+        {
+            var presses = move switch
+            {
+                MoveId.Jab => Script(80, (1, X)),
+                MoveId.Cross => Script(80, (1, X), (3, Y)),
+                MoveId.Uppercut => Script(90, (1, X), (3, Y), (14, X)),
+                MoveId.Straight => Script(80, (1, Y)),
+                MoveId.LowKick => Script(80, (1, A)),
+                _ => Script(80, (1, new InputFrame(InputFrame.RightKick, 0))),
+            };
+            // P2 stands on the right, so holding right is back: standing guard, or crouching guard for lows.
+            var guard = new InputFrame(
+                0,
+                move == MoveId.LowKick
+                    ? (byte)(InputFrame.Right | InputFrame.Down)
+                    : InputFrame.Right
+            );
+            var sim = Sim();
+            // The blocked jab and cross push P2 back; the uppercut's short reach needs a closer start.
+            var s = move == MoveId.Uppercut ? Fight(sim, -460, 460) : Fight(sim);
+            var expectType = blocked ? SimEventType.Block : SimEventType.Hit;
+            int contact = -1,
+                attackerFree = -1,
+                defenderFree = -1;
+            for (int t = 0; t < presses.Length + 60; t++)
+            {
+                sim.Tick(ref s, t < presses.Length ? presses[t] : None, blocked ? guard : None);
+                for (int i = 0; i < s.EventCount; i++)
+                    if (s.Event(i).Move == move)
+                    {
+                        Assert.AreEqual(expectType, s.Event(i).Type, $"tick {t}: {move} contact");
+                        contact = t;
+                    }
+                if (contact < 0 || t == contact)
+                    continue;
+                if (attackerFree < 0 && s.P1.Mode != RobotMode.Attack)
+                    attackerFree = t;
+                if (
+                    defenderFree < 0
+                    && s.P2.Mode != RobotMode.Hitstun
+                    && s.P2.Mode != RobotMode.Blockstun
+                )
+                    defenderFree = t;
+            }
+            Assert.GreaterOrEqual(contact, 0, $"{move} never made contact");
+            Assert.GreaterOrEqual(attackerFree, 0, "attacker never recovered");
+            Assert.GreaterOrEqual(defenderFree, 0, "defender never recovered");
+            Assert.AreEqual(
+                expected,
+                defenderFree - attackerFree,
+                $"{move} advantage on {expectType}"
+            );
+        }
     }
 }
