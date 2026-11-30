@@ -19,7 +19,7 @@ Assignee:
 - [ ] One hero shot reference in the page
 
 ## ART-002 · STANDARD body and skeleton
-Window: day 1–3 · Depends: ART-001, ART-012 · Done when: FBX imports with one mesh, one rig, zero scale warnings; real size about 1.9 m
+Window: day 1–3 · Depends: ART-001, ART-012 · Done when: FBX imports with one mesh, one rig, zero scale warnings; real size as in open question 1
 Assignee:
 
 - [ ] Blockout body first; refine only after the grey box passes review
@@ -132,7 +132,7 @@ Source: the Canva design document of open question 4 (look and proportions); fin
 - [ ] Questions 1 to 6 answered by Budi before the final model is pushed; a mesh traced, retopologised or baked from generator output is not pushed to this repository until its licence is approved in writing
 - [ ] Final mesh remodelled in Blender from the design document; generator output is reference only and no generated mesh or texture is shipped
 - [ ] Joints: Hips, Spine, Head, and Left/Right UpperArm, LowerArm, Hand, UpperLeg, LowerLeg, Foot
-- [ ] Height as in the design document (DN-011); pivot at foot base, import scale 1, forward +Z
+- [ ] Height 2.3 m within 2 % unless the exported design document names another (open question 1); pivot at foot base, import scale 1, forward +Z
 - [ ] Hero livery and sparring-unit livery as two materials on the same body
 - [ ] Front and back, left and right read apart in a 1280x800 capture with the model 300 px tall
 - [ ] Prefab at Assets/RFL/Art/Robots/; every file 10 MB or smaller; sizes quoted in the PR

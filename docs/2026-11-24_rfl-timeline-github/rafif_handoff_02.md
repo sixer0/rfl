@@ -48,8 +48,9 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 1. Tulis sendiri setuju atau keberatan atas DN-001, DN-002, DN-003, DN-007, DN-008, DN-010 dan DN-011 di PR 15, dengan
    SHA commit yang kamu baca. Persetujuanmu atas DN-003 pukul 07:20 UTC berlaku untuk teks lama; teksnya
    sudah berubah, jadi perlu ditulis ulang.
-2. PR 13 sampai 17 sudah di `main` dan `core-tests` sudah jadi check wajib. **Coding dan push asset tetap
-   menunggu persetujuan DN yang kamu tulis sendiri** (langkah 1). Pakai SHA `adc26b7`.
+2. PR 13 sampai 17 sudah di `main` dan `core-tests` sudah jadi check wajib. Persetujuanmu atas DN-001 sampai
+   DN-011 sudah dibaca dan ditautkan di decision log. Coding mulai setelah PR catatan itu di-merge. Push asset
+   tetap menunggu tanda `publish` dari Budi. C-0016 dan C-0006 menunggu export Canva (Game Plan v1.2).
 3. Pakai branch baru dari `main`, satu branch per card. Jangan push lagi ke branch PR 7 dan PR 8.
 4. Cek author sebelum push; alamatnya harus noreply:
    ```bash
