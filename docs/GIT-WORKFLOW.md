@@ -1,7 +1,7 @@
 # Git Workflow — RFL
 
 Commit, branch, push and merge rules for this project, binding from D−28 to D44 and for
-every Claude seat. The repository pair is described in README.md; process context lives in
+every person and agent (AI-RAF and C-BUD). The repository pair is described in README.md; process context lives in
 WORKING-RULES.md and SDLC.md. MUST / SHOULD / MAY follow RFC 2119 as in CODING-STANDARD.md.
 
 ## Remotes
@@ -40,8 +40,8 @@ git remote set-url --push swarm DISABLED
 ## Branches and worktrees
 
 Every work row runs in its own branch, in its own worktree. Two rows never share a branch;
-one branch never carries boxes from two cards. This keeps each overnight queue isolated:
-a seat can run three cards at once without stashing or mixing diffs.
+one branch never carries boxes from two cards. This keeps each card isolated:
+cards can be open side by side without stashing or mixing diffs.
 
 - One branch per ticket row (one card `C-nnnn`), named `<area>-<ticket>-<slug>`, lowercase,
   hyphenated: `app-010-training-reset`, `art-004-locomotion-clips`,
@@ -89,8 +89,8 @@ Check: tools/run-tests.sh -> EditMode 214 passed, determinism hash equal on both
 
 ## Pushing
 
-- Push your branch to `origin` at each natural break; the night queue only sees pushed
-  cards. Evening push lands by 18:00 seat time so the queue can run overnight.
+- Push your branch to `origin` at each natural break; the night queue only reviews
+  pushed work. Evening push lands by 18:00 so Budi's seat can review it overnight.
 - Update from upstream with `git pull --rebase origin main`; keep your branch linear.
 - Force-push is allowed only on your own branch, only with `--force-with-lease`. Never
   force-push `origin main`.
@@ -106,17 +106,21 @@ Check: tools/run-tests.sh -> EditMode 214 passed, determinism hash equal on both
 - Body per the STRUCTURE.md sample: closes-card line, bullets of what changed, evidence
   block quoting checks, the pair agent used (tool and model), reviewer name (Budi).
 - One PR per card; split oversized PRs before review.
-- Rafif authors the pull request; Budi reviews line by line; behaviour not named by the card is rejected at
+- Rafif authors the pull request and Budi reviews line by line; on BUD + C-BUD cards separate
+  reviewer agents review first and Budi reviews line by line; behaviour not named by the card is rejected at
   review (rule 9).
 - CI green is a merge requirement (rule 11). The pipeline watchdog runs on every push
   and pull request through `.github/workflows/ci.yml`: relative links resolve, ticket
   files keep the standard shape, the mission pointer is set, and the latest G-SEC verdict
   is PASS or an accepted CAUTION. Run it locally before pushing: `bash tools/watchdog.sh`.
-  Unity suites attach through `tools/run-tests.sh` once APP-002 lands.
+  `core-tests` runs the engine-free suite on Linux, Mac and Windows; Unity suites follow with APP-002.
 - Merge requires a clean review: zero HIGH and zero CRITICAL findings across code review
   (structure, duplication, dependency impact) and security review (secrets, injection,
-  permission escalation). Both verdicts are quoted in the PR body; an open HIGH or
-  CRITICAL keeps the PR out of main.
+  permission escalation). Reviewer agents on Budi's seat prepare both; an agent session that wrote
+  any part of the diff never prepares its verdict. Budi reads line by line and confirms
+  both on the PR at the commit SHA; no agent writes that confirmation. New commits
+  need a new one. The authoring session links or quotes the reviewer's verdict unedited. Both
+  verdicts are quoted in the PR body; an open HIGH or CRITICAL keeps the PR out of main.
 - Reversible by standard: one concern per PR, small enough to revert as a single commit.
   Rename-only changes land separately from behaviour changes; a revert of one card must
   not touch another card's output. If a PR cannot be described in one sentence of "what
@@ -151,7 +155,7 @@ git push origin REL-001
 
 1. Morning: `git fetch origin`, rebase the open branch onto `origin/main`.
 2. Work the card; commit per checklist box; run `tools/run-tests.sh` before each push.
-3. Evening: push the branch to `origin`, open or update the PR, queue the next card at
-   18:00 seat time.
+3. Evening: push the branch to `origin`, open or update the PR. Planning and review
+   may queue on Budi's seat at 18:00.
 4. At merge: delete the branch locally and on `origin`, regenerate
    `docs/state/progress.md`.

@@ -1,6 +1,6 @@
 # Working Rules — RFL
 
-How the team and the Claude seats operate on this repo. Derived from Production Manual
+How the team and its agents operate on this repo. Derived from Production Manual
 `002/GSP/KT-XI-2026 Rev A` (Chapter 1 grammar, FM decisions, CD decisions). Binding for
 humans and agents alike.
 
@@ -11,12 +11,13 @@ team-grade development work: cards, branches, pull requests, review, gates and e
 The project is worked by two people only, Budi and Rafif. No one else contributes.
 
 - **Rafif is the main developer trainee** and gives the project most of the working time:
-  specs, tuning data, code, art and audio, playtests. As an AI engineer he works by pair
-  programming with an AI agent of his own choice, opens a pull request per card and
-  responds to review. Rafif is the accountable owner of everything his pair agent produces.
+  specs, tuning data, code, art and audio, playtests. The AI agent writes programs too: code, tests,
+  tools and documents. Rafif, as AI engineer, is its supervisor, opens a pull request per
+  card, responds to review and is accountable for everything the agent produces.
 - **Budi reviews and plans**: he plans the work timeline, writes and sequences the cards,
   reviews every pull request, merges into main and holds the gates. Budi's Claude seat
-  supports that review and planning; it does not do Rafif's cards for him.
+  supports that and writes programs on cards owned BUD + C-BUD, under Budi's supervision
+  (for example the CI pipeline, then handed to Rafif). It does not do Rafif's cards.
 
 ## Roles and seats
 
@@ -24,22 +25,26 @@ The project is worked by two people only, Budi and Rafif. No one else contribute
 |---|---|---|
 | RAF | Rafif | Main developer trainee, AI engineer and game director: design specs, tuning data, code, art, audio, playtests, one pull request per card |
 | BUD | Budi | Timeline and card planning, pull-request review, merges, repository rules, triage, money, accounts, legal holder, Steamworks, gate approval |
-| AI-RAF | Rafif's pair agent: any AI coding agent Rafif chooses, on his own account | Pairs on Rafif's cards only; never accountable, never approves |
-| C-BUD | Claude seat on Budi's account | Planning drafts, review support and checks for Budi; acts only for Budi |
+| AI-RAF | Rafif's pair agent: any AI coding agent Rafif chooses, on his own account | Writes programs on Rafif's cards under Rafif's supervision; never accountable, never approves |
+| C-BUD | Claude seat on Budi's account | Planning drafts, review support, checks, and programs on BUD + C-BUD cards; acts only for Budi |
 
 - Budi holds one Claude Ultra seat personally (C-BUD). Rafif picks his own pair agent
   and runs it on his own account, under that tool's terms of use. Accounts are not shared.
-- A combined owner like `RAF + AI-RAF` or `BUD + C-BUD` means the person drives and the
-  agent assists. The first code named in an owner cell is accountable for the step.
+- A combined owner like `RAF + AI-RAF` or `BUD + C-BUD` means the agent may write
+  the work and the person supervises it. The first code named in an owner cell is accountable for the step.
 - C-BUD's output is reviewed by Budi before it reaches Rafif or the repository.
 - Further people (for example art, audio or a producer) join only if the work needs
   them; each one is added here with an owner code before taking a card.
 
-### Pair programming (Rafif + AI-RAF)
+### Agent writes, AI engineer supervises
 
-- Rafif drives: he decides the approach, gives the agent the card, reads every diff the
-  agent proposes and keeps or rejects it. The agent never commits, pushes or opens a pull
-  request on its own judgement.
+- The agent writes the program from the card: code, tests, tools, documents. Rafif
+  supervises as AI engineer: sets the approach and limits, gives the card, reads every
+  diff, runs the checks, and keeps, corrects or rejects the work.
+- The agent never commits, pushes or opens a pull request on its own judgement. Rafif reads
+  the diff before each push, because a push to this repository is public. The agent never merges,
+  approves, approves a CI run, changes a gate or a decision, or speaks for a person.
+- The same limits bind C-BUD on BUD + C-BUD cards, with Budi as supervisor.
 - Rafif is accountable for every line in his pull requests, whoever typed it. "The agent
   wrote it" is never an answer at review; Rafif MUST be able to explain any line he submits.
 - The agent works from the card like any other agent: nothing outside the card, questions
@@ -52,8 +57,8 @@ The project is worked by two people only, Budi and Rafif. No one else contribute
 
 - Days are relative: Phase 0 D−28→D0, production D1→D30, demo live D30, review D44.
 - Adults: at most 9 hours a day, 54 a week, 6 days in 7, rest days staggered.
-- The project never stops: agents run queued cards overnight; the night queue loads at
-  18:00 on Budi's seat, for planning and review tasks only.
+- The night queue loads at 18:00 on Budi's seat, for planning and review tasks only.
+  Rafif's cards run only while Rafif supervises.
 
 ## Task cards
 
@@ -78,7 +83,7 @@ The project is worked by two people only, Budi and Rafif. No one else contribute
 
 ## Changes, decisions, questions
 
-- Anyone — including a Claude agent via the open-questions file — may raise a change
+- Anyone — including an agent via the open-questions file — may raise a change
   request. Budi triages within one working day: severity S1/S2/S3, whether it touches a
   framing decision, money, accounts or a gate; copy to
   `docs/decisions/changes/CR-nn.md`.
@@ -87,7 +92,7 @@ The project is worked by two people only, Budi and Rafif. No one else contribute
 - Severity timing: S1 same day and every reader told; S2 with the next daily build; S3
   held for Edition 2. Waiving a hero item or an S1/S2 defect needs Rafif and Budi together.
 - Manual edits happen only on a `manual-cr-nn` branch after an approved CR; the folder
-  `docs/manual/` is deny-edited in `.claude/settings.json`. The PDF rebuilds from the
+  `docs/manual/` will be deny-edited in `.claude/settings.json` (planned, DOC-004). The PDF rebuilds from the
   same Markdown files so print and repository cannot drift.
 
 ## Evidence before done

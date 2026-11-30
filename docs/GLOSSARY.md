@@ -8,15 +8,16 @@ Every term this board uses, one line each. Wordings follow Production Manual
 - **Team** — Budi and Rafif only. The repository is Rafif's practice ground for
   professional development work.
 - **RAF** — Rafif, main developer trainee, AI engineer and game director: does the majority
-  of the work (specs, tuning data, code, art, audio, playtests) by pair programming with
-  his chosen AI agent, and opens one pull request per card. Accountable for all of it.
+  of the work (specs, tuning data, code, art, audio, playtests) as supervisor of
+  an AI agent that also writes the programs, and opens one pull request per card. Accountable for all of it.
 - **AI-RAF** — Rafif's pair agent: any AI coding agent he chooses, on his own account;
-  assists only, never accountable.
-- **Pair programming** — Rafif drives and decides; his agent proposes; Rafif reviews every
-  diff before it enters a commit.
+  writes programs under Rafif's supervision, never accountable.
+- **Supervised agent work** — the agent writes; Rafif, the AI engineer, sets the approach, reads
+  every diff, runs the checks and decides what enters a pull request.
 - **BUD** — Budi, planner and reviewer: plans the timeline and cards, reviews and merges
   pull requests, repository rules, triage, money, accounts, legal holder, gate approval.
-- **C-BUD** — the Claude session on Budi's seat; supports planning and review, acts only for Budi.
+- **C-BUD** — the Claude session on Budi's seat; supports planning and review, writes
+  programs on BUD + C-BUD cards, acts only for Budi.
 - **Seat** — one Claude Ultra subscription held by one named adult; accounts are not shared.
 - **Director** — Rafif for game matters; Budi is the gate for money and scope.
 
@@ -27,7 +28,8 @@ Every term this board uses, one line each. Wordings follow Production Manual
 - **Phase 0** — the run-up: standards, locks, repository and pipeline setup, Steam onboarding.
 - **Worked example** — D−28 = Sun 6 Dec 2026, D1 = Mon 4 Jan 2027, D30 = Tue 2 Feb 2027,
   D44 = Tue 16 Feb 2027. Shift the start by moving D−28; procedures never change.
-- **Night queue** — cards queued to run overnight on each owner's seat; loads at 18:00 seat time.
+- **Night queue** — planning and review cards queued overnight on Budi's seat (C-BUD) only;
+  loads at 18:00. Rafif's cards never run unattended: Rafif reads every diff.
 - **Tuning window** — scheduled slot in the day plan where tuning data may change.
 
 ## Gates

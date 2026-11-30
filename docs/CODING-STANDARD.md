@@ -1,6 +1,6 @@
 # Coding Standard — RFL
 
-Binding for every commit in this repo, human or Claude seat. Derived from Production
+Binding for every commit in this repo, human or agent (AI-RAF, C-BUD). Derived from Production
 Manual `002/GSP/KT-XI-2026 Rev A` (FM-09, Chapters 13/15/16); Chapter 13 Table 13.2 is
 the authority for exact repository paths and assembly names. Requirement words follow
 RFC 2119: MUST = hard requirement checked at the next gate; SHOULD = strong default,
