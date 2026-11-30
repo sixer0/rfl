@@ -128,6 +128,9 @@ namespace RFL.Sim
             r.PrevDirs = input.Dirs;
             r.BufFrames = 0;
             r.UpHeld = 0;
+            // A dash or link asked for on the tick a round ends must not run while the robots are locked (7.3).
+            r.PendingDash = 0;
+            r.LinkQueued = false;
         }
 
         static Fix ClampToRing(Fix x, in FighterDef body)

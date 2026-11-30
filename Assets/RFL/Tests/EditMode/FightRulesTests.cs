@@ -587,5 +587,37 @@ namespace RFL.Tests
             Assert.AreEqual(s.P1.Mode, s.P2.Mode, "both robots in the same reaction");
             Assert.AreEqual(s.P1.Stun, s.P2.Stun, "both robots stunned for as long");
         }
+
+        // 7.3: forward tapped at tick 10 and again on the time-out tick (19) asks for a dash just as the round
+        // ends, while P1 is still in a jab that started at tick 15 (out of reach, so no hit-stop holds the timer).
+        // RoundOver locks the robots: no dash may start there, and no stamina may be spent.
+        [Test]
+        public void DashAskedOnTheTimeOutTickDoesNotRunInRoundOver()
+        {
+            var sim = Sim();
+            var s = Fight(sim, -2000, 2000);
+            s.TimerTicks = 20; // the 20th tick (index 19) ends the round on time
+            int dashesInRoundOver = 0;
+            int staminaAtTimeOut = -1;
+            Run(sim, ref s, Script(180, (10, Right), (15, X), (19, Right)), null, (t, st) =>
+            {
+                if (t == 19)
+                {
+                    Assert.AreEqual(MatchPhase.RoundOver, st.Phase, "tick 19 ends the round");
+                    staminaAtTimeOut = st.P1.Stamina;
+                }
+                if (t > 19 && st.Phase == MatchPhase.RoundOver)
+                {
+                    if (Saw(st, SimEventType.Dash))
+                        dashesInRoundOver++;
+                    Assert.AreEqual(
+                        staminaAtTimeOut,
+                        st.P1.Stamina,
+                        $"tick {t}: stamina spent in RoundOver"
+                    );
+                }
+            });
+            Assert.AreEqual(0, dashesInRoundOver, "dashes started during RoundOver");
+        }
     }
 }
