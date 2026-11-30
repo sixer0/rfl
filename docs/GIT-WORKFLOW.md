@@ -119,7 +119,7 @@ Check: tools/run-tests.sh -> EditMode 214 passed, determinism hash equal on both
   permission escalation). Reviewer agents on Budi's seat prepare both; an agent session that wrote
   any part of the diff never prepares its verdict. Budi reads line by line and confirms
   both at the commit SHA in an option picker; C-BUD records exactly that answer, its date and its
-  source, and infers nothing (DN-012). No agent answers for a person. New commits
+  source in the PR body, never as a commit on the confirmed branch, and infers nothing (DN-012). No agent answers for a person. New commits
   need a new one. The authoring session links or quotes the reviewer's verdict unedited. Both
   verdicts are quoted in the PR body; an open HIGH or CRITICAL keeps the PR out of main.
 - Reversible by standard: one concern per PR, small enough to revert as a single commit.

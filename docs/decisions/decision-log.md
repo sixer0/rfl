@@ -4,18 +4,23 @@ Newest on top. DN-001 to DN-011 were drafted by C-BUD on 2026-11-30. How an acce
 
 - **Budi** answers in an option picker in the C-BUD session. C-BUD writes the answer here with its date
   and the commit of the text Budi was asked about. It takes effect when Budi merges that change (DN-012).
-- **Rafif** writes on PR 15 in Rafif's own words, naming the DN and the commit. No agent writes it for Rafif.
+- **Rafif** writes on PR 15 in Rafif's own words, naming the DN and the commit. A comment on
+  an earlier commit does not count when that entry changed. No agent writes it for Rafif.
 - An entry with two deciders is in force only when both lines are there. An unanswered item stays open.
 
 ```text
-DN-012 | 2026-11-30 | decider: BUD
-Budi's decisions and review confirmations are taken by option picker and written into the files by C-BUD.
+DN-012 | 2026-11-30 | decider: BUD (replaces the confirmation sentence of DN-005, for Budi only)
+Budi's decisions and review confirmations are taken by option picker and recorded by C-BUD.
 Options: Budi writes each one on the PR vs option picker, recorded by C-BUD.
 Evidence: PRs 13 to 17 were merged while the written decisions were still missing on GitHub.
-Choice: option picker. C-BUD records only what Budi picked, with date and source, and infers nothing. Budi merges
-the record. Never for Rafif. Publish marks stay Budi's own, with Budi's own comment (DN-010).
+Choice: option picker. C-BUD records only what Budi picked, with date, question, options and source, and
+infers nothing. Decisions go into the files; a review confirmation goes into the PR body, so that the
+confirmed commit does not change. Never for Rafif. Not by picker: publish marks and merges, which Budi does
+alone. SDLC rule 3 stays: only a human writes a gate commit; agents approve no CI run. No review trailers by
+an agent. Repository settings: C-BUD changes one only after a picker answer for that change, compares
+before and after, and records it as done by C-BUD.
 Revisit: if a record ever differs from what Budi picked.
-Status: BUD accepted 2026-11-30, option picker, recorded by C-BUD. In force when Budi merges this line.
+Status: in force when Budi merges it. Direction and limits picked by Budi 2026-11-30 (week_2026_49.md).
 
 DN-011 | 2026-11-30 | decider: BUD and RAF (exception to SDLC rules 7 and 8; their text follows in a later CR)
 The Canva design document is the main source of truth for game design, look and controls.
