@@ -30,15 +30,33 @@ jobs:
         shell: bash
         run: tools/run-tests.sh
 
+  minimum:
+    name: core-minimum
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The test minimum does not drop below main
+        run: |
+          git fetch -q --depth=1 origin main
+          old=$(git show FETCH_HEAD:minimum_tests.txt 2>/dev/null || git show FETCH_HEAD:tools/core_tests/minimum_tests.txt)
+          new=$(cat minimum_tests.txt)
+          echo "main: $old, here: $new"
+          [[ "$old" =~ ^[0-9]+$ && "$new" =~ ^[0-9]+$ ]] || exit 1
+          [ "$new" -ge "$old" ]
+
   # One required check for all systems.
   core-tests:
     name: core-tests
-    needs: suite
+    needs: [suite, minimum]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Every system passed
         env:
-          RESULT: ${{ needs.suite.result }}
-        run: test "$RESULT" = success
+          SUITE: ${{ needs.suite.result }}
+          MINIMUM: ${{ needs.minimum.result }}
+        run: test "$SUITE" = success && test "$MINIMUM" = success

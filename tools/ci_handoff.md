@@ -45,8 +45,11 @@ version and the commit in the PR.
 - `minimum_tests.txt` in the root: the run fails below this count. Raise it when tests are added (every
   card allows that line); lowering it needs Budi.
 - Build files (`Directory.*`, `nuget.config`, `global.json`, `*.runsettings`) outside `tools/core_tests`, and any unexpected file inside it, fail the run.
+  That includes a worktree inside the checkout (use `../wt-...`) and IDE files in `tools/core_tests`.
+- One core run at a time per checkout: `watchdog.sh` beside `run-tests.sh` stops with a lock message.
 - New package: Budi's review first, then restore with a new lock file on the reviewed content.
-- A PR that touches `.github/` or `tools/` can change its own checker: its green is no evidence. Budi
+- A PR that touches `.github/` or `tools/`, or lowers `minimum_tests.txt`, can change its own checker: its
+  green is no evidence. CI also fails when the minimum drops below `main`; a wanted drop needs a DN. Budi
   reads it and runs `main`'s version of the check on it.
 
 ## Take-over check
