@@ -140,7 +140,7 @@ Source: the Canva design document of open question 4 (look and proportions); fin
 - [ ] No personal name, address or local path in file metadata or captures
 
 ## ART-013 · Mandatory upload of designs and assets
-Window: this week (by 5 Dec 2026) · Depends: — · Done when: every design and asset made for RFL so far has a manifest row and is in this repository or, if blocked, in Budi's own copy; Budi has opened each file; nothing exists only in Canva or on one personal computer, except files whose licence forbids sharing, which are in Budi's full manifest only
+Window: this week (by 5 Dec 2026) · Depends: DOC-013 · Done when: every design and asset made for RFL so far has a manifest row and is in this repository or, if blocked, in Budi's own copy; Budi has opened each file; nothing exists only in Canva or on one personal computer, except files whose licence forbids sharing, which are in Budi's full manifest only
 Assignee: Rafif (RAF)
 Source: Budi's instruction of 30 Nov 2026; storage in this repository per DN-010
 

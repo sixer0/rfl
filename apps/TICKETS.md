@@ -186,6 +186,7 @@ Window: this week (by 5 Dec 2026) · Depends: APP-001 · Done when: importer rej
 Assignee: Rafif (RAF)
 Source: PR 8, commit `02e5c9c`, `CsvTable`, `StringRow`, `StringTableImporter`, `Loc`, `LocLabel`, `Localization/`, `AddressableAssetsData/`, `ui_strings.csv`, `StringTableTests.cs`, each with its `.meta`
 
+- [ ] Tests that need Unity go in Assets/RFL/Tests/EditMode/Unity/ (StringTableTests included); the core suite skips that folder
 - [ ] LocDir inlined; no reference to ProjectSetup or Glyphs
 - [ ] Rows that promise Versus or CPU features removed; robot.*, move.* and ui.class.* rows kept
 - [ ] Import ui_strings.csv into the ID and EN tables; copy itself stays in STO-007
@@ -308,14 +309,16 @@ Source: first box of APP-002; DN-007
 - [ ] No secret, environment, write permission or pull_request_target in any workflow
 - [ ] A failing test and a compile error each shown red once on GitHub
 - [ ] core-tests added by Budi to the required checks of protect-main
+- [ ] No build file outside tools/core_tests can change the run; minimum test count enforced; Sim and Data build as Unity builds them
 - [ ] tools/ci_handoff.md: how to run, read results, what is not covered, what not to touch
 - [ ] Rafif repeats the red and green run and takes over day-to-day upkeep; .github/ and tools/ stay reviewed by Budi
 
 ## APP-036 · Controls and rules from the design document
-Window: this week (by 5 Dec 2026) · Depends: APP-016, DOC-010 · Done when: every control and movement rule of the named design revision that the port can express is tested, and each one it cannot express has a ticket or a backlog line
+Window: this week (by 5 Dec 2026) · Depends: APP-016 · Done when: every control and movement rule of the named design revision that the port can express is tested, and each one it cannot express has a ticket or a backlog line
 Assignee: Rafif (RAF)
 Source: DN-011, CR-03; the design document revision named in open-questions.md
 
+- [ ] Open question 7 answered (design revision named)
 - [ ] Table of design rule, port behaviour, and kept, changed or later given to Budi directly; Budi agrees before code changes; the repository holds rule numbers and results only
 - [ ] Attack buttons and movement of the training slice follow the design document; actions it excludes cannot be reached from input
 - [ ] Test per changed control; InputFrame change, if any, needs a new DN

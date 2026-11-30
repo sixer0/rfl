@@ -129,7 +129,7 @@ Assignee: Budi (BUD) with C-BUD
 - [ ] Next week's tickets chosen by Budi
 
 ## DOC-013 · Publish marks for the asset manifest
-Window: this week (by 5 Dec 2026) · Depends: DOC-010 · Done when: every manifest row is marked publish or blocked by Budi, with the list's SHA-256 in Budi's own comment
+Window: this week (by 5 Dec 2026) · Depends: — · Done when: every manifest row is marked publish or blocked by Budi, with the list's SHA-256 in Budi's own comment
 Assignee: Budi (BUD)
 
 - [ ] Full manifest received from Rafif
