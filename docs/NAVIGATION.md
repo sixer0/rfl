@@ -1,7 +1,7 @@
 # Navigation Rules — RFL
 
 How to find anything in this repo in one hop, and how to keep it findable. The README is
-the only entry point; this file is the map behind it. Binding for humans and Claude seats.
+the only entry point; this file is the map behind it. Binding for humans and agents.
 
 ## Principles
 
@@ -47,7 +47,7 @@ the only entry point; this file is the map behind it. Binding for humans and Cla
 |---|---|---|---|
 | Rafif | Chapters 1, 2, 3, 5, 6 | 6, 8, 9, 11, 12, 14, 17, 18, 19, 20, 21, 26 | 14 (master schedule), 17, 18, 19 |
 | Budi | Chapters 1, 2, 4, 5, 13, sections 1.7–1.8 | Parts II, III, IV in full; 10, 24, 25, 29 | 14, 15, 22, 29 |
-| Claude seat (Budi's) | Section 1.2, chapter 2 | only the chapter named on the card | the card's chapter, Annex B |
+| Agents (AI-RAF, C-BUD) | Section 1.2, chapter 2 | only the chapter named on the card | the card's chapter, Annex B |
 
 Chapter numbers refer to files in `docs/manual/`; the manual itself is the source, this
 table mirrors its Table 1.5.

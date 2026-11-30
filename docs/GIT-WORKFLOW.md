@@ -1,7 +1,7 @@
 # Git Workflow — RFL
 
 Commit, branch, push and merge rules for this project, binding from D−28 to D44 and for
-every Claude seat. The repository pair is described in README.md; process context lives in
+every person and agent (AI-RAF and C-BUD). The repository pair is described in README.md; process context lives in
 WORKING-RULES.md and SDLC.md. MUST / SHOULD / MAY follow RFC 2119 as in CODING-STANDARD.md.
 
 ## Remotes
@@ -40,7 +40,7 @@ git remote set-url --push swarm DISABLED
 ## Branches and worktrees
 
 Every work row runs in its own branch, in its own worktree. Two rows never share a branch;
-one branch never carries boxes from two cards. This keeps each overnight queue isolated:
+one branch never carries boxes from two cards. This keeps each card isolated:
 a seat can run three cards at once without stashing or mixing diffs.
 
 - One branch per ticket row (one card `C-nnnn`), named `<area>-<ticket>-<slug>`, lowercase,
@@ -89,8 +89,8 @@ Check: tools/run-tests.sh -> EditMode 214 passed, determinism hash equal on both
 
 ## Pushing
 
-- Push your branch to `origin` at each natural break; the night queue only sees pushed
-  cards. Evening push lands by 18:00 seat time so the queue can run overnight.
+- Push your branch to `origin` at each natural break; the night queue only reviews
+  pushed work. Evening push lands by 18:00 so Budi's seat can review it overnight.
 - Update from upstream with `git pull --rebase origin main`; keep your branch linear.
 - Force-push is allowed only on your own branch, only with `--force-with-lease`. Never
   force-push `origin main`.
@@ -115,7 +115,8 @@ Check: tools/run-tests.sh -> EditMode 214 passed, determinism hash equal on both
   Unity suites attach through `tools/run-tests.sh` once APP-002 lands.
 - Merge requires a clean review: zero HIGH and zero CRITICAL findings across code review
   (structure, duplication, dependency impact) and security review (secrets, injection,
-  permission escalation). Both verdicts are quoted in the PR body; an open HIGH or
+  permission escalation). C-BUD prepares both verdicts after the PR opens and Budi confirms
+  them; the PR author does not write them. Both verdicts are quoted in the PR body; an open HIGH or
   CRITICAL keeps the PR out of main.
 - Reversible by standard: one concern per PR, small enough to revert as a single commit.
   Rename-only changes land separately from behaviour changes; a revert of one card must

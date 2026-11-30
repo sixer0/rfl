@@ -1,7 +1,7 @@
 # SDLC Mandatory Rules and Workflow — RFL
 
-Binding for the whole development window (D−28 to D44) and every Claude session on
-Budi's seat. Words MUST / SHOULD / MAY follow RFC 2119 as defined in CODING-STANDARD.md.
+Binding for the whole development window (D−28 to D44) and every
+agent session, AI-RAF and C-BUD alike. Words MUST / SHOULD / MAY follow RFC 2119 as defined in CODING-STANDARD.md.
 These rules decide what a gate checks; WORKING-RULES.md holds the surrounding process
 detail, TIMELINE.md the dates. A rule here is broken only with a written waiver from Rafif
 and Budi together (see rule 17).

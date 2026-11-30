@@ -1,6 +1,6 @@
 # Working Rules — RFL
 
-How the team and the Claude seats operate on this repo. Derived from Production Manual
+How the team and its agents operate on this repo. Derived from Production Manual
 `002/GSP/KT-XI-2026 Rev A` (Chapter 1 grammar, FM decisions, CD decisions). Binding for
 humans and agents alike.
 
@@ -52,8 +52,8 @@ The project is worked by two people only, Budi and Rafif. No one else contribute
 
 - Days are relative: Phase 0 D−28→D0, production D1→D30, demo live D30, review D44.
 - Adults: at most 9 hours a day, 54 a week, 6 days in 7, rest days staggered.
-- The project never stops: agents run queued cards overnight; the night queue loads at
-  18:00 on Budi's seat, for planning and review tasks only.
+- The night queue loads at 18:00 on Budi's seat, for planning and review tasks only.
+  Rafif's cards run only while Rafif drives.
 
 ## Task cards
 
@@ -78,7 +78,7 @@ The project is worked by two people only, Budi and Rafif. No one else contribute
 
 ## Changes, decisions, questions
 
-- Anyone — including a Claude agent via the open-questions file — may raise a change
+- Anyone — including an agent via the open-questions file — may raise a change
   request. Budi triages within one working day: severity S1/S2/S3, whether it touches a
   framing decision, money, accounts or a gate; copy to
   `docs/decisions/changes/CR-nn.md`.

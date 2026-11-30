@@ -27,7 +27,8 @@ Every term this board uses, one line each. Wordings follow Production Manual
 - **Phase 0** — the run-up: standards, locks, repository and pipeline setup, Steam onboarding.
 - **Worked example** — D−28 = Sun 6 Dec 2026, D1 = Mon 4 Jan 2027, D30 = Tue 2 Feb 2027,
   D44 = Tue 16 Feb 2027. Shift the start by moving D−28; procedures never change.
-- **Night queue** — cards queued to run overnight on each owner's seat; loads at 18:00 seat time.
+- **Night queue** — planning and review cards queued overnight on Budi's seat (C-BUD) only;
+  loads at 18:00. Rafif's cards never run unattended: Rafif reads every diff.
 - **Tuning window** — scheduled slot in the day plan where tuning data may change.
 
 ## Gates
