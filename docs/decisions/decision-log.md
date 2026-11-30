@@ -6,7 +6,7 @@ Newest on top. DN-001 to DN-011 were drafted by C-BUD on 2026-11-30. How an acce
   and the commit of the text then in main. It takes effect when Budi merges that change (DN-012).
 - **Rafif** writes on the PR the entry names (PR 15 for DN-001 to DN-011) in Rafif's own words, naming the DN and the commit. A comment on
   an earlier commit does not count when that entry changed. No agent writes it for Rafif.
-- An entry with two deciders is in force only when both lines are there. An unanswered item stays open.
+- An entry with two deciders is in force only when both lines are there (one exception: DN-013, departure 9). An unanswered item stays open.
 
 ```text
 DN-013 | 2026-11-30 | decider: BUD and RAF (replaces parts of DN-010 and DN-012, named below)
@@ -29,7 +29,8 @@ the answer to open question 7. In DN-012, "publish marks" falls away; merges sta
 DN-010 stays. C-BUD noted that a pushed branch is public before the check, and recommended a private repository.
 Revisit: if a file is pushed that fails the list, or the repository becomes private. If RAF rejects this entry,
 the card texts of b4ab705 return.
-Status: BUD accepted 2026-11-30. Budi in the session: "DN 13 sudah saya dan rafif setujui langsung jadi langsung
+Status: BUD accepted 2026-11-30; the commit of the text Budi and Rafif spoke about is not recorded, Budi's merge
+decides on this text. Budi in the session: "DN 13 sudah saya dan rafif setujui langsung jadi langsung
 apply saja". RAF: agreement reported by Budi; no words of Rafif are on GitHub when this is written, and which
 text Rafif read is not recorded. In force when Budi merges this line (departure 9). Until then DN-010 holds.
 
