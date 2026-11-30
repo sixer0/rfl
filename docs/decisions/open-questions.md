@@ -4,8 +4,8 @@ Newest at the bottom. Budi appends the answer below the line; an agent never ans
 
 ```text
 1 | 2026-11-30 | C-BUD | card C-0006 | Height of the main character: ART-002 says about 1.9 m;
-RobotView.cs at 02e5c9c draws STANDARD at 2.5 m. What does the Canva design document say, and
-which one holds? Needed before the Blender remodel is exported.
+RobotView.cs at 02e5c9c draws STANDARD at 2.5 m. The design
+document decides (DN-011); C-BUD has not seen its character sheets. Which height is there? Needed before the Blender remodel is exported.
 
 2 | 2026-11-30 | C-BUD | card C-0006 | PROVENANCE.md path: DOC-007 and WORKING-RULES say
 Assets/_Project/Art/Generated/, STRUCTURE says asset_src/Art/Generated/. Which one?
@@ -24,7 +24,6 @@ or only use one as reference? A remodel traced over a generated mesh may keep it
 6 | 2026-11-30 | C-BUD | card C-0006 | Which robot is the main character this week? ART-012 is written
 for STANDARD; the design document differs. Details are with Budi, not in this public file.
 
-7 | 2026-11-30 | C-BUD | cards C-0005, C-0007, C-0009 | Design document or manual and tickets, for controls,
-round rules and engine version? Details are with Budi. Until answered, the tickets stay in force and
-work continues.
+7 | 2026-11-30 | C-BUD | cards C-0007, C-0009, C-0016 | Which exported revision of the design document is
+named as the source (DN-011)? Needed before APP-036; until then APP-016 continues unchanged.
 ```

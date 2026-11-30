@@ -1,6 +1,6 @@
 # Decision log
 
-Newest on top. DN-001 to DN-010 were drafted by C-BUD on
+Newest on top. DN-001 to DN-011 were drafted by C-BUD on
 2026-11-30 as proposals. Each named decider accepts or rejects in their own words on PR 15, naming
 the DN and the commit SHA. A comment on an earlier SHA does not count when that entry changed. No
 agent writes, posts, edits or records an acceptance for a person. PR 15 merges only when every
@@ -8,6 +8,17 @@ entry is accepted; a rejected entry is removed or rewritten first. Deciders put 
 their comment in the Status line themselves, in the PR that closes C-0011.
 
 ```text
+DN-011 | 2026-11-30 | decider: BUD and RAF (changes what SDLC rules 6 to 8 point at)
+The Canva design document is the main source of truth for game design, look and controls.
+Options: design document vs production manual and tickets as first source.
+Evidence: Budi's instruction of 30 Nov; the document and the tickets differ (open question 7).
+Choice: the design document wins over the manual and the tickets on game design, look and controls. It
+counts only as an exported, dated revision named by Budi, not as the live link. Process rules,
+engineering standards and determinism stay with the repository documents. Unity stays 6000.3.28f1: the document names two versions.
+Where the document contradicts itself or is silent: open-questions.md.
+Revisit: at each new exported revision.
+Status: proposed
+
 DN-010 | 2026-11-30 | decider: BUD and RAF (for RAF's own work)
 Designs and asset sources are stored in this public repository, under asset_src/, with Git LFS.
 Options: this public repository vs a private repository vs a folder on Budi's computer only.
@@ -45,10 +56,14 @@ Revisit: when docs/manual/ lands.
 Status: proposed
 
 DN-007 | 2026-11-30 | decider: BUD and RAF (waiver of SDLC rule 11)
-Until APP-002 lands, PRs 13 to 16 and cards C-0001 to C-0015 may merge without Linux, Mac and Windows test jobs.
-Options: interim waiver vs build APP-002 before any other card.
-Evidence: no Unity job exists; rule 11 read strictly would block every merge, APP-002 included.
-Choice: waiver. APP-002 itself brings its own green jobs. Code cards quote a local Mac run with Unity version and commit; after APP-031 through tools/run-tests.sh. Rule 12 is not waived, and no gate or release passes on this waiver.
+Budi's side builds the CI pipeline first and hands it to Rafif; a narrow waiver covers the gap.
+Options: interim waiver for every card vs build the Linux pipeline first.
+Evidence: no Unity job exists; rule 11 read strictly blocks every merge, the pipeline included.
+Choice: pipeline first (APP-031, APP-035, by BUD + C-BUD, then handed to RAF). Until unity-linux is a
+required check, only the documents of PRs 13 to 16 and the pipeline itself may merge, the pipeline with a
+quoted Mac run. After that every code card needs unity-linux green plus a Mac run through
+tools/run-tests.sh. Waived until APP-002 lands: Windows and hosted Mac jobs. Rule 12 is not waived; no
+gate or release passes on this waiver. Runner on a personal PC: not used while the repository is public.
 Revisit: ends on 11 Dec 2026 or when APP-002 lands, whichever is first.
 Status: proposed
 
