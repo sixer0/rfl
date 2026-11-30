@@ -14,14 +14,15 @@ pad atau keyboard → pukul dummy → kembali ke menu.**
 | Sel 1 Des | C-0002 | APP-003 | Tiket fixed-point ditutup dengan bukti | C-0001 |
 | Rab 2 Des | C-0003 | APP-031 | Skrip test lokal | C-0001 |
 | Rab 2 Des | C-0004 | APP-017 | String table ID dan EN | C-0001 |
-| Kam 3 Des | C-0006 | ART-012 | Model karakter utama v0 | Jawaban open-questions 1–3 |
+| Kam 3 Des | C-0006 | ART-012 | Model karakter utama (remodel Blender) | Jawaban open-questions 1–5 |
 | Kam 3 Des | C-0005 | APP-016 | Port simulasi, 7.1 dan 7.3 beres | C-0002, C-0003 |
 | Jum 4 Des | C-0007 | APP-032 | Input pad dan keyboard | C-0005 |
-| Jum 4 Des | C-0008 | APP-034 | Menu utama dan pilih Training | C-0001, C-0004 |
+| Jum 4 Des | C-0008 | APP-034 | Menu utama dan pilih Training | C-0001, C-0004, C-0007 |
 | Sab 5 Des | C-0009 | APP-033 | Karakter bisa dikontrol di training | C-0005 sampai C-0008 |
 
-Tanggal ini usulan dan belum dicek terhadap kapasitas. Jam kerja dan hari istirahat mengikuti
-WORKING-RULES. Kalau waktu kurang: sederhanakan bentuk model dulu, lalu kurangi pose, lalu geser
+Pekerjaan asset sudah berjalan paralel, jadi C-0006 tidak menunggu kode. Tanggal ini usulan;
+jalur penentunya C-0005, C-0007, C-0008, lalu C-0009. Jam kerja dan hari istirahat mengikuti
+WORKING-RULES. Kalau waktu kurang: sederhanakan detail permukaan model dulu, lalu kurangi pose, lalu geser
 C-0009 utuh. Regression test, provenance dan review tidak dipotong. Beri tahu Budi begitu satu card
 terlihat meleset. DOC-008 (C-0014) pindah ke minggu depan.
 
@@ -39,14 +40,16 @@ terlihat meleset. DOC-008 (C-0014) pindah ke minggu depan.
 
 ## 3. Sebelum mulai
 
-1. Tulis setuju atau keberatan atas DN-001, DN-002, DN-003 dan DN-007 di PR 15.
+1. Tulis sendiri setuju atau keberatan atas DN-001, DN-002, DN-003, DN-007 dan DN-008 di PR 15, dengan
+   SHA commit yang kamu baca. Persetujuanmu atas DN-003 pukul 07:20 UTC berlaku untuk teks lama; teksnya
+   sudah berubah, jadi perlu ditulis ulang.
 2. Tunggu Budi me-merge PR 14, 13, 15 dan 16. Mulai hanya kalau card ada di `docs/cards/` pada `main`.
 3. Pakai branch baru dari `main`, satu branch per card. Jangan push lagi ke branch PR 7 dan PR 8.
 4. Cek author sebelum push; alamatnya harus noreply:
    ```bash
    git log origin/main..HEAD --format='%h %an %ae %ce'
    ```
-   Salin isi file dari PR 7 dan 8 lalu commit ulang. Jangan cherry-pick tanpa mengganti author.
+   Salin isi file **beserta `.meta`** dari PR 7 dan 8 lalu commit ulang. Jangan cherry-pick tanpa mengganti author.
 
 ## 4. Petunjuk per card
 
@@ -64,7 +67,8 @@ terlihat meleset. DOC-008 (C-0014) pindah ke minggu depan.
 - Kutip satu run untuk setiap kasus, termasuk 0 test. Kembalikan perubahan ujinya.
 
 ### C-0004 String table
-- Ikuti langkah 3 di `rafif_review_handoff.md`. Buang baris Versus/CPU yang menjanjikan fitur.
+- Daftar file ada di card. Inline `LocDir`, dan jangan bawa `ProjectSetup` atau `Glyphs`.
+- Buang baris Versus/CPU yang menjanjikan fitur. Baris `robot.*`, `move.*` dan `ui.class.*` tetap.
 
 ### C-0005 Port simulasi
 - Tulis test yang gagal dulu untuk 7.1 dan 7.3, kutip kegagalannya, baru perbaiki.
@@ -74,23 +78,27 @@ terlihat meleset. DOC-008 (C-0014) pindah ke minggu depan.
   berubah dengan alasan tertulis.
 
 ### C-0006 Model karakter utama
-- Desain orisinal, blockout, bagian kaku per sendi. Buat di Blender atau dari primitive Unity.
-- Jangan pakai hasil generator lokal: lisensinya belum diputuskan (DN-009).
+- Acuan tampilan dan proporsi: dokumen desain di Canva. Final: remodel di Blender.
+- Mulai dengan mencatat pekerjaan yang sudah ada: file, tool, asal, sudah atau belum selesai.
+- Mesh dan tekstur hasil generator hanya referensi, tidak ikut masuk repo (DN-009). Tulis jujur kalau
+  remodel dijiplak langsung dari mesh hasil generator, dan tunggu jawaban open-questions 5.
 - Jangan mengambil aset dari repo `swarm`; repo itu hanya pembanding.
-- Nama joint konsisten, pivot di kaki, menghadap +Z. Baris PROVENANCE di commit yang sama.
+- Nama joint persis seperti di card. Cek metadata file supaya tidak memuat nama atau path pribadi.
+- Hapus baris "no binaries ship yet" di `.gitattributes` hanya lewat card ini, setelah DN-009 disetujui.
 
 ### C-0007 Input
-- Baca device sekali per tick. Tap yang lebih pendek dari satu tick tetap terbaca.
+- Tekanan tombol ditangkap setiap frame render, lalu satu `InputFrame` diambil per tick.
 - Uji paritas pad dan keyboard dengan device tiruan di test, bukan jalur inject di build.
 
 ### C-0008 Menu utama
 - Layar: title, pilih mode (Training pertama, Versus terlihat tapi nonaktif), quit.
+- Daftar file dan dependensi yang harus dilepas ada di card. Bahasa mengikuti sistem.
 - Settings, credits, difficulty dan robot select tidak termasuk.
 - Pad dan keyboard harus sama-sama bisa masuk dan kembali.
 
 ### C-0009 Wiring karakter ke training
 - Alur data satu arah: device → `InputFrame` → `Simulation.Tick` → `MatchState` → view.
-- View tidak pernah menulis `MatchState`. Tidak ada physics, root motion, atau Animator state machine.
+- Match driver yang memegang `MatchState`; view hanya membaca. KO di-reset otomatis. Tidak ada physics, root motion, atau Animator state machine.
 - Pose dihitung dari frame simulasi; interpolasi hanya untuk gambar.
 - Tinggi model tidak mengubah hitbox. Hitbox tetap dari simulasi.
 - Dummy diam sudah cukup. Frame data, history, overlay dan dummy menyerang tetap di APP-010.
