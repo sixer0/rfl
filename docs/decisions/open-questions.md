@@ -6,6 +6,8 @@ Newest at the bottom. Budi's answer is recorded below the line (DN-012); an agen
 1 | 2026-11-30 | C-BUD | card C-0006 | Height of the main character: ART-002 says about 1.9 m;
 RobotView.cs at 02e5c9c draws STANDARD at 2.5 m. The design
 document decides (DN-011); C-BUD has not seen its character sheets. Which height is there? Needed before the Blender remodel is exported.
+1 | 2026-11-30 | answer by Budi, option picker, recorded by C-BUD: 2.3 m within 2 % (manual chapter 18), unless the
+exported design document names another height.
 
 2 | 2026-11-30 | C-BUD | card C-0006 | PROVENANCE.md path: DOC-007 and WORKING-RULES say
 Assets/_Project/Art/Generated/, STRUCTURE says asset_src/Art/Generated/. Which one?
@@ -13,6 +15,7 @@ Assets/_Project/Art/Generated/, STRUCTURE says asset_src/Art/Generated/. Which o
 
 3 | 2026-11-30 | C-BUD | card C-0006 | Which manual chapter governs the robot model? C-BUD has
 not read the PDF text; the card leaves it blank.
+3 | 2026-11-30 | answer by Budi, option picker, recorded by C-BUD: chapter 18. Other card chapters corrected with it.
 
 4 | 2026-11-30 | C-BUD | card C-0006 | Which Canva document and revision is the reference, and who
 holds its rights? Title and revision only here: this
@@ -28,4 +31,6 @@ for STANDARD; the design document differs. Details are with Budi, not in this pu
 
 7 | 2026-11-30 | C-BUD | cards C-0007, C-0009, C-0016 | Which exported revision of the design document is
 named as the source (DN-011)? Needed before APP-036; until then APP-016 continues unchanged.
+7 | 2026-11-30 | answer by Budi, option picker, recorded by C-BUD: the revision is Game Plan v1.2, export still to come.
+APP-036 and ART-012 start only when Budi holds the exported file.
 ```

@@ -108,10 +108,10 @@ Source: Rafif's review of commit `9f17d78`
 Window: this week (by 5 Dec 2026) · Depends: — · Done when: DN-001 to DN-011 accepted or rejected in writing; cards C-0001 to C-0021 exist; every open question of the week answered
 Assignee: Budi (BUD) with C-BUD
 
-- [ ] DN-001 to DN-011 decided by Budi; DN-001, DN-002, DN-003, DN-007, DN-008, DN-010 and DN-011 also by Rafif
+- [x] DN-001 to DN-011 decided by Budi; DN-001, DN-002, DN-003, DN-007, DN-008, DN-010 and DN-011 also by Rafif
 - [x] Cards C-0001 to C-0021 under docs/cards/
 - [x] CR-01, CR-02 and CR-03 decided by Budi, recorded under DN-012
-- [ ] DN-012 and CR-04 in main by Budi's merge
+- [x] DN-012 and CR-04 in main by Budi's merge
 - [x] decision-log.md and open-questions.md under docs/decisions/
 
 ## DOC-011 · Two-person capacity replan

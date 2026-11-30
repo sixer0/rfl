@@ -31,7 +31,7 @@ counts only as an exported, dated revision named by Budi, not as the live link. 
 engineering standards and determinism stay with the repository documents. Unity stays 6000.3.28f1.
 Where the document contradicts itself or is silent: open-questions.md.
 Revisit: at each new exported revision.
-Status: BUD accepted 2026-11-30, option picker, text then in main adc26b7, recorded by C-BUD. RAF: pending. Not in force.
+Status: BUD accepted 2026-11-30, option picker, text then in main adc26b7, recorded by C-BUD. RAF accepted 2026-11-30, own comment [1]. In force when Budi merges this line.
 
 DN-010 | 2026-11-30 | decider: BUD and RAF (RAF for RAF's own work; BUD and RAF for the exception, C-0015 only, to one PR per card and all boxes ticked)
 Designs and asset sources are stored in this public repository, under asset_src/, with Git LFS.
@@ -47,7 +47,7 @@ no agent sets, changes or infers publish. The full manifest, kept by Budi, cover
 every asset file added here (SDLC rule 21); ledger.csv stays the census. C-0015 may land in several
 PRs: each ticks only its own boxes and the card closes with the last. C-BUD recommended a private repository.
 Revisit: when a blocked licence is cleared, or storage passes the Git LFS quota.
-Status: BUD accepted 2026-11-30, option picker, text then in main adc26b7, recorded by C-BUD. RAF: pending. Not in force.
+Status: BUD accepted 2026-11-30, option picker, text then in main adc26b7, recorded by C-BUD. RAF accepted 2026-11-30, own comment [1]. In force when Budi merges this line.
 
 DN-009 | 2026-11-30 | decider: BUD
 The Canva design document sets the look of the main character; the model
@@ -67,7 +67,7 @@ Options: wait for the import vs read the PDF.
 Evidence: SDLC rule 7 names docs/manual/, which is not in main.
 Choice: read the PDF; quote chapter and page in the PR. An unclear value goes to open-questions.md.
 Revisit: when docs/manual/ lands.
-Status: BUD accepted 2026-11-30, option picker, text then in main adc26b7, recorded by C-BUD. RAF: pending. Not in force.
+Status: BUD accepted 2026-11-30, option picker, text then in main adc26b7, recorded by C-BUD. RAF accepted 2026-11-30, own comment [1]. In force when Budi merges this line.
 
 DN-007 | 2026-11-30 | decider: BUD and RAF (waiver of SDLC rule 11 and, for the pipeline PR, of two GIT-WORKFLOW rules)
 Budi's side builds a CI pipeline without secrets first and hands it to Rafif; a narrow waiver covers the gap.
@@ -83,7 +83,7 @@ APP-002 lands: Unity jobs in CI. Rule 12 is not waived; no gate or release passe
 secret and no self-hosted runner while the repository is public. The pipeline PR may carry C-0003 and
 C-0017 together and merge with the boxes open that only GitHub, Budi or Rafif can close afterwards.
 Revisit: ends on 11 Dec 2026 or when APP-002 lands; Budi and Rafif decide the Unity route before that date.
-Status: BUD accepted 2026-11-30, option picker, text then in main adc26b7, recorded by C-BUD. RAF: pending. Not in force.
+Status: BUD accepted 2026-11-30, option picker, text then in main adc26b7, recorded by C-BUD. RAF accepted 2026-11-30, own comment [1]. In force when Budi merges this line.
 
 DN-006 | 2026-11-30 | decider: BUD
 POWER and SPEED rows, MatchMode and CpuLevel enter main as inert data with APP-016.
@@ -116,7 +116,7 @@ Options: temporary waiver vs APP-005 before the port.
 Evidence: no importer exists; finding 7.5 lists values that differ from the manual.
 Choice: waiver for values carried from 8beff27 only. Each has a backlog line: card, file:line, manual value, code value. No new tuning literal.
 Revisit: ends when APP-005 closes; APP-007 cannot close before it.
-Status: BUD accepted 2026-11-30, option picker, text then in main adc26b7, recorded by C-BUD. RAF: pending. Not in force.
+Status: BUD accepted 2026-11-30, option picker, text then in main adc26b7, recorded by C-BUD. RAF accepted 2026-11-30, own comment [1]. In force when Budi merges this line.
 
 DN-002 | 2026-11-30 | decider: BUD and RAF
 The Windows check of APP-001 moves to APP-002; APP-003 gets its Windows proof from core-tests; the frame-rate box is reworded.
@@ -126,7 +126,7 @@ CODING-STANDARD asks for VSync and allows rendering above 60 Hz.
 Choice: move the APP-001 check; simulation stays at 60 ticks/s and rendering follows VSync. APP-004 and SDLC
 rule 12 stay. Cards may merge before Windows Unity evidence; no gate or release may.
 Revisit: when a Windows Unity route is decided, and by 11 Dec 2026 at the latest.
-Status: BUD accepted 2026-11-30, option picker, text then in main adc26b7, recorded by C-BUD. RAF: pending. Not in force.
+Status: BUD accepted 2026-11-30, option picker, text then in main adc26b7, recorded by C-BUD. RAF accepted 2026-11-30, own comment [1]. In force when Budi merges this line.
 
 DN-001 | 2026-11-30 | decider: BUD and RAF
 PR 10 and PR 11 stay in main although boxes were open when they merged.
@@ -134,5 +134,11 @@ Options: accept in writing vs revert PR 11 and PR 10.
 Evidence: a47ccb6 compiled without errors and passed 34 RFL EditMode tests, run by C-BUD on Unity 6000.3.29f1, macOS only.
 Choice: accept; open work is in C-0001 (APP-001), C-0002 (APP-003) and APP-002. This records no review.
 Revisit: if C-0001 or C-0002 is not merged by 5 Dec 2026.
-Status: BUD accepted 2026-11-30, option picker, text then in main adc26b7, recorded by C-BUD. RAF: pending. Not in force.
+Status: BUD accepted 2026-11-30, option picker, text then in main adc26b7, recorded by C-BUD. RAF accepted 2026-11-30, own comment [1]. In force when Budi merges this line.
 ```
+
+[1] Comment by rafif-glitch on PR 15, 2026-11-30 09:18 UTC, read on GitHub and not edited then: "agree to DN 001 - 011
+ref `adc26b7`". https://github.com/sixer0/rfl/pull/15#issuecomment-7274026478
+The texts of DN-001 to DN-011 were compared by script between adc26b7 and f4a832f: unchanged apart from
+Status lines. C-BUD links the comment and wrote nothing for Rafif. The account was checked; who typed the comment cannot be
+seen on GitHub.
