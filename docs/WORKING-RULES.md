@@ -87,7 +87,7 @@ The project is worked by two people only, Budi and Rafif. No one else contribute
 - Severity timing: S1 same day and every reader told; S2 with the next daily build; S3
   held for Edition 2. Waiving a hero item or an S1/S2 defect needs Rafif and Budi together.
 - Manual edits happen only on a `manual-cr-nn` branch after an approved CR; the folder
-  `docs/manual/` is deny-edited in `.claude/settings.json`. The PDF rebuilds from the
+  `docs/manual/` will be deny-edited in `.claude/settings.json` (planned, DOC-004). The PDF rebuilds from the
   same Markdown files so print and repository cannot drift.
 
 ## Evidence before done

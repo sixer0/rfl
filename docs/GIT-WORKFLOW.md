@@ -117,7 +117,8 @@ Check: tools/run-tests.sh -> EditMode 214 passed, determinism hash equal on both
   (structure, duplication, dependency impact) and security review (secrets, injection,
   permission escalation). Reviewer agents on Budi's seat prepare both; an agent session that wrote
   any part of the diff never prepares its verdict. Budi reads line by line and confirms
-  both on the PR at the commit SHA; no agent writes that confirmation. Both
+  both on the PR at the commit SHA; no agent writes that confirmation. New commits
+  need a new one. The authoring session links or quotes the reviewer's verdict unedited. Both
   verdicts are quoted in the PR body; an open HIGH or CRITICAL keeps the PR out of main.
 - Reversible by standard: one concern per PR, small enough to revert as a single commit.
   Rename-only changes land separately from behaviour changes; a revert of one card must

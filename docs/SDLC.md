@@ -66,7 +66,7 @@ and Budi together (see rule 17).
     options, evidence, choice and revisit condition; newest on top. An unrecorded decision
     does not exist.
 19. Manual files under `docs/manual/` are edited only on a `manual-cr-nn` branch after an
-    approved CR; the deny rule in `.claude/settings.json` enforces it. The PDF rebuilds
+    approved CR; review enforces it; the deny rule in `.claude/settings.json` is planned (DOC-004). The PDF rebuilds
     from the same Markdown so print and repository cannot drift.
 
 ### Hygiene
