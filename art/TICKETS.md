@@ -140,16 +140,19 @@ Source: the Canva design document of open question 4 (look and proportions); fin
 - [ ] No personal name, address or local path in file metadata or captures
 
 ## ART-013 · Mandatory upload of designs and assets
-Window: 30 Nov – 2 Dec 2026 · Depends: — · Done when: every design and asset made so far is in the project storage with a manifest row, Budi has opened each listed file from there, and nothing exists only in Canva or on a personal computer
+Window: 30 Nov – 2 Dec 2026 · Depends: — · Done when: every design and asset made so far has a manifest row and is in this repository or, if blocked, in Budi's own copy; Budi has opened each file; nothing exists only in Canva or on one personal computer
 Assignee: Rafif (RAF)
-Source: Budi's instruction of 30 Nov 2026; storage place per DN-010
+Source: Budi's instruction of 30 Nov 2026; storage in this repository per DN-010
 
-- [ ] DN-010 decided: where the files go. Until then only the manifest is written, nothing is uploaded
+- [ ] Manifest asset_src/manifest.csv written first; Budi marks each row publish or blocked before that file is committed
+- [ ] Git LFS on for .blend, .fbx, .glb, .png, .psd, .wav, .pdf under asset_src/ and Assets/RFL/Art/, in .gitattributes before the first binary; no file over 100 MB
+- [ ] Layout: asset_src/design/ (Canva and document exports), asset_src/art/, asset_src/audio/
 - [ ] Canva design document exported in full: PDF, and PNG per character sheet at original resolution, with title, revision and export date
 - [ ] Every document the design refers to exported too: Game Architecture doc, Demo Robots sheet as CSV
 - [ ] Source files uploaded: .blend, textures, references, audio, concept images; not only the exports
 - [ ] Manifest row per file: path, type, maker, tool and AI involvement, origin, licence, holder, status (reference, draft, final), SHA-256, size
-- [ ] Files whose licence is unclear are marked blocked in the manifest and kept out of any public place
+- [ ] Files with unclear licence, generator output not cleared, or third-party elements are marked blocked: never committed, handed to Budi directly, kept by Budi in two copies
 - [ ] No personal data, account name, local path, password or token in files or metadata
-- [ ] Budi opens the files from the storage on another computer and compares SHA-256
-- [ ] Standing rule: new or changed design and asset work is uploaded the same working day
+- [ ] Published files get a PROVENANCE.md row; the copyright notice Budi gives stands beside them
+- [ ] Budi opens the files from a fresh clone, and the blocked ones from Budi's copy, and compares SHA-256
+- [ ] Standing rule: new or changed design and asset work is committed on a branch, or handed over if blocked, the same working day
