@@ -39,10 +39,6 @@ MonoBehaviour:
     m_Key: ui.menu.versus
     m_Metadata:
       m_Items: []
-  - m_Id: 300933122
-    m_Key: ui.menu.versus.desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 300933123
     m_Key: ui.menu.training
     m_Metadata:
@@ -67,60 +63,8 @@ MonoBehaviour:
     m_Key: ui.menu.quit.desc
     m_Metadata:
       m_Items: []
-  - m_Id: 300933129
-    m_Key: ui.versus.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933130
-    m_Key: ui.versus.pvp
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933131
-    m_Key: ui.versus.pvp.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933132
-    m_Key: ui.versus.cpu
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933133
-    m_Key: ui.versus.cpu.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933134
-    m_Key: ui.difficulty.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933135
-    m_Key: ui.difficulty.easy
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933136
-    m_Key: ui.difficulty.easy.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933137
-    m_Key: ui.difficulty.normal
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933138
-    m_Key: ui.difficulty.normal.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933139
-    m_Key: ui.difficulty.hard
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933140
-    m_Key: ui.difficulty.hard.desc
-    m_Metadata:
-      m_Items: []
   - m_Id: 300933141
     m_Key: ui.select.title
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933142
-    m_Key: ui.select.choose_for_cpu
     m_Metadata:
       m_Items: []
   - m_Id: 300933143
@@ -135,16 +79,8 @@ MonoBehaviour:
     m_Key: ui.select.p2
     m_Metadata:
       m_Items: []
-  - m_Id: 300933146
-    m_Key: ui.select.cpu
-    m_Metadata:
-      m_Items: []
   - m_Id: 300933147
     m_Key: ui.select.dummy
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933148
-    m_Key: ui.select.join
     m_Metadata:
       m_Items: []
   - m_Id: 300933149

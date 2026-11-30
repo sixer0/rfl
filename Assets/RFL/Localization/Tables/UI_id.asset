@@ -42,10 +42,6 @@ MonoBehaviour:
     m_Localized: Versus
     m_Metadata:
       m_Items: []
-  - m_Id: 300933122
-    m_Localized: Lawan pemain lain atau CPU.
-    m_Metadata:
-      m_Items: []
   - m_Id: 300933123
     m_Localized: Latihan
     m_Metadata:
@@ -70,60 +66,8 @@ MonoBehaviour:
     m_Localized: Tutup game.
     m_Metadata:
       m_Items: []
-  - m_Id: 300933129
-    m_Localized: Pilih lawan
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933130
-    m_Localized: Pemain vs Pemain
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933131
-    m_Localized: Dua pemain, dua perangkat.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933132
-    m_Localized: Pemain vs CPU
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933133
-    m_Localized: Lawan robot yang dikendalikan komputer.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933134
-    m_Localized: Tingkat kesulitan
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933135
-    m_Localized: Mudah
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933136
-    m_Localized: CPU bereaksi lambat dan jarang menangkis.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933137
-    m_Localized: Normal
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933138
-    m_Localized: CPU menangkis dan menghukum kesalahan besar.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933139
-    m_Localized: Sulit
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933140
-    m_Localized: CPU cepat, menangkis dan memakai kombo panjang.
-    m_Metadata:
-      m_Items: []
   - m_Id: 300933141
     m_Localized: Pilih robot
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933142
-    m_Localized: Pilih robot untuk CPU
     m_Metadata:
       m_Items: []
   - m_Id: 300933143
@@ -138,16 +82,8 @@ MonoBehaviour:
     m_Localized: P2
     m_Metadata:
       m_Items: []
-  - m_Id: 300933146
-    m_Localized: CPU
-    m_Metadata:
-      m_Items: []
   - m_Id: 300933147
     m_Localized: Boneka latihan
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933148
-    m_Localized: Tekan {0} di perangkat lain untuk bergabung
     m_Metadata:
       m_Items: []
   - m_Id: 300933149

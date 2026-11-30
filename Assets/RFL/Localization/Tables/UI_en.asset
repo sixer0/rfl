@@ -42,10 +42,6 @@ MonoBehaviour:
     m_Localized: Versus
     m_Metadata:
       m_Items: []
-  - m_Id: 300933122
-    m_Localized: Fight another player or the CPU.
-    m_Metadata:
-      m_Items: []
   - m_Id: 300933123
     m_Localized: Training
     m_Metadata:
@@ -70,60 +66,8 @@ MonoBehaviour:
     m_Localized: Close the game.
     m_Metadata:
       m_Items: []
-  - m_Id: 300933129
-    m_Localized: Choose your opponent
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933130
-    m_Localized: Player vs Player
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933131
-    m_Localized: Two players, two devices.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933132
-    m_Localized: Player vs CPU
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933133
-    m_Localized: Fight a computer-controlled robot.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933134
-    m_Localized: Difficulty
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933135
-    m_Localized: Easy
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933136
-    m_Localized: The CPU reacts slowly and rarely blocks.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933137
-    m_Localized: Normal
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933138
-    m_Localized: The CPU blocks and punishes big mistakes.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933139
-    m_Localized: Hard
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933140
-    m_Localized: The CPU is fast, blocks and uses long combos.
-    m_Metadata:
-      m_Items: []
   - m_Id: 300933141
     m_Localized: Choose your robot
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933142
-    m_Localized: Choose the CPU's robot
     m_Metadata:
       m_Items: []
   - m_Id: 300933143
@@ -138,16 +82,8 @@ MonoBehaviour:
     m_Localized: P2
     m_Metadata:
       m_Items: []
-  - m_Id: 300933146
-    m_Localized: CPU
-    m_Metadata:
-      m_Items: []
   - m_Id: 300933147
     m_Localized: Training dummy
-    m_Metadata:
-      m_Items: []
-  - m_Id: 300933148
-    m_Localized: Press {0} on another device to join
     m_Metadata:
       m_Items: []
   - m_Id: 300933149

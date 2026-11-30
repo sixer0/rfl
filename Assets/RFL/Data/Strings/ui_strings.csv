@@ -5,33 +5,17 @@ ui.title.press_any,Tekan tombol apa saja,Press any button
 ui.title.version,Versi {0},Version {0}
 ui.menu.title,Menu utama,Main menu
 ui.menu.versus,Versus,Versus
-ui.menu.versus.desc,Lawan pemain lain atau CPU.,Fight another player or the CPU.
 ui.menu.training,Latihan,Training
 ui.menu.training.desc,Latih gerakan melawan boneka latihan.,Practise against a training dummy.
 ui.menu.settings,Pengaturan,Settings
 ui.menu.settings.desc,"Bahasa, suara dan tampilan.","Language, sound and display."
 ui.menu.quit,Keluar,Quit
 ui.menu.quit.desc,Tutup game.,Close the game.
-ui.versus.title,Pilih lawan,Choose your opponent
-ui.versus.pvp,Pemain vs Pemain,Player vs Player
-ui.versus.pvp.desc,"Dua pemain, dua perangkat.","Two players, two devices."
-ui.versus.cpu,Pemain vs CPU,Player vs CPU
-ui.versus.cpu.desc,Lawan robot yang dikendalikan komputer.,Fight a computer-controlled robot.
-ui.difficulty.title,Tingkat kesulitan,Difficulty
-ui.difficulty.easy,Mudah,Easy
-ui.difficulty.easy.desc,CPU bereaksi lambat dan jarang menangkis.,The CPU reacts slowly and rarely blocks.
-ui.difficulty.normal,Normal,Normal
-ui.difficulty.normal.desc,CPU menangkis dan menghukum kesalahan besar.,The CPU blocks and punishes big mistakes.
-ui.difficulty.hard,Sulit,Hard
-ui.difficulty.hard.desc,"CPU cepat, menangkis dan memakai kombo panjang.","The CPU is fast, blocks and uses long combos."
 ui.select.title,Pilih robot,Choose your robot
-ui.select.choose_for_cpu,Pilih robot untuk CPU,Choose the CPU's robot
 ui.select.choose_for_dummy,Pilih robot untuk boneka latihan,Choose the dummy's robot
 ui.select.p1,P1,P1
 ui.select.p2,P2,P2
-ui.select.cpu,CPU,CPU
 ui.select.dummy,Boneka latihan,Training dummy
-ui.select.join,Tekan {0} di perangkat lain untuk bergabung,Press {0} on another device to join
 ui.select.ready,Siap,Ready
 ui.class.light,Kelas ringan,Light class
 ui.class.middle,Kelas menengah,Middle class
