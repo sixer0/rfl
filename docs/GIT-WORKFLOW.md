@@ -106,13 +106,14 @@ Check: tools/run-tests.sh -> EditMode 214 passed, determinism hash equal on both
 - Body per the STRUCTURE.md sample: closes-card line, bullets of what changed, evidence
   block quoting checks, the pair agent used (tool and model), reviewer name (Budi).
 - One PR per card; split oversized PRs before review.
-- Rafif authors the pull request; Budi reviews line by line; behaviour not named by the card is rejected at
+- Rafif authors the pull request and Budi reviews line by line; on BUD + C-BUD cards separate
+  reviewer agents review first and Budi reviews line by line; behaviour not named by the card is rejected at
   review (rule 9).
 - CI green is a merge requirement (rule 11). The pipeline watchdog runs on every push
   and pull request through `.github/workflows/ci.yml`: relative links resolve, ticket
   files keep the standard shape, the mission pointer is set, and the latest G-SEC verdict
   is PASS or an accepted CAUTION. Run it locally before pushing: `bash tools/watchdog.sh`.
-  Unity suites attach through `tools/run-tests.sh` once APP-002 lands.
+  `core-tests` runs the engine-free suite on Linux, Mac and Windows; Unity suites follow with APP-002.
 - Merge requires a clean review: zero HIGH and zero CRITICAL findings across code review
   (structure, duplication, dependency impact) and security review (secrets, injection,
   permission escalation). Reviewer agents on Budi's seat prepare both; an agent session that wrote

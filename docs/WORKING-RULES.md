@@ -26,7 +26,7 @@ The project is worked by two people only, Budi and Rafif. No one else contribute
 | RAF | Rafif | Main developer trainee, AI engineer and game director: design specs, tuning data, code, art, audio, playtests, one pull request per card |
 | BUD | Budi | Timeline and card planning, pull-request review, merges, repository rules, triage, money, accounts, legal holder, Steamworks, gate approval |
 | AI-RAF | Rafif's pair agent: any AI coding agent Rafif chooses, on his own account | Writes programs on Rafif's cards under Rafif's supervision; never accountable, never approves |
-| C-BUD | Claude seat on Budi's account | Planning drafts, review support and checks for Budi; acts only for Budi |
+| C-BUD | Claude seat on Budi's account | Planning drafts, review support, checks, and programs on BUD + C-BUD cards; acts only for Budi |
 
 - Budi holds one Claude Ultra seat personally (C-BUD). Rafif picks his own pair agent
   and runs it on his own account, under that tool's terms of use. Accounts are not shared.
@@ -41,8 +41,10 @@ The project is worked by two people only, Budi and Rafif. No one else contribute
 - The agent writes the program from the card: code, tests, tools, documents. Rafif
   supervises as AI engineer: sets the approach and limits, gives the card, reads every
   diff, runs the checks, and keeps, corrects or rejects the work.
-- The agent may prepare commits and pull requests that Rafif asked for. It never merges,
-  approves, changes a gate or a decision, or speaks for a person.
+- The agent never commits, pushes or opens a pull request on its own judgement. Rafif reads
+  the diff before each push, because a push to this repository is public. The agent never merges,
+  approves, approves a CI run, changes a gate or a decision, or speaks for a person.
+- The same limits bind C-BUD on BUD + C-BUD cards, with Budi as supervisor.
 - Rafif is accountable for every line in his pull requests, whoever typed it. "The agent
   wrote it" is never an answer at review; Rafif MUST be able to explain any line he submits.
 - The agent works from the card like any other agent: nothing outside the card, questions
