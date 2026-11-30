@@ -41,7 +41,7 @@ boleh menutupnya sendiri. #7 dan #8 adalah bahan untuk pekerjaan berikutnya (bag
 
 Semua test dijalankan C-BUD dengan Unity 6000.3.29f1 headless di macOS, di worktree terpisah per
 branch. Unity 29f1 mengubah file di worktree saat berjalan (a.l. versi proyek dan satu paket test di
-lock file), jadi hasilnya bukan bukti untuk 28f1. Versi ini beda satu patch dari 28f1 yang kamu pakai.
+lock file), jadi hasilnya bukan bukti untuk 28f1. Versi 29f1 beda satu patch dari 28f1 yang kamu pakai.
 
 | Yang dites | EditMode (test RFL) | PlayMode (test RFL) | Error / warning compiler |
 |---|---|---|---|
@@ -168,7 +168,7 @@ Tapi ada bug pertarungan yang **terbukti**, dan masalah proses.
 |---|---|---|---|---|---|
 | 7.1 | **HIGH** | `Simulation.cs:107-113`, `Simulation.Combat.cs:49`, `:108` | **Trade selalu dimenangkan P1.** `Resolve(P1→P2)` mengisi `d.Move = MoveId.None` untuk P2. Lalu `Resolve(P2→P1)` membaca `_moves[(int)a.Move]`, yang sudah menjadi entri kosong. Hasilnya, hit P2 memberi 0 damage dan 0 hitstun, tapi tetap membatalkan move P1. | Keduanya jab di tick 0: `Hit side=1 Jab dmg=33`, `Hit side=2 move=None dmg=0`, HP akhir P1=1550, P2=1517. Dijalankan ulang oleh C-BUD dengan harness reviewer. | Ambil `MoveDef` kedua penyerang **sebelum** resolve apa pun, lalu teruskan ke `Resolve` sebagai parameter, jangan dibaca ulang dari `a.Move`. Tambahkan test: keduanya jab di tick yang sama, keduanya kehilangan 33 HP. |
 | 7.2 | **HIGH** (proses) | seluruh PR | Empat card (APP-006/007/008/009) digabung dalam satu PR, tanpa card. Mekanik yang hilang tidak disebut: parry, sidestep, chord 3 f, imunitas groggy 3 s + pengali ×1.5, submission, throw, pool HP per part (kode memakai 30 % rata). APP-007 juga bergantung pada APP-005 yang belum ada. | `grep -rniE "parry\|sidestep\|throw\|submission\|chord\|immun" Assets/RFL/Sim` tidak menemukan mekaniknya. | Buat card "baseline sim port" yang menyebut persis apa yang masuk dan mendaftar setiap mekanik yang hilang serta nilai yang menyimpang sebagai card lanjutan. |
-| 7.3 | MEDIUM | `Simulation.cs:94-98, 120-126`; `Simulation.Movement.cs:339`; `Simulation.Rounds.cs:71-74` | Dash yang diminta pada tick time-out terus berulang sepanjang RoundOver, karena `PendingDash` tidak pernah dibersihkan. Stamina yang terpakai terbawa ke ronde berikutnya. | 9 dash dari tick 22 sampai 150, stamina P1 1000 → 550. Dijalankan ulang oleh C-BUD dengan harness reviewer. | Bersihkan `PendingDash` dan `LinkQueued` di `Lock`, atau panggil `Recover` sebelum return di cabang timer. Tambahkan regression test dengan skrip yang sama. |
+| 7.3 | MEDIUM | `Simulation.cs:94-98, 120-126`; `Simulation.Movement.cs:339`; `Simulation.Rounds.cs:71-74` | Dash yang diminta pada tick time-out terus berulang sepanjang RoundOver, karena `PendingDash` tidak pernah dibersihkan. Stamina yang terpakai terbawa ke ronde berikutnya. | 9 dash dari tick 22 sampai 150, stamina P1 1000 → 550. Dijalankan ulang oleh C-BUD dengan harness reviewer. | Bersihkan `PendingDash` dan `LinkQueued` di `Lock`. Tambahkan regression test dengan skrip yang sama. |
 | 7.4 | MEDIUM | `Simulation.Movement.cs:104-110, 117-119, 129-131` | Stun berjalan satu frame lebih pendek dari nilai datanya, jadi frame advantage melenceng satu. Ini berpengaruh ke angka on-block di STO-002/003 dan ke panel frame data. | Jab on-hit +3 (seharusnya +4), on-block −4 (seharusnya −3). | Tetapkan konvensinya di `MoveDef.cs`, lalu perbaiki (mis. `Stun = m.Hitstun + 1`). Tambahkan test advantage untuk setiap move starter. |
 | 7.5 | MEDIUM | konstanta di `Simulation*.cs`, `Data/StarterMoves.cs`, `StatusRules.cs` | Nilai tuning ada di C# dan berbeda dari card. Contoh: regen stamina 20 %/s vs 2,5 %/s; hit-stop 6 vs 4/8; block push > hit push; juggle rata 70 %; corner break 10 % vs 30 %; KO floor 25 % vs 40 %; wake-up invuln 20 f vs 6 f. | Melanggar CODING-STANDARD "Data and tuning". | Belum memblokir, karena APP-005 (importer) belum ada. Tapi card belum boleh ditutup. Catat setiap nilai sebagai baris backlog (card, file:line, nilai manual, nilai kode), lalu pindahkan ke `tuning.json` di APP-005. |
 | 7.6 | MINOR | `MatchState.cs` | Belum ada `SeededRandom` di dalam `MatchState`. | — | Tambahkan `Rng`, isi seed-nya di `NewMatch`, dan masukkan ke hash, sebelum CPU dibuat. |
@@ -226,6 +226,9 @@ MINOR #8, semuanya masuk backlog:
 ---
 
 ## 5. Handoff: urutan kerja berikutnya
+
+> Setelah handoff 02 di-merge, urutan, nomor tiket dan jawaban frame rate di sana menggantikan
+> bagian ini. Daftar temuan di bagian 4 tetap berlaku.
 
 Kerjakan berurutan. Setiap langkah adalah satu card dan satu PR, dibuat dari `main` terbaru dengan
 `git fetch origin` lalu `git worktree add ../wt-<branch> -b <branch> origin/main`.

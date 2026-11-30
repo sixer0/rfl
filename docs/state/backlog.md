@@ -23,7 +23,7 @@ tuning window; close or date each line before the next gate. IDs match the revie
 - `Assets/RFL/Sim/Fix.cs:97-100`: ToString overflows on very large values (6.2; finder: review agent B)
 - `Assets/RFL/Sim/Fix.cs:91, 97-100`: ToMilli and ToString round halves differently (6.3; finder: review agent B)
 - `Assets/RFL/Sim/Fix.cs:58, 60`: mul floors, div truncates; sim code must not rely on sign symmetry (6.4; finder: review agent B)
-- `apps/TICKETS.md`: APP-003 Windows test run missing (6.5; finder: review agent B)
+- `apps/TICKETS.md`: APP-003 Windows test run missing; proposed move to APP-002, close it there (6.5; finder: review agent B)
 
 ## Not in main: PR 7, paths and lines at `8beff27`
 
