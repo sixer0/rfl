@@ -12,28 +12,29 @@ REQ-019a: 1% low ≥ 58 fps. REQ-019b: press-to-screen ≤ 50 ms. Tests run thro
 `tools/run-tests.sh`; CI: GameCI Linux + per-Mac + Windows IL2CPP self-hosted runner.
 
 ## APP-001 · Unity project skeleton
-Window: day 1 · Depends: — · Done when: project opens clean on Mac and Windows PC, zero console errors, boot scene shows camera + light
+Window: 30 Nov – 1 Dec 2026 · Depends: — · Done when: project opens clean on Mac, zero console errors, boot scene shows camera + light
 Assignee:
 
 - [ ] Create Unity 6.3 LTS project, URP active
 - [ ] Assembly definitions per Chapter 13 paths (RFL.Sim, RFL.Data, RFL.Game, RFL.Editor)
 - [ ] Boot scene: Main Camera + Directional Light
-- [ ] Target frame rate 60, fixed timestep 1/60
+- [ ] Fixed timestep 1/60; simulation 60 ticks/s; render follows VSync, on in the PC level (DN-002; 5.4)
 - [ ] Linear color space, HDR on
-- [ ] Verify on the Windows 11 PC: opens, loads boot scene, zero errors
+- [ ] Line endings, Unity merge-driver notes and test-scene ignore rule (5.5, 5.6, 5.10)
 
 ## APP-002 · Test runner and CI
-Window: day 1–2 · Depends: APP-001 · Done when: every push runs all suites; a failing suite blocks merge
+Window: day 1–2 · Depends: APP-001, APP-031 · Done when: every push runs all suites; a failing suite blocks merge
 Assignee:
 
-- [ ] tools/run-tests.sh runs the EditMode suite headless
 - [ ] GitHub Actions workflow with GameCI on Linux runners
 - [ ] Per-Mac check job and Windows IL2CPP self-hosted job
+- [ ] Windows 11 PC: project opens, boot scene loads, zero errors (from APP-001, DN-002)
+- [ ] Windows: APP-003 EditMode tests green (from APP-003, DN-002)
 - [ ] Status badge on repo home
 - [ ] Branch protection: checks must pass before merge
 
 ## APP-003 · Q48.16 fixed-point type
-Window: day 2 · Depends: APP-001 · Done when: EditMode tests green on Mac and Windows; no floats in core code
+Window: day 2 · Depends: APP-001 · Done when: EditMode tests green on Mac; no floats in core code
 Assignee:
 
 - [ ] Fix struct: fromInt, fromRaw, add, sub, mul, div, compare, toString
@@ -61,10 +62,9 @@ Assignee:
 - [ ] CI grep guard: 0 tuning numbers in Assets/RFL/Sim/
 
 ## APP-006 · Input layer
-Window: day 3 · Depends: APP-003 · Done when: pad and keyboard produce identical frames for the same presses; CPU writes the same format
+Window: day 3 · Depends: APP-003, APP-016 (input frame) · Done when: pad and keyboard produce identical frames for the same presses; CPU writes the same format
 Assignee:
 
-- [ ] One 16-bit input frame per player per tick
 - [ ] Input polled once per tick, right before the sim step
 - [ ] Buffer 8 f, chord 3 f, double-tap 12 f
 - [ ] CPU opponent writes the same frame format
@@ -170,11 +170,12 @@ finding numbers (7.1, 8.3 ...) refer to
 # Rework for the MVP
 
 ## APP-016 · Baseline fight-simulation port
-Window: to be set by Budi · Depends: APP-003, APP-006 (input frame) · Done when: trade and time-out dash regression tests pass with every ported test; missing mechanics and differing values are listed against APP-005 to APP-009
+Window: 2–4 Dec 2026 · Depends: APP-001, APP-003, APP-031 · Done when: trade and time-out dash regression tests pass with every ported test; missing mechanics and differing values are listed against APP-005 to APP-009
 Assignee: Rafif (RAF)
 Source: PR 7, commit `8beff27`, `Assets/RFL/Sim/`, `StarterMoves.cs`, `StarterTypes.cs`
 
-- [ ] Budi and Rafif decide in writing whether tuning values may stay in C# until APP-005 (SDLC rules 14, 18; finding 7.5)
+- [ ] DN-003 approved by Budi and Rafif: tuning values stay in C# until APP-005, each one listed in docs/state/backlog.md (7.5)
+- [ ] One 16-bit input frame per player per tick (from APP-006, DN-004)
 - [ ] 7.1: simultaneous jabs both deal their damage; regression test
 - [ ] 7.3: a dash asked for on the time-out tick does not repeat in RoundOver; regression test
 - [ ] 7.4: stun-frame convention decided and documented; advantage test per starter move
@@ -243,6 +244,19 @@ Source: PR 8, commit `02e5c9c`, `Results.uxml`, `GreyBoxController` results code
 - [ ] Winner and round score
 - [ ] Rematch and main menu; no robot select in the MVP
 - [ ] PlayMode test covers both exits
+
+# New this week (30 Nov – 4 Dec 2026)
+
+## APP-031 · Local test entry script
+Window: 1–2 Dec 2026 · Depends: APP-001 · Done when: one command runs the EditMode suite headless on Mac; a failing or missing test run exits non-zero
+Assignee: Rafif (RAF)
+Source: first box of APP-002, split off so APP-016 can quote its output
+
+- [ ] tools/run-tests.sh runs the EditMode suite headless
+- [ ] Unity path found from ProjectVersion.txt or an environment variable; absent Unity exits non-zero locally
+- [ ] Zero tests run, compile error and test failure each exit non-zero; each shown once in the PR body
+- [ ] Prints passed and failed counts of the RFL suites
+- [ ] Docs CI (CI variable set, no Unity) skips with a clear message and exit 0, until APP-002 adds Unity there
 
 # Held: built, but not approved for the MVP
 

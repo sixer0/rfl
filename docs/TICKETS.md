@@ -21,7 +21,7 @@ Assignee:
 - [ ] One file per ticket under docs/cards/ as C-nnnn
 - [ ] Card names the manual chapter it implements
 - [ ] Card names its stop point and its check
-- [ ] Night queue loads cards at 18:00 owner-seat time
+- [ ] Night queue loads planning and review cards only, at 18:00 on Budi's seat
 
 ## DOC-003 · Decision trail
 Window: day 1–2 · Depends: — · Done when: one test CR passes the full change path end to end
@@ -69,10 +69,60 @@ Assignee:
 # Ticket for work found in Rafif's PRs (added 2026-11-30)
 
 ## DOC-008 · Project Fighter intake note
-Window: to be set by Budi · Depends: — · Done when: note in main and its five decisions answered
+Window: 1–3 Dec 2026 · Depends: — · Done when: note in main and its five decisions answered
 Assignee: Rafif (RAF)
 Source: PR 3, landed in main as PR 9 (`2788be3`)
 
 - [x] Note in the mission folder
 - [ ] Corrections 3.2 to 3.6 applied
 - [ ] Budi answers decisions 1 to 5; answers recorded in decision-log.md
+
+# Week target: 30 Nov – 4 Dec 2026
+
+| Deliverable | Ticket | Owner | By |
+|---|---|---|---|
+| Decisions and cards for the week approved | DOC-010 | BUD + C-BUD | Mon 30 Nov |
+| Agent rules cover both pair agents | DOC-009 | BUD + C-BUD | Tue 1 Dec |
+| Boot scene and project settings | APP-001 | RAF + AI-RAF | Tue 1 Dec |
+| Local test entry script | APP-031 | RAF + AI-RAF | Wed 2 Dec |
+| Intake note corrections | DOC-008 | RAF + AI-RAF | Thu 3 Dec |
+| Simulation port with both HIGH/MEDIUM bugs fixed | APP-016 | RAF + AI-RAF | Fri 4 Dec |
+| Two-person capacity replan | DOC-011 | BUD + C-BUD | Fri 4 Dec |
+| Week review pack | DOC-012 | BUD + C-BUD | Fri 4 Dec |
+
+If the week runs short, DOC-008 moves first. APP-016 is not cut to fit: it moves to next
+week whole if its regression tests are not green.
+
+## DOC-009 · Agent rules after PR 2
+Window: 1 Dec 2026 · Depends: — · Done when: no rule binds only the Claude seat where it is meant for every agent; watchdog green
+Assignee: Budi (BUD) with C-BUD
+Source: Rafif's review of commit `9f17d78`
+
+- [ ] Agent rules name every agent, AI-RAF and C-BUD
+- [ ] Night queue is planning and review on Budi's seat only, in every document
+- [ ] Pull-request sample carries both review verdicts and says who prepares them
+- [ ] Seat wording, RSK-03 response and README team summary match the roles
+
+## DOC-010 · Decisions and cards for the week
+Window: 30 Nov 2026 · Depends: — · Done when: DN-001 to DN-005 accepted or rejected in writing; cards C-0001 to C-0004 exist
+Assignee: Budi (BUD) with C-BUD
+
+- [ ] DN-001 to DN-005 decided by Budi; DN-003 also by Rafif
+- [ ] Cards for APP-001, APP-031, APP-016 and DOC-008 under docs/cards/
+- [ ] decision-log.md and open-questions.md under docs/decisions/
+
+## DOC-011 · Two-person capacity replan
+Window: 2–4 Dec 2026 · Depends: — · Done when: TIMELINE.md capacity and dates are modelled for Budi and Rafif only, or Budi records which dates stand
+Assignee: Budi (BUD) with C-BUD
+
+- [ ] Capacity model rerun for two people; inputs and method written down
+- [ ] MVP ticket windows replaced by dates that follow the dependencies
+- [ ] Keep, defer or drop recorded for APP-023 to APP-030, ART-010 and ART-011
+
+## DOC-012 · Week review pack
+Window: 4 Dec 2026 · Depends: APP-001, APP-016, APP-031 · Done when: every row of the week target shows done or not done with its evidence; Budi records the outcome
+Assignee: Budi (BUD) with C-BUD
+
+- [ ] Test output quoted from main, with commit and Unity version
+- [ ] Open findings and unticked boxes listed
+- [ ] Next week's tickets chosen by Budi
