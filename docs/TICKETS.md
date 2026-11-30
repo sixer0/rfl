@@ -90,7 +90,7 @@ character with pad or keyboard, hit a dummy, return to the menu.
 | Tue 1 Dec | Fixed-point ticket closed with evidence | APP-003 | RAF + AI-RAF |
 | Wed 2 Dec | Local test entry script | APP-031 | RAF + AI-RAF |
 | Wed 2 Dec | String tables, ID and EN | APP-017 | RAF + AI-RAF |
-| Thu 3 Dec | Main character model v0 | ART-012 | RAF + AI-RAF |
+| Thu 3 Dec | Main character model, Blender remodel | ART-012 | RAF + AI-RAF |
 | Thu 3 Dec | Simulation port, 7.1 and 7.3 fixed | APP-016 | RAF + AI-RAF |
 | Fri 4 Dec | Player input | APP-032 | RAF + AI-RAF |
 | Fri 4 Dec | Main menu and Training select | APP-034 | RAF + AI-RAF |
@@ -98,8 +98,9 @@ character with pad or keyboard, hit a dummy, return to the menu.
 | Sat 5 Dec | Two-person capacity replan | DOC-011 | BUD + C-BUD |
 | Sat 5 Dec | Week review | DOC-012 | BUD + C-BUD |
 
-The dates are proposals and are not checked against capacity. Hours and rest days follow
-WORKING-RULES. If time runs short: first simpler model shapes, then fewer poses, then the
+Asset work has run in parallel since last week, so ART-012 does not wait for the code. The
+dates are proposals; the code chain APP-016, APP-032, APP-034, APP-033 sets the pace. Hours and rest days follow
+WORKING-RULES. If time runs short: first simpler surface detail, then fewer poses, then the
 whole of APP-033 moves to the next week. Regression tests, provenance and review are never cut.
 DOC-008 is already moved to next week.
 
@@ -117,7 +118,7 @@ Source: Rafif's review of commit `9f17d78`
 Window: 30 Nov 2026 · Depends: — · Done when: DN-001 to DN-009 accepted or rejected in writing; cards C-0001 to C-0014 exist; every open question of the week answered
 Assignee: Budi (BUD) with C-BUD
 
-- [ ] DN-001 to DN-009 decided by Budi; DN-001, DN-002, DN-003 and DN-007 also by Rafif
+- [ ] DN-001 to DN-009 decided by Budi; DN-001, DN-002, DN-003, DN-007 and DN-008 also by Rafif
 - [ ] Cards C-0001 to C-0014 under docs/cards/
 - [ ] decision-log.md and open-questions.md under docs/decisions/
 

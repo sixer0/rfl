@@ -124,15 +124,17 @@ Source: Rafif's local project, not pushed, `RFL_ARN_LeagueRing`
 
 # New this week (30 Nov – 5 Dec 2026)
 
-## ART-012 · Main character model v0
-Window: 2–3 Dec 2026 · Depends: — · Done when: the STANDARD prefab imports with zero errors and zero scale warnings, all named joints turn freely, and its PROVENANCE.md row is complete
+## ART-012 · Main character model
+Window: 1–3 Dec 2026 · Depends: — · Done when: the STANDARD prefab imports with zero errors and zero scale warnings, every joint of the list turns freely, the model matches the design document's approved views, and its PROVENANCE.md row is complete
 Assignee: Rafif (RAF)
-Source: made by Rafif in Blender or from Unity primitives (DN-009); original design
+Source: the team's Canva design document (look and proportions); final remodel in Blender by RAF + AI-RAF; asset work already in progress since last week (DN-009)
 
-- [ ] Blockout robot: head, torso, two arms, legs as separate rigid pieces
-- [ ] Joints: hips, spine, head, and shoulder, elbow, hand, thigh, knee, foot on both sides
+- [ ] State of the existing work listed: file, tool, origin, done or not done
+- [ ] Final mesh remodelled in Blender from the design document; generator output is reference only and no generated mesh or texture is shipped
+- [ ] Joints: Hips, Spine, Head, and Left/Right UpperArm, LowerArm, Hand, UpperLeg, LowerLeg, Foot
 - [ ] Height per the answer in open-questions.md; pivot at foot base, import scale 1, forward +Z
 - [ ] Hero livery and sparring-unit livery as two materials on the same body
-- [ ] Front and back, left and right read apart at the training camera distance
-- [ ] Prefab at Assets/RFL/Art/Robots/; every file 10 MB or smaller; no generator output
-- [ ] PROVENANCE.md row per file in the same commit
+- [ ] Front and back, left and right read apart in a 1280x800 capture with the model 300 px tall
+- [ ] Prefab at Assets/RFL/Art/Robots/; every file 10 MB or smaller; sizes quoted in the PR
+- [ ] PROVENANCE.md row per file in the same commit: tool, AI involvement, design-document revision, licence, holder
+- [ ] No personal name, address or local path in file metadata or captures

@@ -107,12 +107,11 @@ Assignee:
 Window: day 5–6 · Depends: APP-007, APP-008, APP-009, APP-033 · Done when: every base mechanic is demonstrable inside training mode, one by one
 Assignee:
 
-- [ ] Infinite-round toggle (timer off)
-- [ ] Dummy presets: idle, blocks seen hits, punishes minus moves
+- [ ] Infinite-round toggle for the APP-033 timer-off
+- [ ] Dummy presets beyond idle: blocks seen hits, punishes minus moves
 - [ ] Frame-data panel: startup, active, recovery, on block, on hit per move
 - [ ] Input history strip for both sides
 - [ ] Hitbox/hurtbox debug overlay
-- [ ] Instant reset: positions, meters, parts
 
 ## APP-011 · Menu layout
 Window: day 5–6 · Depends: APP-017, APP-018, APP-034 · Done when: boot → title → mode select → settings → pause → credits all reachable; smallest text ≥ 10.4 px at 1280x800
@@ -169,11 +168,11 @@ finding numbers (7.1, 8.3 ...) refer to
 # Rework for the MVP
 
 ## APP-016 · Baseline fight-simulation port
-Window: 2–4 Dec 2026 · Depends: APP-003, APP-031 · Done when: trade and time-out dash regression tests pass with every ported test; missing mechanics and differing values are listed against APP-005 to APP-009
+Window: 2–3 Dec 2026 · Depends: APP-003, APP-031 · Done when: trade and time-out dash regression tests pass with every ported test; missing mechanics and differing values are listed against APP-005 to APP-009
 Assignee: Rafif (RAF)
 Source: PR 7, commit `8beff27`, `Assets/RFL/Sim/`, `Assets/RFL/Data/` (StarterMoves, StarterTypes, StarterTypeDef, WeightClass), `FightRulesTests.cs`, `SimulationTests.cs`
 
-- [ ] DN-003 approved by Budi and Rafif: tuning values stay in C# until APP-005, each one listed in docs/state/backlog.md (7.5)
+- [ ] DN-003 approved by Budi and Rafif: tuning values stay in C# until APP-005, each one listed in docs/state/backlog.md (7.5); no new tuning literal
 - [ ] One 16-bit input frame per player per tick (from APP-006, DN-004)
 - [ ] 7.1: simultaneous jabs both deal their damage; regression test
 - [ ] 7.3: a dash asked for on the time-out tick does not repeat in RoundOver; regression test
@@ -188,8 +187,10 @@ Source: PR 7, commit `8beff27`, `Assets/RFL/Sim/`, `Assets/RFL/Data/` (StarterMo
 ## APP-017 · String-table importer and localization runtime
 Window: 2 Dec 2026 · Depends: APP-001 · Done when: importer rejects every bad fixture; language switches at runtime; 0 missing keys in ID and EN
 Assignee: Rafif (RAF)
-Source: PR 8, commit `02e5c9c`, `CsvTable`, `StringRow`, `StringTableImporter`, `Loc`, `LocLabel`, `Localization/`, `AddressableAssetsData/`
+Source: PR 8, commit `02e5c9c`, `CsvTable`, `StringRow`, `StringTableImporter`, `Loc`, `LocLabel`, `Localization/`, `AddressableAssetsData/`, `ui_strings.csv`, `StringTableTests.cs`, each with its `.meta`
 
+- [ ] LocDir inlined; no reference to ProjectSetup or Glyphs
+- [ ] Rows that promise Versus or CPU features removed; robot.*, move.* and ui.class.* rows kept
 - [ ] Import ui_strings.csv into the ID and EN tables; copy itself stays in STO-007
 - [ ] CSV tests: quotes, commas, CRLF, BOM, unterminated quote
 - [ ] Reject a row whose {n} placeholders differ between ID and EN
@@ -218,7 +219,7 @@ Source: PR 8, commit `02e5c9c`, `Editor/ProjectSetup.cs`, `Menu.unity`, `GreyBox
 - [ ] Generated scenes contain no reference to art that is not in the repository
 
 ## APP-020 · Grey-box match view
-Window: to be set by Budi · Depends: APP-006, APP-009, APP-033 · Done when: one full match plays in capsules from simulation state only; two runs with the same inputs give equal hashes
+Window: to be set by Budi · Depends: APP-006, APP-009, APP-033 · Done when: one full match plays from simulation state only; two runs with the same inputs give equal hashes
 Assignee: Rafif (RAF)
 Source: PR 8, commit `02e5c9c`, `GreyBoxController`, `RobotView`, `MatchRequest`, `GameServices`
 
@@ -257,16 +258,18 @@ Source: first box of APP-002, split off so APP-016 can quote its output
 - [ ] Zero tests run, compile error and test failure each exit non-zero; each shown once in the PR body
 - [ ] Prints passed and failed counts of the RFL suites
 - [ ] Docs CI only: RFL_DOCS_ONLY=1, set in .github/workflows/ci.yml, exits 77; no other variable skips
+- [ ] Existing watchdog checks and workflow permissions unchanged; the variable is set on the docs step only
+- [ ] Exit 77 without the variable, a missing script and a non-executable script each shown failing once in the PR body
 - [ ] tools/watchdog.sh prints "skipped: 0 Unity tests run" on exit 77 under RFL_DOCS_ONLY=1, fails on 77 otherwise, and fails when the script is missing or not executable
 
 ## APP-032 · Player input slice
-Window: 4 Dec 2026 · Depends: APP-016 · Done when: scripted pad and keyboard presses give identical InputFrame sequences, including a tap shorter than one tick
+Window: 3–4 Dec 2026 · Depends: APP-016 · Done when: scripted pad and keyboard presses give identical InputFrame sequences, including a tap shorter than one tick
 Assignee: Rafif (RAF)
 Source: PR 8, commit `02e5c9c`, `FightInput.cs`, `DeviceKind.cs`; new tests
 
-- [ ] Input polled once per tick, right before the sim step (from APP-006)
+- [ ] One InputFrame sampled per tick, right before the sim step (from APP-006)
 - [ ] Pad and keyboard: directions and four limb buttons
-- [ ] Short taps latched; nothing stays held after disconnect or focus loss
+- [ ] Presses latched every rendered frame, so a tap shorter than a tick is kept; nothing stays held after disconnect or focus loss
 - [ ] No test-only injection path in player builds
 - [ ] Parity test pad against keyboard
 
@@ -275,23 +278,26 @@ Window: 5 Dec 2026 · Depends: APP-016, APP-032, APP-034, ART-012 · Done when: 
 Assignee: Rafif (RAF)
 Source: new `Assets/RFL/Game/Training/` and Training scene; reference only: PR 8, commit `02e5c9c`, `RobotView.cs`, `GreyBoxController.cs`
 
-- [ ] 60 Hz accumulator drives Simulation.Tick; view never writes MatchState
+- [ ] 60 Hz accumulator in the match driver runs Simulation.Tick; the driver owns MatchState, the view only reads it
 - [ ] ART-012 prefab follows position, facing and move phase of P1; same body with the dummy livery for P2
 - [ ] Procedural poses from simulation frames: idle, walk, crouch, jump, dash, attack, hit, block, knockdown
 - [ ] Idle dummy; placeholder floor, light and side camera
-- [ ] Timer off; instant reset of positions, meters and parts
+- [ ] Timer off, set once by the driver after NewMatch; instant reset of positions, meters and parts (from APP-010)
+- [ ] A knock-out resets by itself; the scene never stops in RoundOver or CornerBreak
 - [ ] Pause: resume, reset, back to menu
 - [ ] PlayMode test: scripted walk and jab counted in ticks; same inputs give the same state hash
 - [ ] Screen text through the string tables; capture of the whole path in the PR
 
 ## APP-034 · Main menu and Training select
-Window: 4 Dec 2026 · Depends: APP-001, APP-017 · Done when: boot opens the main menu; Training can be selected and left again with pad and keyboard; Versus is visible and disabled
+Window: 4 Dec 2026 · Depends: APP-001, APP-017, APP-032 · Done when: boot opens the main menu; Training can be selected and left again with pad and keyboard; Versus is visible and disabled
 Assignee: Rafif (RAF)
-Source: PR 8, commit `02e5c9c`, menu UXML and menu controller reduced to these screens, `MenuInput.cs`, `NavFrame.cs`
+Source: PR 8, commit `02e5c9c`: `MenuInput.cs`, `NavFrame.cs`, `MenuScreen.cs`, `MenuList.cs`, `TitleScreen.cs`, `MainMenuScreen.cs`, `MenuController.cs`, `Title.uxml`, `MainMenu.uxml`, `Menu.uxml`, `Theme.uss`, `RFLTheme.tss`, `RFLPanelSettings.asset`, each with its `.meta`; `Menu.unity` is made new
 
 - [ ] Title screen with league framing (from APP-011)
 - [ ] Mode select: Training first choice, Versus stub visible (from APP-011)
 - [ ] Training opens the Training scene; until APP-033 lands, an empty scene with a way back
+- [ ] Carried code compiles without AudioService, GameServices, MatchRequest, Glyphs, PromptBar, PromptSet and the screens not named in Source
+- [ ] Language follows the system locale, English as fallback; the language setting stays in APP-011 and APP-018
 - [ ] Quit works; focus is always visible; smallest text at least 10.4 px at 1280x800
 - [ ] All text from the string tables in ID and EN; nothing describes a feature that is absent
 - [ ] PlayMode test: boot, menu, Training, back
