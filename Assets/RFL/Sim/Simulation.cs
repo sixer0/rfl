@@ -44,6 +44,7 @@ namespace RFL.Sim
             {
                 StateVersion = MatchState.Version,
                 Config = config,
+                Rng = SeededRandom.FromSeed(config.Seed),
                 Round = 1,
             };
             s.P1 = FreshRobot(_f1);

@@ -393,5 +393,27 @@ namespace RFL.Tests
                 .ToList();
             Assert.IsEmpty(offenders, string.Join("\n", offenders));
         }
+
+        // 7.6: the seeded random generator lives in MatchState, is seeded by NewMatch and is part of the hash.
+        [Test]
+        public void NewMatchSeedsTheRandomGeneratorFromTheConfig()
+        {
+            var sim = NewSim();
+            var a = sim.NewMatch(new MatchConfig { Mode = MatchMode.Training, Seed = 7 });
+            var b = sim.NewMatch(new MatchConfig { Mode = MatchMode.Training, Seed = 7 });
+            var c = sim.NewMatch(new MatchConfig { Mode = MatchMode.Training, Seed = 8 });
+            Assert.AreEqual(SeededRandom.FromSeed(7).State, a.Rng.State, "seeded from Config.Seed");
+            Assert.AreEqual(a.Rng.State, b.Rng.State, "same seed, same generator");
+            Assert.AreNotEqual(a.Rng.State, c.Rng.State, "another seed, another generator");
+        }
+
+        [Test]
+        public void HashCoversTheRandomGenerator()
+        {
+            var s = NewSim().NewMatch(new MatchConfig { Mode = MatchMode.Training, Seed = 7 });
+            ulong before = s.Hash();
+            s.Rng.NextUInt();
+            Assert.AreNotEqual(before, s.Hash(), "drawing a number changes the hash");
+        }
     }
 }

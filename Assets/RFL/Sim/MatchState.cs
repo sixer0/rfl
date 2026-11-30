@@ -7,10 +7,11 @@ namespace RFL.Sim
     /// </summary>
     public struct MatchState
     {
-        public const int Version = 2;
+        public const int Version = 3; // 3: Rng added (7.6)
 
         public int StateVersion;
         public MatchConfig Config;
+        public SeededRandom Rng; // the match's only random source, seeded from Config.Seed (7.6)
         public int Frame;
         public int Hitstop;
         public MatchPhase Phase;
@@ -76,6 +77,7 @@ namespace RFL.Sim
             h.Add((int)Config.P2);
             h.Add((int)Config.Cpu);
             h.Add((long)Config.Seed);
+            h.Add((long)Rng.State);
             h.Add(Frame);
             h.Add(Hitstop);
             h.Add((int)Phase);
