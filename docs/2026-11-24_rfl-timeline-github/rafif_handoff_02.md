@@ -1,7 +1,7 @@
 # Handoff 02 untuk Rafif: 30 November – 5 Desember 2026
 
-Disiapkan C-BUD atas permintaan Budi, menjawab pesanmu tanggal 30 November. Jawaban yang menyebut
-DN masih usulan sampai DN itu disetujui di PR 15. Temuan rinci tetap di `rafif_review_handoff.md`.
+Disiapkan C-BUD atas permintaan Budi, menjawab pesanmu tanggal 30 November. DN yang disebut
+berlaku setelah PR catatan persetujuan di-merge. Temuan rinci tetap di `rafif_review_handoff.md`.
 
 ## 1. Target minggu ini
 
@@ -16,9 +16,9 @@ Tidak ada tiket yang diikat ke hari tertentu. Yang penting semuanya terkirim min
 | C-0001 | APP-001 | Boot scene dan setting proyek | `core-tests` jadi check wajib (C-0017) |
 | C-0002 | APP-003 | Tiket fixed-point ditutup dengan bukti | C-0001 |
 | C-0004 | APP-017 | String table ID dan EN | C-0001 |
-| C-0006 | ART-012 | Model karakter utama (remodel Blender) | Upload C-0015 dan open-questions 1–6 |
+| C-0006 | ART-012 | Model karakter utama (remodel Blender) | Upload C-0015, open-questions 1–6, export Canva v1.2 |
 | C-0005 | APP-016 | Port simulasi, 7.1 dan 7.3 beres | C-0002, C-0003 |
-| C-0016 | APP-036 | Kontrol dan aturan mengikuti dokumen desain | C-0005, open-question 7 |
+| C-0016 | APP-036 | Kontrol dan aturan mengikuti dokumen desain | C-0005, export Canva v1.2 |
 | C-0007 | APP-032 | Input pad dan keyboard | C-0016 |
 | C-0008 | APP-034 | Menu utama dan pilih Training | C-0001, C-0004, C-0007 |
 | C-0009 | APP-033 | Karakter bisa dikontrol di training | C-0006 sampai C-0008, C-0016 |
@@ -36,7 +36,7 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 | Pertanyaan | Jawaban |
 |---|---|
 | APP-016 dan APP-006 | Usulan 1 dipakai; polling perangkat pindah ke APP-032 (DN-004). |
-| Tuning di C# | Diusulkan boleh sampai APP-005, hanya untuk nilai dari `8beff27` (DN-003). |
+| Tuning di C# | Boleh sampai APP-005, hanya untuk nilai dari `8beff27` (DN-003). |
 | Card langkah 1 | C-0001. Check disalin dari tiket; cek Windows pindah ke APP-002 (DN-002). |
 | Frame rate | Simulasi 60 tick/detik, render mengikuti VSync (DN-002). |
 | POWER, SPEED, CpuLevel di port sim | Dibawa sebagai data pasif, tanpa layar atau perilaku (DN-006). |
@@ -45,12 +45,12 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 
 ## 3. Sebelum mulai
 
-1. Tulis sendiri setuju atau keberatan atas DN-001, DN-002, DN-003, DN-007, DN-008, DN-010 dan DN-011 di PR 15, dengan
-   SHA commit yang kamu baca. Persetujuanmu atas DN-003 pukul 07:20 UTC berlaku untuk teks lama; teksnya
-   sudah berubah, jadi perlu ditulis ulang.
-2. PR 13 sampai 17 sudah di `main` dan `core-tests` sudah jadi check wajib. Persetujuanmu atas DN-001 sampai
-   DN-011 sudah dibaca dan ditautkan di decision log. Coding mulai setelah PR catatan itu di-merge. Push asset
-   tetap menunggu tanda `publish` dari Budi. C-0016 dan C-0006 menunggu export Canva (Game Plan v1.2).
+1. Persetujuanmu atas DN-001 sampai DN-011 sudah diterima (PR 15, 30 Nov, 09:18 UTC) dan ditautkan di
+   decision log. Tidak ada yang perlu ditulis lagi.
+2. Lakukan **take-over check** di `tools/ci_handoff.md` dulu (boleh sekarang), lalu mulai C-0001 setelah PR
+   catatan yang memuat persetujuanmu di-merge. Push asset tetap menunggu tanda `publish` dari Budi.
+   C-0016 dan C-0006 menunggu export Canva bertanggal (Game Plan v1.2) ada pada Budi. **C-0007, C-0008 dan
+   C-0009 ikut menunggu lewat urutannya**, jadi demo minggu ini bergantung pada export itu.
 3. Pakai branch baru dari `main`, satu branch per card. Jangan push lagi ke branch PR 7 dan PR 8.
 4. Cek author sebelum push; alamatnya harus noreply:
    ```bash

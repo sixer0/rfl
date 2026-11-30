@@ -318,7 +318,7 @@ Window: this week (by 5 Dec 2026) · Depends: APP-016 · Done when: every contro
 Assignee: Rafif (RAF)
 Source: DN-011, CR-03; the design document revision named in open-questions.md
 
-- [ ] Open question 7 answered (design revision named)
+- [ ] Open question 7 answered (design revision named) and Budi holds the dated export of Game Plan v1.2
 - [ ] Table of design rule, port behaviour, and kept, changed or later given to Budi directly; Budi agrees before code changes; the repository holds rule numbers and results only
 - [ ] Attack buttons and movement of the training slice follow the design document; actions it excludes cannot be reached from input
 - [ ] Test per changed control; InputFrame change, if any, needs a new DN

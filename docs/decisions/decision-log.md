@@ -140,4 +140,5 @@ Status: BUD accepted 2026-11-30, option picker, text then in main adc26b7, recor
 [1] Comment by rafif-glitch on PR 15, 2026-11-30 09:18 UTC, read on GitHub and not edited then: "agree to DN 001 - 011
 ref `adc26b7`". https://github.com/sixer0/rfl/pull/15#issuecomment-7274026478
 The texts of DN-001 to DN-011 were compared by script between adc26b7 and f4a832f: unchanged apart from
-Status lines. C-BUD links the comment and wrote nothing for Rafif.
+Status lines. C-BUD links the comment and wrote nothing for Rafif. The account was checked; who typed the comment cannot be
+seen on GitHub.

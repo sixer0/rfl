@@ -129,7 +129,7 @@ Window: this week (by 5 Dec 2026) · Depends: ART-013 · Done when: the STANDARD
 Assignee: Rafif (RAF)
 Source: the Canva design document of open question 4 (look and proportions); final remodel in Blender by RAF + AI-RAF (DN-009); existing work as listed by ART-013
 
-- [ ] Questions 1 to 6 answered by Budi before the final model is pushed; a mesh traced, retopologised or baked from generator output is not pushed to this repository until its licence is approved in writing
+- [ ] Budi holds the dated export of Game Plan v1.2; questions 1 to 6 answered by Budi before the final model is pushed; a mesh traced, retopologised or baked from generator output is not pushed to this repository until its licence is approved in writing
 - [ ] Final mesh remodelled in Blender from the design document; generator output is reference only and no generated mesh or texture is shipped
 - [ ] Joints: Hips, Spine, Head, and Left/Right UpperArm, LowerArm, Hand, UpperLeg, LowerLeg, Foot
 - [ ] Height 2.3 m within 2 % unless the exported design document names another (open question 1); pivot at foot base, import scale 1, forward +Z
