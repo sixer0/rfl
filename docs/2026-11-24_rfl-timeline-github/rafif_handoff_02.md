@@ -48,7 +48,7 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 1. Tulis sendiri setuju atau keberatan atas DN-001, DN-002, DN-003, DN-007, DN-008, DN-010 dan DN-011 di PR 15, dengan
    SHA commit yang kamu baca. Persetujuanmu atas DN-003 pukul 07:20 UTC berlaku untuk teks lama; teksnya
    sudah berubah, jadi perlu ditulis ulang.
-2. Tunggu Budi me-merge PR 14, 13, 15 dan 16. Mulai hanya kalau card ada di `docs/cards/` pada `main`.
+2. Tunggu Budi me-merge PR 14, 13, 15, 16 dan 17. Mulai hanya kalau card ada di `docs/cards/` pada `main`.
 3. Pakai branch baru dari `main`, satu branch per card. Jangan push lagi ke branch PR 7 dan PR 8.
 4. Cek author sebelum push; alamatnya harus noreply:
    ```bash
@@ -69,7 +69,8 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 - Petunjuk pakai ada di `tools/ci_handoff.md` setelah PR-nya di-merge.
 - Kamu mengulang satu run merah dan satu run hijau, lalu memegang pemakaian harian.
 - Tidak ada secret atau lisensi Unity di CI. Test simulasi dan data jalan dengan .NET tanpa Unity.
-- Pasang .NET SDK 10 atau lebih baru di Mac. Perubahan di `.github/` dan `tools/` tetap direview Budi.
+- Pasang .NET SDK 11.0.100 di Mac. Naikkan `tools/core_tests/minimum_tests.txt` setiap menambah test
+  (baris itu boleh diubah dari card mana pun). Test yang butuh Unity masuk `Tests/EditMode/Unity/`. Perubahan di `.github/` dan `tools/` tetap direview Budi.
 
 ### C-0004 String table
 - Daftar file ada di baris Source tiket. Inline `LocDir`, dan jangan bawa `ProjectSetup` atau `Glyphs`.
@@ -127,13 +128,13 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 - Output test beserta jumlahnya, versi Unity, watchdog dan csharpier.
 - Agent dan model yang dipakai, serta apa yang belum diverifikasi.
 - Verdict review disiapkan agent reviewer terpisah, lalu dikonfirmasi Budi (DN-005).
-- Check `core-tests` hijau di Linux, Mac dan Windows. Kalau menyentuh kode Unity, tambah run Mac
+- Check `core-tests` hijau di Linux, Mac dan Windows. Kalau menyentuh C# atau asset, tambah run Mac
   `tools/run-tests.sh --editmode` (dan `--playmode`) di Unity 6000.3.28f1 (DN-007).
 
 ## 6. Berhenti dan tulis di open-questions.md kalau
 
 - Manual tidak menjawab atau saling bertentangan.
-- Perlu menyentuh file di luar card, atau mengubah `InputFrame` (perlu DN baru, termasuk untuk C-0016).
+- Perlu menyentuh file di luar card (kecuali `minimum_tests.txt`), atau mengubah `InputFrame` (perlu DN baru, termasuk untuk C-0016).
 - Test baru hanya lulus dengan mengubah nilai tuning, atau test lama selain rope-stun 7.4.
 - Ada aset yang asal atau lisensinya tidak jelas.
 

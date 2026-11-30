@@ -59,10 +59,12 @@ DN-007 | 2026-11-30 | decider: BUD and RAF (waiver of SDLC rule 11 and, for the 
 Budi's side builds a CI pipeline without secrets first and hands it to Rafif; a narrow waiver covers the gap.
 Options: waiver for every card; Unity in CI with licence secrets; engine-free tests without secrets.
 Evidence: RFL.Sim and RFL.Data do not reference Unity, and their tests run with .NET on Linux, Mac and
-Windows. Both reviewers found that Unity in CI would run pull-request code beside the licence secrets.
+Windows (github.com/sixer0/rfl/actions/runs/46378873786). Both reviewers found that Unity in CI would run pull-request code beside the licence secrets.
 Choice: engine-free tests (APP-031, APP-035, by BUD + C-BUD, then handed to RAF). Until core-tests is a required
-check, only documents, the asset manifest and the pipeline may merge. After that every code card needs
-core-tests green, plus a Mac run of the Unity suites on 6000.3.28f1 when it touches Unity code. Waived until
+check, only documents, the asset manifest with its
+.gitattributes rules, and the pipeline may merge. After that every code card needs
+core-tests green, plus a Mac run of the Unity EditMode suite on 6000.3.28f1 when it touches C# or
+assets, and of PlayMode when it adds or touches PlayMode tests. Waived until
 APP-002 lands: Unity jobs in CI. Rule 12 is not waived; no gate or release passes on this waiver. No licence
 secret and no self-hosted runner while the repository is public. The pipeline PR may carry C-0003 and
 C-0017 together and merge with the boxes open that only GitHub, Budi or Rafif can close afterwards.
@@ -103,11 +105,13 @@ Revisit: ends when APP-005 closes; APP-007 cannot close before it.
 Status: proposed
 
 DN-002 | 2026-11-30 | decider: BUD and RAF
-Windows checks of APP-001 and APP-003 move to APP-002; the frame-rate box is reworded.
-Options: keep the cards open vs move the checks.
-Evidence: a card merges only with every box ticked; CODING-STANDARD asks for VSync and allows rendering above 60 Hz.
-Choice: move them; simulation stays at 60 ticks/s and rendering follows VSync. APP-004 and SDLC rule 12 stay. Cards may merge before Windows evidence; no gate or release may.
-Revisit: when the Windows runner is attached, and by 11 Dec 2026 at the latest.
+The Windows check of APP-001 moves to APP-002; APP-003 gets its Windows proof from core-tests; the frame-rate box is reworded.
+Options: keep the cards open vs move the check.
+Evidence: a card merges only with every box ticked; core-tests runs the APP-003 tests on Windows;
+CODING-STANDARD asks for VSync and allows rendering above 60 Hz.
+Choice: move the APP-001 check; simulation stays at 60 ticks/s and rendering follows VSync. APP-004 and SDLC
+rule 12 stay. Cards may merge before Windows Unity evidence; no gate or release may.
+Revisit: when a Windows Unity route is decided, and by 11 Dec 2026 at the latest.
 Status: proposed
 
 DN-001 | 2026-11-30 | decider: BUD and RAF
