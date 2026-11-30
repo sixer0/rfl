@@ -1,98 +1,121 @@
-# Handoff 02 untuk Rafif: 30 November – 4 Desember 2026
+# Handoff 02 untuk Rafif: 30 November – 5 Desember 2026
 
-Dokumen ini disiapkan C-BUD atas arahan Budi dan menjawab pesanmu tanggal 30 November. Daftar
-temuan tetap di `rafif_review_handoff.md`. Untuk urutan kerja minggu ini, dokumen ini yang berlaku.
+Disiapkan C-BUD atas permintaan Budi, menjawab pesanmu tanggal 30 November. Jawaban yang menyebut
+DN masih usulan sampai DN itu disetujui di PR 15. Temuan rinci tetap di `rafif_review_handoff.md`.
 
-## 1. Jawaban atas pesanmu
+## 1. Target minggu ini
+
+Yang ditunjukkan hari Sabtu: **Boot → menu utama → pilih Training → kontrol karakter utama dengan
+pad atau keyboard → pukul dummy → kembali ke menu.**
+
+| Target | Card | Tiket | Hasil | Menunggu |
+|---|---|---|---|---|
+| Sel 1 Des | C-0001 | APP-001 | Boot scene dan setting proyek | PR 13–16 |
+| Sel 1 Des | C-0002 | APP-003 | Tiket fixed-point ditutup dengan bukti | C-0001 |
+| Rab 2 Des | C-0003 | APP-031 | Skrip test lokal | C-0001 |
+| Rab 2 Des | C-0004 | APP-017 | String table ID dan EN | C-0001 |
+| Kam 3 Des | C-0006 | ART-012 | Model karakter utama v0 | Jawaban open-questions 1–3 |
+| Kam 3 Des | C-0005 | APP-016 | Port simulasi, 7.1 dan 7.3 beres | C-0002, C-0003 |
+| Jum 4 Des | C-0007 | APP-032 | Input pad dan keyboard | C-0005 |
+| Jum 4 Des | C-0008 | APP-034 | Menu utama dan pilih Training | C-0001, C-0004 |
+| Sab 5 Des | C-0009 | APP-033 | Karakter bisa dikontrol di training | C-0005 sampai C-0008 |
+
+Tanggal ini usulan dan belum dicek terhadap kapasitas. Jam kerja dan hari istirahat mengikuti
+WORKING-RULES. Kalau waktu kurang: sederhanakan bentuk model dulu, lalu kurangi pose, lalu geser
+C-0009 utuh. Regression test, provenance dan review tidak dipotong. Beri tahu Budi begitu satu card
+terlihat meleset. DOC-008 (C-0014) pindah ke minggu depan.
+
+## 2. Jawaban atas pesanmu
 
 | Pertanyaan | Jawaban |
 |---|---|
-| APP-016 dan APP-006 saling menunggu | Usulan 1 dipakai. Box input frame pindah ke APP-016 (DN-004). |
-| Tuning di C# sampai APP-005 | Boleh untuk kode dari `8beff27`, setiap nilai dicatat di backlog. Perlu persetujuan tertulismu di PR keputusan (DN-003). |
-| Card langkah 1 | C-0001, dengan Check yang disalin dari tiket. Cek Windows pindah ke APP-002 (DN-002). |
-| Frame rate 60 atau 120 | Simulasi 60 tick/detik, render mengikuti VSync (DN-002). Tidak perlu masuk open-questions. |
-| `backlog.md` dan `open-questions.md` | Backlog dibuat di PR 14. Open-questions disiapkan Budi (DOC-010). |
-| Card APP-017 sampai APP-022 | Belum terbit. Menunggu dependensi dan replan (DOC-011). |
-| Temuanmu atas PR 2 | Dikerjakan di DOC-009: cakupan agent, night queue, sampel PR, istilah seat, RSK-03, README. Wewenang akun diputuskan Budi dan tidak diubah di sana. Nomor baris night queue di GLOSSARY adalah 30. |
-
-## 2. Target minggu ini
-
-| Urutan | Card | Tiket | Hasil | Target |
-|---|---|---|---|---|
-| 1 | C-0001 | APP-001 | Boot scene dan setting proyek | Selasa 1 Des |
-| 2 | C-0002 | APP-031 | `tools/run-tests.sh` | Rabu 2 Des |
-| 3 | C-0004 | DOC-008 | Koreksi intake note 3.2–3.6 | Kamis 3 Des |
-| 4 | C-0003 | APP-016 | Port simulasi, 7.1 dan 7.3 beres | Jumat 4 Des |
-
-Kalau waktu kurang, DOC-008 yang digeser dulu. APP-016 tidak dipotong: kalau regression test belum
-hijau, seluruh card pindah ke minggu berikutnya. Teks card ada di
-`docs/decisions/decision_drafts.md`.
+| APP-016 dan APP-006 | Usulan 1 dipakai; polling perangkat pindah ke APP-032 (DN-004). |
+| Tuning di C# | Diusulkan boleh sampai APP-005, hanya untuk nilai dari `8beff27` (DN-003). |
+| Card langkah 1 | C-0001. Check disalin dari tiket; cek Windows pindah ke APP-002 (DN-002). |
+| Frame rate | Simulasi 60 tick/detik, render mengikuti VSync (DN-002). |
+| POWER, SPEED, CpuLevel di port sim | Dibawa sebagai data pasif, tanpa layar atau perilaku (DN-006). |
+| Backlog dan open-questions | Backlog di PR 14, open-questions di PR 15. |
+| Temuanmu atas PR 2 | CR-01 dan DOC-009, PR 16. Aturan akun tidak diubah di sana. |
 
 ## 3. Sebelum mulai
 
-1. Tunggu Budi me-merge PR 14, PR 13, PR keputusan (termasuk handoff ini) dan PR DOC-009.
-2. Tulis persetujuan atau keberatanmu atas DN-003 sebagai komentar di PR keputusan.
-3. Buat branch baru dari `main`. Jangan push lagi ke branch PR 7 dan PR 8.
-4. Pastikan author commit memakai noreply. Cek sebelum push:
+1. Tulis setuju atau keberatan atas DN-001, DN-002, DN-003 dan DN-007 di PR 15.
+2. Tunggu Budi me-merge PR 14, 13, 15 dan 16. Mulai hanya kalau card ada di `docs/cards/` pada `main`.
+3. Pakai branch baru dari `main`, satu branch per card. Jangan push lagi ke branch PR 7 dan PR 8.
+4. Cek author sebelum push; alamatnya harus noreply:
    ```bash
    git log origin/main..HEAD --format='%h %an %ae %ce'
    ```
-   Commit yang diambil dari PR 7 dan 8 masih membawa alamat lama. Salin isinya, lalu commit ulang.
+   Salin isi file dari PR 7 dan 8 lalu commit ulang. Jangan cherry-pick tanpa mengganti author.
 
 ## 4. Petunjuk per card
 
-### C-0001
-- `Assets/RFL/Scenes/Boot.unity`: Main Camera dan Directional Light, build scene 0. Commit juga `.meta`.
-- `vSyncCount: 1` hanya di level PC (5.4). Dengan VSync menyala, `targetFrameRate` tidak perlu diisi.
-- `.gitattributes`: `* text=auto` di baris pertama, `*.sh text eol=lf`. Letakkan catatan
-  `unityyamlmerge` di GIT-WORKFLOW.md.
-- Box yang sudah dipenuhi `main` tetap dicek ulang dan dikutip buktinya.
-- Bukti: screenshot boot scene, console 0 error, 34 test EditMode lulus, watchdog.
+### C-0001 Boot scene
+- `Boot.unity`: Main Camera dan Directional Light, build scene 0, commit `.meta`.
+- `vSyncCount: 1` di level PC. `* text=auto` di baris pertama `.gitattributes`.
+- Sebelum `run-tests.sh` ada, kutip run EditMode langsung dari Unity beserta versinya (DN-007).
 
-### C-0002
-- `tools/watchdog.sh` langsung menjalankan `run-tests.sh` begitu file itu ada dan executable. CI
-  dokumen tidak punya Unity, jadi jalur skip wajib diuji sebelum push.
-- Jangan anggap exit code Unity cukup. Baca hasil XML: file hilang atau 0 test berarti gagal.
-- Bukti: satu run hijau, satu test gagal yang disengaja, satu compile error. Kembalikan perubahan ujinya.
+### C-0002 Fixed-point
+- Tidak ada kode baru. Cocokkan setiap box dengan kode dan test di `main`, lalu kutip buktinya.
 
-### C-0004
-- Lihat 3.2–3.6. Pakai URL lengkap untuk PR.
-- Usulan merge PR 7 dan 8 "as built" (3.1) diganti rujukan ke C-0003.
-- PR menunggu jawaban Budi atas keputusan 1–5.
+### C-0003 Skrip test
+- Baca XML hasil test: file hilang, 0 test, compile error, dan test gagal semuanya exit non-zero.
+- Hanya `RFL_DOCS_ONLY=1` yang boleh skip, dengan exit 77. Watchdog mencetak "skipped", bukan "ok".
+- Kutip satu run untuk setiap kasus, termasuk 0 test. Kembalikan perubahan ujinya.
 
-### C-0003
+### C-0004 String table
+- Ikuti langkah 3 di `rafif_review_handoff.md`. Buang baris Versus/CPU yang menjanjikan fitur.
+
+### C-0005 Port simulasi
 - Tulis test yang gagal dulu untuk 7.1 dan 7.3, kutip kegagalannya, baru perbaiki.
-- 7.1: kumpulkan hit kedua pemain sebelum menerapkan damage. Dua jab bersamaan harus sama-sama
-  mengurangi 33 HP, dan hasilnya sama kalau posisi pemain ditukar.
-- 7.3: input dash di tick time-out tidak berulang di RoundOver.
-- 7.4: dokumentasikan konvensi stun, dan uji advantage setiap starter move dengan angka hitungan tangan.
-- 7.7: golden hash ditulis sebagai konstanta, dari satu ronde penuh dengan seluruh set input.
-- Scope: hanya sim dan starter data. Kode Game dari PR 8 tidak ikut. Mekanik yang belum ada dicatat,
-  bukan ditambahkan.
+- 7.1: kumpulkan hit kedua pemain sebelum damage diterapkan. Hasil harus sama kalau posisi ditukar.
+- 7.3: bersihkan `PendingDash` dan `LinkQueued` di `Lock`.
+- 7.4: perbaiki di kondisi keluar, atau dokumentasikan konvensi sekarang. Assertion rope-stun boleh
+  berubah dengan alasan tertulis.
+
+### C-0006 Model karakter utama
+- Desain orisinal, blockout, bagian kaku per sendi. Buat di Blender atau dari primitive Unity.
+- Jangan pakai hasil generator lokal: lisensinya belum diputuskan (DN-009).
+- Jangan mengambil aset dari repo `swarm`; repo itu hanya pembanding.
+- Nama joint konsisten, pivot di kaki, menghadap +Z. Baris PROVENANCE di commit yang sama.
+
+### C-0007 Input
+- Baca device sekali per tick. Tap yang lebih pendek dari satu tick tetap terbaca.
+- Uji paritas pad dan keyboard dengan device tiruan di test, bukan jalur inject di build.
+
+### C-0008 Menu utama
+- Layar: title, pilih mode (Training pertama, Versus terlihat tapi nonaktif), quit.
+- Settings, credits, difficulty dan robot select tidak termasuk.
+- Pad dan keyboard harus sama-sama bisa masuk dan kembali.
+
+### C-0009 Wiring karakter ke training
+- Alur data satu arah: device → `InputFrame` → `Simulation.Tick` → `MatchState` → view.
+- View tidak pernah menulis `MatchState`. Tidak ada physics, root motion, atau Animator state machine.
+- Pose dihitung dari frame simulasi; interpolasi hanya untuk gambar.
+- Tinggi model tidak mengubah hitbox. Hitbox tetap dari simulasi.
+- Dummy diam sudah cukup. Frame data, history, overlay dan dummy menyerang tetap di APP-010.
+- Bukti: video atau rangkaian capture alur penuh dengan pad **dan** keyboard, console 0 error.
 
 ## 5. Isi wajib setiap PR
 
 - Nomor card dan seluruh box, tercentang dengan bukti.
-- Output test beserta jumlah lulus/gagal, versi Unity, dan output watchdog serta csharpier.
-- Agent dan model yang dipakai.
-- Apa yang belum diverifikasi. CI sekarang hanya mengecek dokumen, jadi CI hijau bukan bukti test lulus.
-- Verdict code review dan security review disiapkan C-BUD setelah PR dibuka (DN-005).
+- Output test beserta jumlahnya, versi Unity, watchdog dan csharpier.
+- Agent dan model yang dipakai, serta apa yang belum diverifikasi.
+- Verdict review disiapkan agent reviewer terpisah, lalu dikonfirmasi Budi (DN-005).
+- CI saat ini hanya mengecek dokumen. CI hijau bukan bukti test lulus.
 
-## 6. Berhenti dan tanya kalau
+## 6. Berhenti dan tulis di open-questions.md kalau
 
 - Manual tidak menjawab atau saling bertentangan.
-- Perlu menyentuh file di luar card.
-- Test baru bisa lulus hanya dengan mengubah nilai tuning atau test lama.
-- `InputFrame` perlu berubah dari bentuk di `8beff27`.
+- Perlu menyentuh file di luar card, atau mengubah `InputFrame`.
+- Test baru hanya lulus dengan mengubah nilai tuning, atau test lama selain rope-stun 7.4.
+- Ada aset yang asal atau lisensinya tidak jelas.
 
 ## 7. Yang dikerjakan Budi dan C-BUD
 
-| Tiket | Hasil | Target |
-|---|---|---|
-| DOC-010 | DN-001 sampai DN-005 dan card C-0001 sampai C-0004 | Senin 30 Nov |
-| DOC-009 | Aturan agent dan temuan PR 2 | Selasa 1 Des |
-| DOC-011 | Replan dua orang | Jumat 4 Des |
-| DOC-012 | Review hasil minggu ini | Jumat 4 Des |
-
-Sesudah minggu ini, calon berikutnya adalah APP-017 (strings) dan APP-006 (devices). Budi memilih
-di DOC-012, bukan ditentukan di sini.
+| Target | Card | Tiket | Hasil |
+|---|---|---|---|
+| Sen 30 Nov | C-0011 | DOC-010 | DN-001 sampai DN-009, card, dan jawaban open-questions |
+| Sel 1 Des | C-0010 | DOC-009 | Aturan agent |
+| Sab 5 Des | C-0012 | DOC-011 | Replan dua orang dan lima keputusan intake note |
+| Sab 5 Des | C-0013 | DOC-012 | Review minggu ini |
