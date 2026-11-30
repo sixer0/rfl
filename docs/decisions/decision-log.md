@@ -9,6 +9,17 @@ Newest on top. DN-001 to DN-011 were drafted by C-BUD on 2026-11-30. How an acce
 - An entry with two deciders is in force only when both lines are there. An unanswered item stays open.
 
 ```text
+DN-013 | 2026-11-30 | decider: BUD and RAF (replaces the publish-mark sentences of DN-010 and of DN-012)
+Rafif brings assets in through pull requests; Budi checks them there. No publish mark before the push.
+Options: publish mark by Budi before any push vs a check by Budi in the pull request.
+Evidence: Budi, 30 Nov, in the session: "rafif jika menaikkan asset tetap lewat jalur PR dan saya yang cek";
+Rafif holds the prototypes and continues the work. The repository stays public (Budi, same day).
+Choice: Rafif decides what to push, after the ART-013 list on every file; in doubt, no push. Budi checks and
+merges. DN-009 and SDLC rule 21 stay: generator output is reference only. C-BUD noted that a pushed branch is
+public before the check, and recommended a private repository.
+Revisit: if a file is pushed that fails the list, or the repository becomes private.
+Status: proposed. BUD: takes effect by Budi's merge. RAF: pending, own words. Until both, DN-010 holds.
+
 DN-012 | 2026-11-30 | decider: BUD (replaces the confirmation sentence of DN-005, for Budi only)
 Budi's decisions and review confirmations are taken by option picker and recorded by C-BUD.
 Options: Budi writes each one on the PR vs option picker, recorded by C-BUD.

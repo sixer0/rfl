@@ -129,13 +129,13 @@ Assignee: Budi (BUD) with C-BUD
 - [ ] Open findings and unticked boxes listed
 - [ ] Next week's tickets chosen by Budi
 
-## DOC-013 · Publish marks for the asset manifest
-Window: this week (by 5 Dec 2026) · Depends: — · Done when: every manifest row is marked publish or blocked by Budi, with the list's SHA-256 in Budi's own comment
-Assignee: Budi (BUD)
+## DOC-013 · Checks of the asset pull requests
+Window: this week (by 5 Dec 2026) · Depends: — · Done when: every asset pull request of the week has Budi's recorded check or a recorded refusal
+Assignee: Budi (BUD) with C-BUD
 
-- [ ] Full manifest received from Rafif
-- [ ] Every row marked by Budi; no agent marks
-- [ ] Blocked files received and kept in two copies
+- [ ] Each asset PR checked against the ART-013 list before merge; reviewer agents check it first
+- [ ] Files that should not have been pushed: PR not merged, branch deleted, Budi told that copies may remain
+- [ ] Budi's answer for each file in doubt recorded
 - [ ] Copyright notice given
 
 ## DOC-014 · Intake and held-ticket decisions
@@ -149,7 +149,7 @@ Assignee: Budi (BUD) with C-BUD
 Window: this week (by 5 Dec 2026) · Depends: DOC-010 · Done when: a CR for WORKING-RULES is merged or the refusal is recorded
 Assignee: Budi (BUD) with C-BUD
 
-- [ ] CR drafted: new design and asset work is uploaded, or handed over if blocked, the same working day
+- [ ] CR drafted: new design and asset work goes into a PR, or is named to Budi as kept out, the same working day
 - [ ] Budi decides in writing
 
 ## DOC-016 · Manual edition for publication

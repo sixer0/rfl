@@ -33,4 +33,6 @@ for STANDARD; the design document differs. Details are with Budi, not in this pu
 named as the source (DN-011)? Needed before APP-036; until then APP-016 continues unchanged.
 7 | 2026-11-30 | answer by Budi, option picker, recorded by C-BUD: the revision is Game Plan v1.2, export still to come.
 APP-036 and ART-012 start only when Budi holds the exported file.
+7 | 2026-11-30 | later, Budi in the session, recorded by C-BUD: Rafif has the prototypes and continues the asset
+work. ART-012 may start from them (DN-013); APP-036 still waits for the exported file.
 ```
