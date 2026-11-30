@@ -437,5 +437,61 @@ namespace RFL.Tests
         [TestCase(9, 400)]
         public void ComboScaleKeepsItsValues(int comboIndex, int permille) =>
             Assert.AreEqual(permille, Simulation.ScaleFor(comboIndex));
+
+        // 7.7: the full input set (every button and direction bit, & 15) over one whole round: from NewMatch
+        // until the round ends and RoundOver hands over (to the corner break, or MatchOver). Each random input is
+        // held for 8 ticks so robots walk into range and fight; changed every tick, they never touch.
+        // A different hash means the simulation's results changed: update these constants only on purpose, with
+        // the reason in the pull request. APP-004 reuses them.
+        const ulong GoldenHashRound1 = 0xDA615D6D2D1B196EUL;
+        const int GoldenTicksRound1 = 6069;
+        const int GoldenContactsRound1 = 61;
+        const int InputHoldTicks = 8;
+
+        [Test]
+        public void OneFullRoundOfTheFullInputSetMatchesTheGoldenHash()
+        {
+            var sim = NewSim(StarterType.Standard, StarterType.Standard);
+            var s = sim.NewMatch(
+                new MatchConfig
+                {
+                    Mode = MatchMode.Training,
+                    P1 = StarterType.Standard,
+                    P2 = StarterType.Standard,
+                    Seed = 1,
+                }
+            );
+            uint lcg = 20261130;
+            InputFrame Next()
+            {
+                lcg = lcg * 1664525u + 1013904223u;
+                return new InputFrame((byte)((lcg >> 24) & 15), (byte)((lcg >> 16) & 15));
+            }
+            InputFrame in1 = default,
+                in2 = default;
+            int ticks = 0,
+                contacts = 0;
+            while (s.Phase != MatchPhase.CornerBreak && s.Phase != MatchPhase.MatchOver)
+            {
+                Assert.Less(ticks, 20000, "the round never ended");
+                if (ticks % InputHoldTicks == 0)
+                {
+                    in1 = Next();
+                    in2 = Next();
+                }
+                sim.Tick(ref s, in1, in2);
+                for (int e = 0; e < s.EventCount; e++)
+                    if (
+                        s.Event(e).Type == SimEventType.Hit
+                        || s.Event(e).Type == SimEventType.Block
+                    )
+                        contacts++;
+                ticks++;
+            }
+            Assert.AreEqual(1, s.Round, "still round 1");
+            Assert.AreEqual(GoldenTicksRound1, ticks, "ticks until the round hands over");
+            Assert.AreEqual(GoldenContactsRound1, contacts, "hits and blocks in the round");
+            Assert.AreEqual(GoldenHashRound1, s.Hash(), $"hash 0x{s.Hash():X16}");
+        }
     }
 }
