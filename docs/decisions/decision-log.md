@@ -24,7 +24,8 @@ Replaced in DN-010: "file by file after Budi marks the manifest row publish"; th
 handed to Budi and on two copies kept by Budi; "Budi alone marks rows; no agent sets, changes or infers
 publish"; the full manifest kept by Budi and the publish rows. Instead: files kept out are named to Budi and kept
 by Rafif in two copies; asset_src/manifest.csv has a row per pushed file. In DN-009, "only as DN-010 allows" reads
-"only as (b) allows". In DN-012, "publish marks" falls away; merges stay Budi's alone. Everything else in
+"only as (b) allows". For ART-012, (c) replaces the second sentence of
+the answer to open question 7. In DN-012, "publish marks" falls away; merges stay Budi's alone. Everything else in
 DN-010 stays. C-BUD noted that a pushed branch is public before the check, and recommended a private repository.
 Revisit: if a file is pushed that fails the list, or the repository becomes private. If RAF rejects this entry,
 the card texts of b4ab705 return.
