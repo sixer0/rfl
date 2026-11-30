@@ -140,20 +140,20 @@ Source: the Canva design document of open question 4 (look and proportions); fin
 - [ ] No personal name, address or local path in file metadata or captures
 
 ## ART-013 · Mandatory upload of designs and assets
-Window: 30 Nov – 2 Dec 2026 · Depends: — · Done when: every design and asset made for RFL so far has a manifest row and is in this repository or, if blocked, in Budi's own copy; Budi has opened each file; nothing exists only in Canva or on one personal computer
+Window: 30 Nov – 2 Dec 2026 · Depends: — · Done when: every design and asset made for RFL so far has a manifest row and is in this repository or, if blocked, in Budi's own copy; Budi has opened each file; nothing exists only in Canva or on one personal computer, except files whose licence forbids sharing, which are in Budi's full manifest only
 Assignee: Rafif (RAF)
 Source: Budi's instruction of 30 Nov 2026; storage in this repository per DN-010
 
-- [ ] Full manifest written locally and given to Budi, who marks each row publish or blocked; asset_src/manifest.csv holds only the publish rows
-- [ ] Git LFS on for .blend, .fbx, .glb, .png, .psd, .wav, .pdf under asset_src/ and Assets/RFL/Art/, in .gitattributes before the first binary; no file over 100 MB
+- [ ] Full manifest written locally and given to Budi, who alone marks each row publish or blocked; no agent sets, changes or infers publish; Budi's own comment on the manifest PR gives the list's SHA-256 before any file is pushed to any branch; asset_src/manifest.csv holds only the publish rows
+- [ ] Git LFS on for everything under asset_src/design/, asset_src/art/, asset_src/audio/ and for binaries under Assets/RFL/Art/, in .gitattributes before the first binary; git lfs install documented; quota checked; no file over 100 MB
 - [ ] Layout: asset_src/design/ (Canva and document exports), asset_src/art/, asset_src/audio/
-- [ ] Canva design document exported in full: PDF, and PNG per character sheet at original resolution, with title, revision and export date
-- [ ] Every document the design refers to exported too
+- [ ] Publish rows only go to this repository. Canva design document exported in full, for Budi: PDF, and PNG per character sheet at original resolution, with title, revision and export date
+- [ ] Every document the design refers to exported too, for Budi
+- [ ] Questions 4 and 5 answered before any model or design row is marked publish
 - [ ] Design document shared with named people only
-- [ ] Source files uploaded: .blend, textures, references, audio, concept images; not only the exports
+- [ ] Source files listed, and pushed where marked publish: .blend, textures, references, audio, concept images; not only the exports
 - [ ] Manifest row per file: path, type, maker and holder as owner codes, tool and AI involvement, origin, licence, status (reference, draft, final), SHA-256, size
 - [ ] Files with unclear licence, generator output not cleared, or third-party elements are marked blocked: never committed, handed to Budi directly and kept in two copies; listed only where the licence forbids sharing
-- [ ] No personal data, account name, local path, password or token in files or metadata
+- [ ] Before the first push on any branch: no personal data, account name, local path, password or token in files or metadata
 - [ ] Published files get a PROVENANCE.md row; the copyright notice Budi gives stands beside them
-- [ ] Budi opens the files from a fresh clone, and the blocked ones from Budi's copy, and compares SHA-256
-- [ ] Same-day rule for new and changed work added to WORKING-RULES through its own CR by Budi, or recorded as refused
+- [ ] Budi opens the files from a fresh clone, and the blocked ones Budi holds, and compares SHA-256

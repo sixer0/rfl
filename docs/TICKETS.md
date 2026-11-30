@@ -131,6 +131,7 @@ Assignee: Budi (BUD) with C-BUD
 
 - [ ] Capacity model rerun for two people; inputs and method written down
 - [ ] MVP ticket windows replaced by dates that follow the dependencies
+- [ ] Same-day upload rule: CR for WORKING-RULES raised, or refusal recorded
 - [ ] Intake-note decisions 1 to 5 answered in decision-log.md
 - [ ] Keep, defer or drop recorded for APP-023 to APP-030, ART-010 and ART-011
 
