@@ -1,0 +1,3 @@
+# Changes here can switch tests off or reach the CI secrets.
+/.github/ @sixer0
+/tools/ @sixer0

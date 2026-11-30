@@ -14,4 +14,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run pipeline watchdog
+        env:
+          RFL_DOCS_ONLY: "1" # this job has no Unity; unity-tests.yml runs the suites
         run: bash tools/watchdog.sh
