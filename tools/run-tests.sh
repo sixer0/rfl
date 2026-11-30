@@ -74,6 +74,12 @@ tools/core_tests/tests/packages.lock.json"
         printf '%s\n' "$found" | diff "$out/core-expected.txt" - || true
         exit 1
     fi
+    links=$(find tools/core_tests -type l; find minimum_tests.txt -type l 2>/dev/null)
+    if [ -n "$links" ]; then
+        echo "FAIL core suite: links are not allowed here:"
+        echo "$links"
+        exit 1
+    fi
     minimum=$(tr -d ' \r\n' < minimum_tests.txt)
     case "$minimum" in ""|*[!0-9]*) echo "FAIL: minimum_tests.txt"; exit 1 ;; esac
     results="$out/core-results.trx"
