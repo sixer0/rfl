@@ -4,11 +4,34 @@ Newest on top. DN-001 to DN-011 were drafted by C-BUD on 2026-11-30. How an acce
 
 - **Budi** answers in an option picker in the C-BUD session. C-BUD writes the answer here with its date
   and the commit of the text then in main. It takes effect when Budi merges that change (DN-012).
-- **Rafif** writes on PR 15 in Rafif's own words, naming the DN and the commit. A comment on
+- **Rafif** writes on the PR the entry names (PR 15 for DN-001 to DN-011) in Rafif's own words, naming the DN and the commit. A comment on
   an earlier commit does not count when that entry changed. No agent writes it for Rafif.
 - An entry with two deciders is in force only when both lines are there. An unanswered item stays open.
 
 ```text
+DN-013 | 2026-11-30 | decider: BUD (directive as repository admin; replaces parts of DN-010 and DN-012, named below)
+Rafif brings assets in through pull requests; Budi checks them there. No publish mark before the push.
+Options (written by C-BUD afterwards, not shown in a picker): publish mark before any push vs check in the PR.
+Evidence: Budi in the session, 30 Nov, free text: "rafif jika menaikkan asset tetap lewaty jalur PR dan saya
+yang cek. bukan saya yang push langsung". Earlier: Budi gave the prototypes to Rafif, who continues the asset
+work. "Tetap public" was picked for the repository.
+Choice: (a) Rafif himself, not an agent, runs the ART-013 list on every file of every commit before pushing any
+branch; in doubt, no push. Budi checks in the PR and alone merges. (b) Design documents and their exports are
+not pushed unless Budi says so in writing first. (c) ART-012 may start locally from the prototypes; the
+dated export is needed before its final model is pushed. (d) Pushing starts after the Git LFS rules are in main.
+(e) DN-009 and SDLC rule 21 stay: generator output is reference only.
+Replaced in DN-010: "file by file after Budi marks the manifest row publish"; the sentences on blocked files
+handed to Budi and on two copies kept by Budi; "Budi alone marks rows; no agent sets, changes or infers
+publish"; the full manifest kept by Budi and the publish rows. Instead: files kept out are named to Budi and kept
+by Rafif in two copies; asset_src/manifest.csv has a row per pushed file. In DN-009, "only as DN-010 allows" reads
+"only as (b) allows". For ART-012, (c) replaces the second sentence of
+the answer to open question 7. In DN-012, "publish marks" falls away; merges stay Budi's alone. Everything else in
+DN-010 stays. C-BUD noted that a pushed branch is public before the check, and recommended a private repository.
+Revisit: if a file is pushed that fails the list, or the repository becomes private.
+Status: BUD, 2026-11-30, in the session: "atau anggap DN 013 sebagai arahan langsung dari saya. tidak perlu
+persetujuan rafif, karena ini aturan saya sebagai admin". In force when Budi merges this line; until then
+DN-010 holds. Rafif's acceptance is not part of this entry (departure 9).
+
 DN-012 | 2026-11-30 | decider: BUD (replaces the confirmation sentence of DN-005, for Budi only)
 Budi's decisions and review confirmations are taken by option picker and recorded by C-BUD.
 Options: Budi writes each one on the PR vs option picker, recorded by C-BUD.

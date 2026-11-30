@@ -12,11 +12,11 @@ Tidak ada tiket yang diikat ke hari tertentu. Yang penting semuanya terkirim min
 
 | Card | Tiket | Hasil | Menunggu |
 |---|---|---|---|
-| C-0015 | ART-013 | **Wajib:** semua desain dan asset di-upload, dengan manifest | DN-010, tanda publish dari Budi |
-| C-0001 | APP-001 | Boot scene dan setting proyek | `core-tests` jadi check wajib (C-0017) |
+| C-0015 | ART-013 | **Wajib:** semua desain dan asset naik lewat PR yang dicek Budi | DN-013 |
+| C-0001 | APP-001 | Boot scene dan setting proyek | Take-over check (C-0017) |
 | C-0002 | APP-003 | Tiket fixed-point ditutup dengan bukti | C-0001 |
 | C-0004 | APP-017 | String table ID dan EN | C-0001 |
-| C-0006 | ART-012 | Model karakter utama (remodel Blender) | Upload C-0015, open-questions 1–6, export Canva v1.2 |
+| C-0006 | ART-012 | Model karakter utama (remodel Blender) | Lokal dari prototype; push: DN-013, Git LFS, export v1.2, open-questions 1–6 |
 | C-0005 | APP-016 | Port simulasi, 7.1 dan 7.3 beres | C-0002, C-0003 |
 | C-0016 | APP-036 | Kontrol dan aturan mengikuti dokumen desain | C-0005, export Canva v1.2 |
 | C-0007 | APP-032 | Input pad dan keyboard | C-0016 |
@@ -47,10 +47,11 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 
 1. Persetujuanmu atas DN-001 sampai DN-011 sudah diterima (PR 15, 30 Nov, 09:18 UTC) dan ditautkan di
    decision log. Tidak ada yang perlu ditulis lagi.
-2. Lakukan **take-over check** di `tools/ci_handoff.md` dulu (boleh sekarang), lalu mulai C-0001 setelah PR
-   catatan yang memuat persetujuanmu di-merge. Push asset tetap menunggu tanda `publish` dari Budi.
-   C-0016 dan C-0006 menunggu export Canva bertanggal (Game Plan v1.2) ada pada Budi. **C-0007, C-0008 dan
-   C-0009 ikut menunggu lewat urutannya**, jadi demo minggu ini bergantung pada export itu.
+2. Lakukan **take-over check** di `tools/ci_handoff.md` dulu (boleh sekarang), lalu C-0001. DN-001 sampai
+   DN-012 sudah berlaku. Push asset menunggu DN-013: setelah
+   itu lewat PR, dan Budi mengecek di sana.
+   C-0006 boleh dikerjakan lokal dari prototype setelah DN-013 berlaku; push model final menunggu export dan DN-013. C-0016 menunggu export Canva bertanggal (Game Plan v1.2) ada pada Budi.
+   **C-0007, C-0008 dan C-0009 ikut menunggu C-0016**, jadi demo minggu ini bergantung pada export itu.
 3. Pakai branch baru dari `main`, satu branch per card. Jangan push lagi ke branch PR 7 dan PR 8.
 4. Cek author sebelum push; alamatnya harus noreply:
    ```bash
@@ -93,17 +94,15 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 - Nama joint persis seperti di card. Cek metadata file supaya tidak memuat nama atau path pribadi.
 
 ### C-0015 Upload desain dan asset (wajib)
-- Tidak boleh ada desain atau asset yang hanya ada di Canva atau di komputer pribadi.
-- Daftar file boleh disiapkan lokal sekarang; commit setelah C-0015 ada di `main`. Isi manifest: file, pembuat, tool, asal, lisensi, status, ukuran, SHA-256.
-- Tempatnya repo `rfl`, folder `asset_src/`, lewat Git LFS (DN-010). Repo ini **public**: file yang sudah
-  di-push tidak bisa ditarik kembali. Push (di branch mana pun) hanya file yang sudah ditandai
-  `publish` oleh Budi sendiri.
-- Lisensi belum jelas, hasil generator, atau elemen stock/template: usulkan `blocked`, jangan commit,
-  serahkan langsung ke Budi.
-- Manifest lengkap diserahkan langsung ke Budi. Di repo hanya ada baris `publish`, dengan kode pemilik.
-- Urutan PR: `.gitattributes` dan manifest dulu, lalu file per folder.
-- Export Canva lengkap (PDF dan PNG per lembar karakter), ditambah file sumber `.blend` dan tekstur.
-- Pekerjaan baru di-commit, atau diserahkan ke Budi kalau `blocked`, di hari kerja yang sama.
+- Asset naik **lewat PR**, dan Budi mengecek di PR itu (DN-013, arahan Budi
+  sebagai admin, berlaku setelah PR 25 di-merge; sampai itu jangan push asset). Baca DN-013 sebelum push pertama.
+  Karyamu tetap milikmu (DN-010): kalau ada file yang tidak ingin kamu publikasikan, jangan push dan beri tahu Budi.
+- Repo ini **public**: branch yang di-push sudah terlihat umum sebelum Budi mengecek, dan tidak bisa ditarik.
+  Jalankan daftar di card **sendiri, bukan agent**, pada setiap file di setiap commit **sebelum push**. Ragu
+  berarti tidak di-push; tanya Budi. Dokumen desain dan export-nya tidak di-push tanpa izin tertulis Budi.
+- Hasil generator (termasuk prototype bila dibuat generator) hanya acuan dan tidak di-push (DN-009).
+- Urutan PR: `.gitattributes` (Git LFS) dulu, lalu file per folder beserta baris manifest dan PROVENANCE.
+- File yang ditahan: sebutkan ke Budi, dan simpan dua salinan.
 
 ### C-0007 Input
 - Tekanan tombol ditangkap setiap frame render, lalu satu `InputFrame` diambil per tick.
@@ -147,7 +146,7 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 | C-0011 | DOC-010 | DN-001 sampai DN-011, CR-01 sampai CR-03, card, jawaban open-questions |
 | C-0003, C-0017 | APP-031, APP-035 | Pipeline CI, lalu handoff ke kamu |
 | C-0010 | DOC-009 | Aturan agent |
-| C-0018 | DOC-013 | Tanda `publish`/`blocked` pada manifest |
+| C-0018 | DOC-013 | Pengecekan PR asset |
 | C-0019 | DOC-014 | Keputusan intake note dan tiket yang ditahan |
 | C-0020 | DOC-015 | Aturan upload di hari yang sama |
 | C-0021 | DOC-016 | Pemeriksaan PDF manual |
