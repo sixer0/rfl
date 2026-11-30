@@ -13,14 +13,15 @@ pad atau keyboard → pukul dummy → kembali ke menu.**
 | Sel 1 Des | C-0001 | APP-001 | Boot scene dan setting proyek | PR 13–16 |
 | Sel 1 Des | C-0002 | APP-003 | Tiket fixed-point ditutup dengan bukti | C-0001 |
 | Rab 2 Des | C-0003 | APP-031 | Skrip test lokal | C-0001 |
+| Rab 2 Des | C-0015 | ART-013 | **Wajib:** semua desain dan asset di-upload, dengan manifest | DN-010 |
 | Rab 2 Des | C-0004 | APP-017 | String table ID dan EN | C-0001 |
-| Kam 3 Des | C-0006 | ART-012 | Model karakter utama (remodel Blender) | Jawaban open-questions 1–5 |
+| Kam 3 Des | C-0006 | ART-012 | Model karakter utama (remodel Blender) | Jawaban C-0015 dan open-questions 1–7 |
 | Kam 3 Des | C-0005 | APP-016 | Port simulasi, 7.1 dan 7.3 beres | C-0002, C-0003 |
 | Jum 4 Des | C-0007 | APP-032 | Input pad dan keyboard | C-0005 |
 | Jum 4 Des | C-0008 | APP-034 | Menu utama dan pilih Training | C-0001, C-0004, C-0007 |
 | Sab 5 Des | C-0009 | APP-033 | Karakter bisa dikontrol di training | C-0005 sampai C-0008 |
 
-Pekerjaan asset sudah berjalan paralel, jadi C-0006 tidak menunggu kode. Tanggal ini usulan;
+Pekerjaan asset sudah berjalan paralel, jadi C-0006 menunggu upload (C-0015), bukan kode. Tanggal ini usulan;
 jalur penentunya C-0005, C-0007, C-0008, lalu C-0009. Jam kerja dan hari istirahat mengikuti
 WORKING-RULES. Kalau waktu kurang: sederhanakan detail permukaan model dulu, lalu kurangi pose, lalu geser
 C-0009 utuh. Regression test, provenance dan review tidak dipotong. Beri tahu Budi begitu satu card
@@ -67,7 +68,7 @@ terlihat meleset. DOC-008 (C-0014) pindah ke minggu depan.
 - Kutip satu run untuk setiap kasus, termasuk 0 test. Kembalikan perubahan ujinya.
 
 ### C-0004 String table
-- Daftar file ada di card. Inline `LocDir`, dan jangan bawa `ProjectSetup` atau `Glyphs`.
+- Daftar file ada di baris Source tiket. Inline `LocDir`, dan jangan bawa `ProjectSetup` atau `Glyphs`.
 - Buang baris Versus/CPU yang menjanjikan fitur. Baris `robot.*`, `move.*` dan `ui.class.*` tetap.
 
 ### C-0005 Port simulasi
@@ -79,12 +80,19 @@ terlihat meleset. DOC-008 (C-0014) pindah ke minggu depan.
 
 ### C-0006 Model karakter utama
 - Acuan tampilan dan proporsi: dokumen desain di Canva. Final: remodel di Blender.
-- Mulai dengan mencatat pekerjaan yang sudah ada: file, tool, asal, sudah atau belum selesai.
 - Mesh dan tekstur hasil generator hanya referensi, tidak ikut masuk repo (DN-009). Tulis jujur kalau
   remodel dijiplak langsung dari mesh hasil generator, dan tunggu jawaban open-questions 5.
 - Jangan mengambil aset dari repo `swarm`; repo itu hanya pembanding.
 - Nama joint persis seperti di card. Cek metadata file supaya tidak memuat nama atau path pribadi.
 - Hapus baris "no binaries ship yet" di `.gitattributes` hanya lewat card ini, setelah DN-009 disetujui.
+
+### C-0015 Upload desain dan asset (wajib)
+- Tidak boleh ada desain atau asset yang hanya ada di Canva atau di komputer pribadi.
+- Mulai dari manifest hari ini: file, pembuat, tool, asal, lisensi, status, ukuran, SHA-256.
+- Tunggu DN-010 sebelum upload. **Jangan upload ke repo `rfl`:** repo ini public.
+- Export Canva lengkap (PDF dan PNG per lembar karakter), ditambah file sumber `.blend` dan tekstur.
+- Ubah izin link Canva dari edit menjadi lihat saja.
+- Setelah itu, pekerjaan baru di-upload di hari kerja yang sama.
 
 ### C-0007 Input
 - Tekanan tombol ditangkap setiap frame render, lalu satu `InputFrame` diambil per tick.
@@ -92,7 +100,7 @@ terlihat meleset. DOC-008 (C-0014) pindah ke minggu depan.
 
 ### C-0008 Menu utama
 - Layar: title, pilih mode (Training pertama, Versus terlihat tapi nonaktif), quit.
-- Daftar file dan dependensi yang harus dilepas ada di card. Bahasa mengikuti sistem.
+- Daftar file ada di baris Source tiket; dependensi yang harus dilepas ada di card. Bahasa mengikuti sistem.
 - Settings, credits, difficulty dan robot select tidak termasuk.
 - Pad dan keyboard harus sama-sama bisa masuk dan kembali.
 
@@ -123,7 +131,7 @@ terlihat meleset. DOC-008 (C-0014) pindah ke minggu depan.
 
 | Target | Card | Tiket | Hasil |
 |---|---|---|---|
-| Sen 30 Nov | C-0011 | DOC-010 | DN-001 sampai DN-009, card, dan jawaban open-questions |
+| Sen 30 Nov | C-0011 | DOC-010 | DN-001 sampai DN-010, CR-01, CR-02, card, dan jawaban open-questions |
 | Sel 1 Des | C-0010 | DOC-009 | Aturan agent |
 | Sab 5 Des | C-0012 | DOC-011 | Replan dua orang dan lima keputusan intake note |
 | Sab 5 Des | C-0013 | DOC-012 | Review minggu ini |

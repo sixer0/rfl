@@ -1,6 +1,6 @@
 # Decision log
 
-Newest on top. DN-001 to DN-009 were drafted by C-BUD on
+Newest on top. DN-001 to DN-010 were drafted by C-BUD on
 2026-11-30 as proposals. Each named decider accepts or rejects in their own words on PR 15, naming
 the DN and the commit SHA. A comment on an earlier SHA does not count when that entry changed. No
 agent writes, posts, edits or records an acceptance for a person. PR 15 merges only when every
@@ -8,8 +8,19 @@ entry is accepted; a rejected entry is removed or rewritten first. Deciders put 
 their comment in the Status line themselves, in the PR that closes C-0011.
 
 ```text
+DN-010 | 2026-11-30 | decider: BUD
+All designs and asset sources are stored by the project, in a private repository with Git LFS.
+Options: private repository vs this public repository vs a folder on Budi's computer only.
+Evidence: Budi asked that nothing exists only in Canva or on a personal computer; this repository
+is public; generator licences are open (DN-009); the intake note counts 1.4 GB of sources.
+Choice: private repository for sources, design exports and blocked files, with Rafif as writer;
+only cleared, shippable files enter this repository. Budi creates it and keeps a second copy.
+Revisit: when every licence is cleared, or storage passes the Git LFS quota.
+Status: proposed
+
 DN-009 | 2026-11-30 | decider: BUD
-The Canva design document sets the look of the main character; the final model is a Blender remodel.
+The Canva design document sets the look of the main character; the model
+of this training slice is a Blender remodel.
 Options: Blender remodel from the design document vs shipping generated meshes vs buying now.
 Evidence: Budi named both sources; intake-note decision 4 on generator licences is open; lever
 L2 buys robot art; .gitattributes holds binaries back until a decision.
@@ -28,7 +39,7 @@ Revisit: when docs/manual/ lands.
 Status: proposed
 
 DN-007 | 2026-11-30 | decider: BUD and RAF (waiver of SDLC rule 11)
-Until APP-002 lands, PRs 13 to 16 and cards C-0001 to C-0014 may merge without Linux, Mac and Windows test jobs.
+Until APP-002 lands, PRs 13 to 16 and cards C-0001 to C-0015 may merge without Linux, Mac and Windows test jobs.
 Options: interim waiver vs build APP-002 before any other card.
 Evidence: no Unity job exists; rule 11 read strictly would block every merge, APP-002 included.
 Choice: waiver. APP-002 itself brings its own green jobs. Code cards quote a local Mac run with Unity version and commit; after APP-031 through tools/run-tests.sh. Rule 12 is not waived, and no gate or release passes on this waiver.
