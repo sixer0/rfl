@@ -12,7 +12,7 @@ REQ-019a: 1% low ≥ 58 fps. REQ-019b: press-to-screen ≤ 50 ms. Tests run thro
 `tools/run-tests.sh`; CI: GameCI Linux + per-Mac + Windows IL2CPP self-hosted runner.
 
 ## APP-001 · Unity project skeleton
-Window: this week (by 5 Dec 2026) · Depends: — · Done when: project opens clean on Mac, zero console errors, boot scene shows camera + light
+Window: this week (by 5 Dec 2026) · Depends: APP-035 · Done when: project opens clean on Mac, zero console errors, boot scene shows camera + light
 Assignee:
 
 - [ ] Create Unity 6.3 LTS project, URP active
@@ -26,15 +26,14 @@ Assignee:
 Window: day 1–2 · Depends: APP-001, APP-035 · Done when: every push runs all suites; a failing suite blocks merge
 Assignee:
 
-- [ ] Per-Mac check job and Windows IL2CPP self-hosted job
-- [ ] A deliberately failing test turns the required check red
+- [ ] Unity suites in CI (GameCI, Mac, Windows IL2CPP) without exposing licence secrets to pull-request code; route decided in a DN
+- [ ] No Unity job may skip: a Unity job without Unity fails
 - [ ] Windows 11 PC: project opens, boot scene loads, zero errors (from APP-001, DN-002)
-- [ ] Windows: APP-003 EditMode tests green (from APP-003, DN-002)
 - [ ] Status badge on repo home
 - [ ] Branch protection: checks must pass before merge
 
 ## APP-003 · Q48.16 fixed-point type
-Window: this week (by 5 Dec 2026) · Depends: APP-001 · Done when: EditMode tests green on Mac; no floats in core code
+Window: this week (by 5 Dec 2026) · Depends: APP-001 · Done when: core suite green on Mac and Windows; no floats in core code
 Assignee:
 
 - [ ] Fix struct: fromInt, fromRaw, add, sub, mul, div, compare, toString
@@ -246,20 +245,19 @@ Source: PR 8, commit `02e5c9c`, `Results.uxml`, `GreyBoxController` results code
 # New this week (30 Nov – 5 Dec 2026)
 
 ## APP-031 · Local test entry script
-Window: this week (by 5 Dec 2026) · Depends: — · Done when: one command runs the EditMode suite headless on Mac; a failing or missing test run exits non-zero
+Window: this week (by 5 Dec 2026) · Depends: — · Done when: one command runs the core suite without Unity and one runs each Unity suite; a failing, skipped or missing test run exits non-zero
 Assignee: Budi (BUD) with C-BUD, then handed to Rafif
 Source: first box of APP-002, split off so APP-016 can quote its output
 
-- [ ] tools/run-tests.sh runs the EditMode suite headless
-- [ ] tools/run-tests.sh --playmode runs the PlayMode suite the same way
+- [ ] tools/run-tests.sh runs the engine-free suite (RFL.Sim, RFL.Data) with .NET; --editmode and --playmode run the Unity suites
 - [ ] Unity path found from ProjectVersion.txt or an environment variable; absent Unity exits non-zero
-- [ ] Zero tests run, compile error and test failure each exit non-zero; each shown once in the PR body
-- [ ] Prints passed and failed counts of the RFL suites
+- [ ] Zero tests, skipped test, compile error and failing test each exit non-zero; each shown once in the PR body
+- [ ] Prints passed, failed and skipped counts of the RFL suites
 - [ ] Another Unity version than the project's is refused unless RFL_ANY_UNITY=1, and then says so
 - [ ] Docs CI only: RFL_DOCS_ONLY=1, set in .github/workflows/ci.yml, exits 77; no other variable skips
 - [ ] Existing watchdog checks and workflow permissions unchanged; the variable is set on the docs step only
 - [ ] Exit 77 without the variable, a missing script and a non-executable script each shown failing once in the PR body
-- [ ] tools/watchdog.sh prints "skipped: 0 Unity tests run" on exit 77 under RFL_DOCS_ONLY=1, fails on 77 otherwise, and fails when the script is missing or not executable
+- [ ] tools/watchdog.sh prints "skipped: 0 tests run" on exit 77 under RFL_DOCS_ONLY=1, fails on 77 otherwise, and fails when the script is missing or not executable
 
 ## APP-032 · Player input slice
 Window: this week (by 5 Dec 2026) · Depends: APP-036 · Done when: scripted pad and keyboard presses give identical InputFrame sequences, including a tap shorter than one tick
@@ -301,28 +299,27 @@ Source: PR 8, commit `02e5c9c`: `MenuInput.cs`, `NavFrame.cs`, `MenuScreen.cs`, 
 - [ ] All text from the string tables in ID and EN; nothing describes a feature that is absent
 - [ ] PlayMode test: boot, menu, Training, back
 
-## APP-035 · Linux CI pipeline and handoff
-Window: this week (by 5 Dec 2026) · Depends: APP-031 · Done when: the required unity-linux check runs the EditMode suite on Unity 6000.3.28f1 for a pull request, a deliberately failing test turns it red, and Rafif has run the pipeline once from the handoff
+## APP-035 · CI pipeline and handoff
+Window: this week (by 5 Dec 2026) · Depends: APP-031 · Done when: the required core-tests check runs the engine-free suite on Linux, Mac and Windows for a pull request, a failing test and a compile error turn it red, and Rafif has run the pipeline once from the handoff
 Assignee: Budi (BUD) with C-BUD, then handed to Rafif
 Source: first box of APP-002; DN-007
 
-- [ ] .github/workflows/unity-tests.yml: GameCI, actions pinned by commit, image pinned by digest
-- [ ] Licence secrets of a Unity account used for CI only, in the unity-ci environment; Budi approves each run
-- [ ] A Unity job without Unity, licence or tests fails; RFL_DOCS_ONLY is never set there
-- [ ] A deliberately failing test and a compile error each shown red once on GitHub
-- [ ] unity-linux added by Budi to the required checks of protect-main; code-owner review for .github/ and tools/
-- [ ] tools/ci_handoff.md: how to run, read results, change version, what not to touch
+- [ ] .github/workflows/core-tests.yml: three systems, actions pinned by commit, packages locked
+- [ ] No secret, environment, write permission or pull_request_target in any workflow
+- [ ] A failing test and a compile error each shown red once on GitHub
+- [ ] core-tests added by Budi to the required checks of protect-main
+- [ ] tools/ci_handoff.md: how to run, read results, what is not covered, what not to touch
 - [ ] Rafif repeats the red and green run and takes over day-to-day upkeep; .github/ and tools/ stay reviewed by Budi
 
 ## APP-036 · Controls and rules from the design document
-Window: this week (by 5 Dec 2026) · Depends: APP-016 · Done when: every control and movement rule of the design document's page 1 that the port can express is tested, and each one it cannot express has a ticket or a backlog line
+Window: this week (by 5 Dec 2026) · Depends: APP-016, DOC-010 · Done when: every control and movement rule of the named design revision that the port can express is tested, and each one it cannot express has a ticket or a backlog line
 Assignee: Rafif (RAF)
 Source: DN-011, CR-03; the design document revision named in open-questions.md
 
-- [ ] Table: design rule, port behaviour, kept or changed or later; Budi agrees to the table before code changes
+- [ ] Table of design rule, port behaviour, and kept, changed or later given to Budi directly; Budi agrees before code changes; the repository holds rule numbers and results only
 - [ ] Attack buttons and movement of the training slice follow the design document; actions it excludes cannot be reached from input
-- [ ] Test per changed control; InputFrame change, if any, recorded in DN-004
-- [ ] Round length, round count and corner heal: values listed for APP-005 and APP-009, not changed here
+- [ ] Test per changed control; InputFrame change, if any, needs a new DN
+- [ ] Rules outside controls and movement listed for APP-005 and APP-009, not changed here
 
 # Held: built, but not approved for the MVP
 

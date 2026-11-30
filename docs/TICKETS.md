@@ -101,6 +101,7 @@ Source: Rafif's review of commit `9f17d78`
 - [ ] Agent rules name every agent, AI-RAF and C-BUD
 - [ ] Night queue is planning and review on Budi's seat only, in every document
 - [ ] Pull-request sample carries both review verdicts and says who prepares them
+- [ ] Agents also write programs; the AI engineer supervises (CR-01)
 - [ ] Seat wording, RSK-03 response and README team summary match the roles
 
 ## DOC-010 · Decisions and cards for the week
@@ -134,7 +135,7 @@ Assignee: Budi (BUD)
 - [ ] Full manifest received from Rafif
 - [ ] Every row marked by Budi; no agent marks
 - [ ] Blocked files received and kept in two copies
-- [ ] Copyright notice given; Git LFS quota checked
+- [ ] Copyright notice given
 
 ## DOC-014 · Intake and held-ticket decisions
 Window: this week (by 5 Dec 2026) · Depends: DOC-010 · Done when: intake decisions 1 to 5 and every held ticket have a recorded answer
@@ -150,9 +151,8 @@ Assignee: Budi (BUD) with C-BUD
 - [ ] CR drafted: new design and asset work is uploaded, or handed over if blocked, the same working day
 - [ ] Budi decides in writing
 
-## DOC-016 · Manual PDF check for a public repository
-Window: this week (by 5 Dec 2026) · Depends: — · Done when: Budi records whether the manual PDF stays, is replaced by a cleaned edition, or leaves the repository
+## DOC-016 · Manual edition for publication
+Window: this week (by 5 Dec 2026) · Depends: — · Done when: Budi records which edition of the manual the repository carries
 Assignee: Budi (BUD)
 
-- [ ] Budi reads the PDF for content that should not be public
-- [ ] Decision recorded; details stay out of this repository
+- [ ] Edition chosen and recorded
