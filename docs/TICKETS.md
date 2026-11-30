@@ -69,45 +69,32 @@ Assignee:
 # Ticket for work found in Rafif's PRs (added 2026-11-30)
 
 ## DOC-008 · Project Fighter intake note
-Window: next week, after DOC-011 · Depends: DOC-011 · Done when: note in main with corrections 3.2 to 3.6 and the five decisions linked
+Window: next week, after DOC-014 · Depends: DOC-014 · Done when: note in main with corrections 3.2 to 3.6 and the five decisions linked
 Assignee: Rafif (RAF)
 Source: PR 3, landed in main as PR 9 (`2788be3`)
 
 - [x] Note in the mission folder
 - [ ] Corrections 3.2 to 3.6 applied
-- [ ] Links the five decisions recorded by DOC-011
+- [ ] Links the five decisions recorded by DOC-014
 
 # Week target: 30 Nov – 5 Dec 2026
 
-The one thing to show on Saturday: boot, main menu, select Training, control the main
-character with pad or keyboard, hit a dummy, return to the menu.
+To show at the end of the week: boot, main menu, select Training, control the main
+character with pad or keyboard, hit a dummy, return to the menu. No ticket is tied to a day;
+all of them are delivered within the week, in the order their Depends lines allow.
 
-| By | Deliverable | Ticket | Owner |
-|---|---|---|---|
-| Mon 30 Nov | Decisions and cards for the week | DOC-010 | BUD + C-BUD |
-| Tue 1 Dec | Agent rules | DOC-009 | BUD + C-BUD |
-| Tue 1 Dec | Boot scene and project settings | APP-001 | RAF + AI-RAF |
-| Tue 1 Dec | Fixed-point ticket closed with evidence | APP-003 | RAF + AI-RAF |
-| Wed 2 Dec | Local test entry script | APP-031 | RAF + AI-RAF |
-| Wed 2 Dec | All designs and assets uploaded, with manifest | ART-013 | RAF + AI-RAF |
-| Wed 2 Dec | String tables, ID and EN | APP-017 | RAF + AI-RAF |
-| Wed 2 Dec | Manifest rows marked publish or blocked; uploaded files opened and hashes compared | ART-013 | BUD |
-| Thu 3 Dec | Main character model, Blender remodel | ART-012 | RAF + AI-RAF |
-| Thu 3 Dec | Simulation port, 7.1 and 7.3 fixed | APP-016 | RAF + AI-RAF |
-| Fri 4 Dec | Player input | APP-032 | RAF + AI-RAF |
-| Fri 4 Dec | Main menu and Training select | APP-034 | RAF + AI-RAF |
-| Sat 5 Dec | Controllable main character in training | APP-033 | RAF + AI-RAF |
-| Sat 5 Dec | Two-person capacity replan | DOC-011 | BUD + C-BUD |
-| Sat 5 Dec | Week review | DOC-012 | BUD + C-BUD |
+| Owner | Tickets |
+|---|---|
+| BUD + C-BUD | APP-031, APP-035, DOC-009, DOC-010, DOC-011, DOC-012, DOC-013, DOC-014, DOC-015, DOC-016 |
+| RAF + AI-RAF | APP-001, APP-003, APP-016, APP-017, APP-032, APP-033, APP-034, APP-036, ART-012, ART-013 |
 
-Asset work has run in parallel since last week, so ART-012 waits for the upload of ART-013, not for the code. The
-dates are proposals; the code chain APP-016, APP-032, APP-034, APP-033 sets the pace. Hours and rest days follow
-WORKING-RULES. If time runs short: first simpler surface detail, then fewer poses, then the
-whole of APP-033 moves to the next week. Regression tests, provenance and review are never cut.
-DOC-008 is already moved to next week.
+The code chain APP-016, APP-036, APP-032, APP-034, APP-033 sets the pace; asset work runs beside it.
+Hours and rest days follow WORKING-RULES. If time runs short: first simpler surface detail,
+then fewer poses, then the whole of APP-033 moves to the next week. Regression tests,
+provenance and review are never cut. DOC-008 is already moved to next week.
 
 ## DOC-009 · Agent rules after PR 2
-Window: 1 Dec 2026 · Depends: — · Done when: no rule binds only the Claude seat where it is meant for every agent; watchdog green
+Window: this week (by 5 Dec 2026) · Depends: — · Done when: no rule binds only the Claude seat where it is meant for every agent; watchdog green
 Assignee: Budi (BUD) with C-BUD
 Source: Rafif's review of commit `9f17d78`
 
@@ -117,28 +104,55 @@ Source: Rafif's review of commit `9f17d78`
 - [ ] Seat wording, RSK-03 response and README team summary match the roles
 
 ## DOC-010 · Decisions and cards for the week
-Window: 30 Nov 2026 · Depends: — · Done when: DN-001 to DN-010 accepted or rejected in writing; cards C-0001 to C-0015 exist; every open question of the week answered
+Window: this week (by 5 Dec 2026) · Depends: — · Done when: DN-001 to DN-011 accepted or rejected in writing; cards C-0001 to C-0021 exist; every open question of the week answered
 Assignee: Budi (BUD) with C-BUD
 
-- [ ] DN-001 to DN-010 decided by Budi; DN-001, DN-002, DN-003, DN-007, DN-008 and DN-010 also by Rafif
-- [ ] Cards C-0001 to C-0015 under docs/cards/
-- [ ] CR-01 and CR-02 decided by Budi in writing
+- [ ] DN-001 to DN-011 decided by Budi; DN-001, DN-002, DN-003, DN-007, DN-008, DN-010 and DN-011 also by Rafif
+- [ ] Cards C-0001 to C-0021 under docs/cards/
+- [ ] CR-01, CR-02 and CR-03 decided by Budi in writing
 - [ ] decision-log.md and open-questions.md under docs/decisions/
 
 ## DOC-011 · Two-person capacity replan
-Window: 2–5 Dec 2026 · Depends: — · Done when: TIMELINE.md capacity and dates are modelled for Budi and Rafif only, or Budi records which dates stand
+Window: this week (by 5 Dec 2026) · Depends: — · Done when: TIMELINE.md capacity and dates are modelled for Budi and Rafif only, or Budi records which dates stand
 Assignee: Budi (BUD) with C-BUD
 
 - [ ] Capacity model rerun for two people; inputs and method written down
 - [ ] MVP ticket windows replaced by dates that follow the dependencies
-- [ ] Same-day upload rule: CR for WORKING-RULES raised, or refusal recorded
-- [ ] Intake-note decisions 1 to 5 answered in decision-log.md
-- [ ] Keep, defer or drop recorded for APP-023 to APP-030, ART-010 and ART-011
 
 ## DOC-012 · Week review pack
-Window: 5 Dec 2026 · Depends: DOC-010 · Done when: every row of the week target shows done or not done with its evidence; Budi records the outcome
+Window: this week (by 5 Dec 2026) · Depends: DOC-010 · Done when: every row of the week target shows done or not done with its evidence; Budi records the outcome
 Assignee: Budi (BUD) with C-BUD
 
 - [ ] Test output quoted from main, with commit and Unity version
 - [ ] Open findings and unticked boxes listed
 - [ ] Next week's tickets chosen by Budi
+
+## DOC-013 · Publish marks for the asset manifest
+Window: this week (by 5 Dec 2026) · Depends: DOC-010 · Done when: every manifest row is marked publish or blocked by Budi, with the list's SHA-256 in Budi's own comment
+Assignee: Budi (BUD)
+
+- [ ] Full manifest received from Rafif
+- [ ] Every row marked by Budi; no agent marks
+- [ ] Blocked files received and kept in two copies
+- [ ] Copyright notice given; Git LFS quota checked
+
+## DOC-014 · Intake and held-ticket decisions
+Window: this week (by 5 Dec 2026) · Depends: DOC-010 · Done when: intake decisions 1 to 5 and every held ticket have a recorded answer
+Assignee: Budi (BUD) with C-BUD
+
+- [ ] Intake-note decisions 1 to 5 answered in decision-log.md
+- [ ] Keep, defer or drop recorded for APP-023 to APP-030, ART-010 and ART-011
+
+## DOC-015 · Same-day upload rule
+Window: this week (by 5 Dec 2026) · Depends: DOC-010 · Done when: a CR for WORKING-RULES is merged or the refusal is recorded
+Assignee: Budi (BUD) with C-BUD
+
+- [ ] CR drafted: new design and asset work is uploaded, or handed over if blocked, the same working day
+- [ ] Budi decides in writing
+
+## DOC-016 · Manual PDF check for a public repository
+Window: this week (by 5 Dec 2026) · Depends: — · Done when: Budi records whether the manual PDF stays, is replaced by a cleaned edition, or leaves the repository
+Assignee: Budi (BUD)
+
+- [ ] Budi reads the PDF for content that should not be public
+- [ ] Decision recorded; details stay out of this repository

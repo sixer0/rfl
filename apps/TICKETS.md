@@ -12,7 +12,7 @@ REQ-019a: 1% low ≥ 58 fps. REQ-019b: press-to-screen ≤ 50 ms. Tests run thro
 `tools/run-tests.sh`; CI: GameCI Linux + per-Mac + Windows IL2CPP self-hosted runner.
 
 ## APP-001 · Unity project skeleton
-Window: 30 Nov – 1 Dec 2026 · Depends: — · Done when: project opens clean on Mac, zero console errors, boot scene shows camera + light
+Window: this week (by 5 Dec 2026) · Depends: — · Done when: project opens clean on Mac, zero console errors, boot scene shows camera + light
 Assignee:
 
 - [ ] Create Unity 6.3 LTS project, URP active
@@ -23,12 +23,10 @@ Assignee:
 - [ ] Line endings, Unity merge-driver notes and test-scene ignore rule (5.5, 5.6, 5.10)
 
 ## APP-002 · Test runner and CI
-Window: day 1–2 · Depends: APP-001, APP-031 · Done when: every push runs all suites; a failing suite blocks merge
+Window: day 1–2 · Depends: APP-001, APP-035 · Done when: every push runs all suites; a failing suite blocks merge
 Assignee:
 
-- [ ] GitHub Actions workflow with GameCI on Linux runners
 - [ ] Per-Mac check job and Windows IL2CPP self-hosted job
-- [ ] Docs-only skip removed from Unity jobs: a Unity job without Unity fails
 - [ ] A deliberately failing test turns the required check red
 - [ ] Windows 11 PC: project opens, boot scene loads, zero errors (from APP-001, DN-002)
 - [ ] Windows: APP-003 EditMode tests green (from APP-003, DN-002)
@@ -36,7 +34,7 @@ Assignee:
 - [ ] Branch protection: checks must pass before merge
 
 ## APP-003 · Q48.16 fixed-point type
-Window: 1 Dec 2026 · Depends: APP-001 · Done when: EditMode tests green on Mac; no floats in core code
+Window: this week (by 5 Dec 2026) · Depends: APP-001 · Done when: EditMode tests green on Mac; no floats in core code
 Assignee:
 
 - [ ] Fix struct: fromInt, fromRaw, add, sub, mul, div, compare, toString
@@ -168,7 +166,7 @@ finding numbers (7.1, 8.3 ...) refer to
 # Rework for the MVP
 
 ## APP-016 · Baseline fight-simulation port
-Window: 2–3 Dec 2026 · Depends: APP-003, APP-031 · Done when: trade and time-out dash regression tests pass with every ported test; missing mechanics and differing values are listed against APP-005 to APP-009
+Window: this week (by 5 Dec 2026) · Depends: APP-003, APP-031 · Done when: trade and time-out dash regression tests pass with every ported test; missing mechanics and differing values are listed against APP-005 to APP-009
 Assignee: Rafif (RAF)
 Source: PR 7, commit `8beff27`, `Assets/RFL/Sim/`, `Assets/RFL/Data/` (StarterMoves, StarterTypes, StarterTypeDef, WeightClass), `FightRulesTests.cs`, `SimulationTests.cs`
 
@@ -185,7 +183,7 @@ Source: PR 7, commit `8beff27`, `Assets/RFL/Sim/`, `Assets/RFL/Data/` (StarterMo
 - [ ] List of what is absent: parry, sidestep, chord, throw, submission, per-part pools, groggy immunity (7.2)
 
 ## APP-017 · String-table importer and localization runtime
-Window: 2 Dec 2026 · Depends: APP-001 · Done when: importer rejects every bad fixture; language switches at runtime; 0 missing keys in ID and EN
+Window: this week (by 5 Dec 2026) · Depends: APP-001 · Done when: importer rejects every bad fixture; language switches at runtime; 0 missing keys in ID and EN
 Assignee: Rafif (RAF)
 Source: PR 8, commit `02e5c9c`, `CsvTable`, `StringRow`, `StringTableImporter`, `Loc`, `LocLabel`, `Localization/`, `AddressableAssetsData/`, `ui_strings.csv`, `StringTableTests.cs`, each with its `.meta`
 
@@ -248,8 +246,8 @@ Source: PR 8, commit `02e5c9c`, `Results.uxml`, `GreyBoxController` results code
 # New this week (30 Nov – 5 Dec 2026)
 
 ## APP-031 · Local test entry script
-Window: 1–2 Dec 2026 · Depends: APP-001 · Done when: one command runs the EditMode suite headless on Mac; a failing or missing test run exits non-zero
-Assignee: Rafif (RAF)
+Window: this week (by 5 Dec 2026) · Depends: — · Done when: one command runs the EditMode suite headless on Mac; a failing or missing test run exits non-zero
+Assignee: Budi (BUD) with C-BUD, then handed to Rafif
 Source: first box of APP-002, split off so APP-016 can quote its output
 
 - [ ] tools/run-tests.sh runs the EditMode suite headless
@@ -257,30 +255,31 @@ Source: first box of APP-002, split off so APP-016 can quote its output
 - [ ] Unity path found from ProjectVersion.txt or an environment variable; absent Unity exits non-zero
 - [ ] Zero tests run, compile error and test failure each exit non-zero; each shown once in the PR body
 - [ ] Prints passed and failed counts of the RFL suites
+- [ ] Another Unity version than the project's is refused unless RFL_ANY_UNITY=1, and then says so
 - [ ] Docs CI only: RFL_DOCS_ONLY=1, set in .github/workflows/ci.yml, exits 77; no other variable skips
 - [ ] Existing watchdog checks and workflow permissions unchanged; the variable is set on the docs step only
 - [ ] Exit 77 without the variable, a missing script and a non-executable script each shown failing once in the PR body
 - [ ] tools/watchdog.sh prints "skipped: 0 Unity tests run" on exit 77 under RFL_DOCS_ONLY=1, fails on 77 otherwise, and fails when the script is missing or not executable
 
 ## APP-032 · Player input slice
-Window: 3–4 Dec 2026 · Depends: APP-016 · Done when: scripted pad and keyboard presses give identical InputFrame sequences, including a tap shorter than one tick
+Window: this week (by 5 Dec 2026) · Depends: APP-036 · Done when: scripted pad and keyboard presses give identical InputFrame sequences, including a tap shorter than one tick
 Assignee: Rafif (RAF)
 Source: PR 8, commit `02e5c9c`, `FightInput.cs`, `DeviceKind.cs`; new tests
 
 - [ ] One InputFrame sampled per tick, right before the sim step (from APP-006)
-- [ ] Pad and keyboard: directions and four limb buttons
+- [ ] Pad and keyboard: controls as in the design document (APP-036)
 - [ ] Presses latched every rendered frame, so a tap shorter than a tick is kept; nothing stays held after disconnect or focus loss
 - [ ] No test-only injection path in player builds
 - [ ] Parity test pad against keyboard
 
 ## APP-033 · Controllable main character in training
-Window: 5 Dec 2026 · Depends: APP-016, APP-032, APP-034, ART-012 · Done when: from boot, with pad and with keyboard, a player opens Training, controls the main character (walk, crouch, jump, dash, four limb attacks), hits a dummy, resets, pauses and returns to the menu, with zero console errors
+Window: this week (by 5 Dec 2026) · Depends: APP-032, APP-034, APP-036, ART-012 · Done when: from boot, with pad and with keyboard, a player opens Training, controls the main character with the controls of the design document, hits a dummy, resets, pauses and returns to the menu, with zero console errors
 Assignee: Rafif (RAF)
 Source: new `Assets/RFL/Game/Training/` and Training scene; reference only: PR 8, commit `02e5c9c`, `RobotView.cs`, `GreyBoxController.cs`
 
 - [ ] 60 Hz accumulator in the match driver runs Simulation.Tick; the driver owns MatchState, the view only reads it
 - [ ] ART-012 prefab follows position, facing and move phase of P1; same body with the dummy livery for P2
-- [ ] Procedural poses from simulation frames: idle, walk, crouch, jump, dash, attack, hit, block, knockdown
+- [ ] Procedural poses from simulation frames for every action APP-036 exposes, plus hit, block and knockdown
 - [ ] Idle dummy; placeholder floor, light and side camera
 - [ ] Timer off, set once by the driver after NewMatch; instant reset of positions, meters and parts (from APP-010)
 - [ ] A knock-out resets by itself; the scene never stops in RoundOver or CornerBreak
@@ -289,7 +288,7 @@ Source: new `Assets/RFL/Game/Training/` and Training scene; reference only: PR 8
 - [ ] Screen text through the string tables; capture of the whole path in the PR
 
 ## APP-034 · Main menu and Training select
-Window: 4 Dec 2026 · Depends: APP-001, APP-017, APP-032 · Done when: boot opens the main menu; Training can be selected and left again with pad and keyboard; Versus is visible and disabled
+Window: this week (by 5 Dec 2026) · Depends: APP-001, APP-017, APP-032 · Done when: boot opens the main menu; Training can be selected and left again with pad and keyboard; Versus is visible and disabled
 Assignee: Rafif (RAF)
 Source: PR 8, commit `02e5c9c`: `MenuInput.cs`, `NavFrame.cs`, `MenuScreen.cs`, `MenuList.cs`, `TitleScreen.cs`, `MainMenuScreen.cs`, `MenuController.cs`, `Title.uxml`, `MainMenu.uxml`, `Menu.uxml`, `Theme.uss`, `RFLTheme.tss`, `RFLPanelSettings.asset`, each with its `.meta`; `Menu.unity` is made new
 
@@ -301,6 +300,29 @@ Source: PR 8, commit `02e5c9c`: `MenuInput.cs`, `NavFrame.cs`, `MenuScreen.cs`, 
 - [ ] Quit works; focus is always visible; smallest text at least 10.4 px at 1280x800
 - [ ] All text from the string tables in ID and EN; nothing describes a feature that is absent
 - [ ] PlayMode test: boot, menu, Training, back
+
+## APP-035 · Linux CI pipeline and handoff
+Window: this week (by 5 Dec 2026) · Depends: APP-031 · Done when: the required unity-linux check runs the EditMode suite on Unity 6000.3.28f1 for a pull request, a deliberately failing test turns it red, and Rafif has run the pipeline once from the handoff
+Assignee: Budi (BUD) with C-BUD, then handed to Rafif
+Source: first box of APP-002; DN-007
+
+- [ ] .github/workflows/unity-tests.yml: GameCI, actions pinned by commit, image pinned by digest
+- [ ] Licence secrets of a Unity account used for CI only, in the unity-ci environment; Budi approves each run
+- [ ] A Unity job without Unity, licence or tests fails; RFL_DOCS_ONLY is never set there
+- [ ] A deliberately failing test and a compile error each shown red once on GitHub
+- [ ] unity-linux added by Budi to the required checks of protect-main; code-owner review for .github/ and tools/
+- [ ] tools/ci_handoff.md: how to run, read results, change version, what not to touch
+- [ ] Rafif repeats the red and green run and takes over day-to-day upkeep; .github/ and tools/ stay reviewed by Budi
+
+## APP-036 · Controls and rules from the design document
+Window: this week (by 5 Dec 2026) · Depends: APP-016 · Done when: every control and movement rule of the design document's page 1 that the port can express is tested, and each one it cannot express has a ticket or a backlog line
+Assignee: Rafif (RAF)
+Source: DN-011, CR-03; the design document revision named in open-questions.md
+
+- [ ] Table: design rule, port behaviour, kept or changed or later; Budi agrees to the table before code changes
+- [ ] Attack buttons and movement of the training slice follow the design document; actions it excludes cannot be reached from input
+- [ ] Test per changed control; InputFrame change, if any, recorded in DN-004
+- [ ] Round length, round count and corner heal: values listed for APP-005 and APP-009, not changed here
 
 # Held: built, but not approved for the MVP
 

@@ -125,14 +125,14 @@ Source: Rafif's local project, not pushed, `RFL_ARN_LeagueRing`
 # New this week (30 Nov – 5 Dec 2026)
 
 ## ART-012 · Main character model
-Window: 2–3 Dec 2026 · Depends: ART-013 · Done when: the STANDARD prefab imports with zero errors and zero scale warnings, every joint of the list turns freely, the model matches the views Budi names in open-questions.md, and its PROVENANCE.md row is complete
+Window: this week (by 5 Dec 2026) · Depends: ART-013 · Done when: the STANDARD prefab imports with zero errors and zero scale warnings, every joint of the list turns freely, the model matches the views Budi names in open-questions.md, and its PROVENANCE.md row is complete
 Assignee: Rafif (RAF)
 Source: the Canva design document of open question 4 (look and proportions); final remodel in Blender by RAF + AI-RAF (DN-009); existing work as listed by ART-013
 
 - [ ] Questions 1 to 6 answered by Budi before the final model is pushed; a mesh traced, retopologised or baked from generator output is not pushed to this repository until its licence is approved in writing
 - [ ] Final mesh remodelled in Blender from the design document; generator output is reference only and no generated mesh or texture is shipped
 - [ ] Joints: Hips, Spine, Head, and Left/Right UpperArm, LowerArm, Hand, UpperLeg, LowerLeg, Foot
-- [ ] Height per the answer in open-questions.md; pivot at foot base, import scale 1, forward +Z
+- [ ] Height as in the design document (DN-011); pivot at foot base, import scale 1, forward +Z
 - [ ] Hero livery and sparring-unit livery as two materials on the same body
 - [ ] Front and back, left and right read apart in a 1280x800 capture with the model 300 px tall
 - [ ] Prefab at Assets/RFL/Art/Robots/; every file 10 MB or smaller; sizes quoted in the PR
@@ -140,7 +140,7 @@ Source: the Canva design document of open question 4 (look and proportions); fin
 - [ ] No personal name, address or local path in file metadata or captures
 
 ## ART-013 · Mandatory upload of designs and assets
-Window: 30 Nov – 2 Dec 2026 · Depends: — · Done when: every design and asset made for RFL so far has a manifest row and is in this repository or, if blocked, in Budi's own copy; Budi has opened each file; nothing exists only in Canva or on one personal computer, except files whose licence forbids sharing, which are in Budi's full manifest only
+Window: this week (by 5 Dec 2026) · Depends: — · Done when: every design and asset made for RFL so far has a manifest row and is in this repository or, if blocked, in Budi's own copy; Budi has opened each file; nothing exists only in Canva or on one personal computer, except files whose licence forbids sharing, which are in Budi's full manifest only
 Assignee: Rafif (RAF)
 Source: Budi's instruction of 30 Nov 2026; storage in this repository per DN-010
 
