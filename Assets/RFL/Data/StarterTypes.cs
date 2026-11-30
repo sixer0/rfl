@@ -11,8 +11,16 @@ namespace RFL.Data
     {
         public const int StatPipMax = 5;
 
-        public static readonly StarterTypeDef[] All =
-        {
+        /// <summary>A fresh copy of one starter type, so no caller can change another's (7.9).</summary>
+        public static StarterTypeDef Get(StarterType type) =>
+            type switch
+            {
+                StarterType.Power => Power(),
+                StarterType.Speed => Speed(),
+                _ => Standard(),
+            };
+
+        static StarterTypeDef Standard() =>
             new StarterTypeDef
             {
                 Type = StarterType.Standard,
@@ -30,7 +38,9 @@ namespace RFL.Data
                     "move.ducking_counter",
                     "move.rushing_straight",
                 },
-            },
+            };
+
+        static StarterTypeDef Power() =>
             new StarterTypeDef
             {
                 Type = StarterType.Power,
@@ -48,7 +58,9 @@ namespace RFL.Data
                     "move.low_kick",
                     "move.clinch_throw",
                 },
-            },
+            };
+
+        static StarterTypeDef Speed() =>
             new StarterTypeDef
             {
                 Type = StarterType.Speed,
@@ -66,10 +78,7 @@ namespace RFL.Data
                     "move.low_kick",
                     "move.ducking_counter",
                 },
-            },
-        };
-
-        public static StarterTypeDef Get(StarterType type) => All[(int)type];
+            };
 
         public static string ClassKey(WeightClass c) =>
             c switch

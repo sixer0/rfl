@@ -11,15 +11,20 @@ namespace RFL.Sim
     /// </summary>
     public sealed partial class Simulation
     {
-        /// <summary>Damage of the n-th hit in a combo, per mille (PF-REQ-010) ▲.</summary>
-        static readonly int[] ComboScale = { 1000, 850, 700, 550, 400 };
-
         public const int CounterPermille = 1200; // ▲
         public const int OverloadTakenPermille = 1250; // ▲
         public const int JugglePermille = 700; // ▲
 
+        /// <summary>Damage of the n-th hit in a combo, per mille (PF-REQ-010) ▲. A switch, not a static array (7.9).</summary>
         public static int ScaleFor(int comboIndex) =>
-            ComboScale[Math.Min(comboIndex, ComboScale.Length - 1)];
+            comboIndex switch
+            {
+                <= 0 => 1000,
+                1 => 850,
+                2 => 700,
+                3 => 550,
+                _ => 400,
+            };
 
         public static int ComputeDamage(
             in MoveDef m,

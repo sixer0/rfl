@@ -415,5 +415,27 @@ namespace RFL.Tests
             s.Rng.NextUInt();
             Assert.AreNotEqual(before, s.Hash(), "drawing a number changes the hash");
         }
+
+        // 7.9: starter data is handed out as fresh copies, so one caller cannot change another's.
+        [Test]
+        public void StarterTypesAreFreshCopies()
+        {
+            var a = StarterTypes.Get(StarterType.Standard);
+            a.Hp = 1;
+            a.TechMoveKeys[0] = "changed";
+            var b = StarterTypes.Get(StarterType.Standard);
+            Assert.AreEqual(1550, b.Hp);
+            Assert.AreEqual("move.body_blow_combo", b.TechMoveKeys[0]);
+        }
+
+        // 7.9: the combo scale is a switch now; same values as the sheet row 1000/850/700/550/400.
+        [TestCase(0, 1000)]
+        [TestCase(1, 850)]
+        [TestCase(2, 700)]
+        [TestCase(3, 550)]
+        [TestCase(4, 400)]
+        [TestCase(9, 400)]
+        public void ComboScaleKeepsItsValues(int comboIndex, int permille) =>
+            Assert.AreEqual(permille, Simulation.ScaleFor(comboIndex));
     }
 }
