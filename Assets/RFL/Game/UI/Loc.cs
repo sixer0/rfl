@@ -1,5 +1,6 @@
 #nullable enable
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -19,11 +20,15 @@ namespace RFL.Game.UI
 
         static bool _hooked;
 
+        // Keys already reported missing, per language, so a label refreshed every frame warns once.
+        static readonly HashSet<string> Warned = new HashSet<string>();
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
         {
             Changed = null;
             _hooked = false;
+            Warned.Clear();
         }
 
         static void Hook()
@@ -65,7 +70,10 @@ namespace RFL.Game.UI
             var entry = table != null ? table.GetEntry(key) : null;
             if (entry == null)
             {
-                UnityEngine.Debug.LogWarning($"Missing string '{key}' in table {Table} ({Code}).");
+                if (Warned.Add(Code + "/" + key))
+                    UnityEngine.Debug.LogWarning(
+                        $"Missing string '{key}' in table {Table} ({Code})."
+                    );
                 return key;
             }
             return entry.Value;

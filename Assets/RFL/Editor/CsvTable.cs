@@ -1,10 +1,14 @@
 #nullable enable
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace RFL.Editor
 {
-    /// <summary>Minimal RFC 4180 CSV reader: commas, quoted fields, doubled quotes, CRLF or LF.</summary>
+    /// <summary>
+    /// Minimal RFC 4180 CSV reader: commas, quoted fields, doubled quotes, CRLF or LF, an optional
+    /// UTF-8 byte-order mark. An unterminated quote throws, naming the line where it opened.
+    /// </summary>
     public static class CsvTable
     {
         public static List<string[]> Read(string text)
@@ -13,9 +17,14 @@ namespace RFL.Editor
             var row = new List<string>();
             var field = new StringBuilder();
             bool quoted = false;
-            for (int i = 0; i < text.Length; i++)
+            int line = 1;
+            int quoteLine = 0;
+            int start = text.Length > 0 && text[0] == '\uFEFF' ? 1 : 0;
+            for (int i = start; i < text.Length; i++)
             {
                 char c = text[i];
+                if (c == '\n')
+                    line++;
                 if (quoted)
                 {
                     if (c == '"')
@@ -30,9 +39,9 @@ namespace RFL.Editor
                             quoted = false;
                         }
                     }
-                    else
+                    else if (c != '\r' || i + 1 >= text.Length || text[i + 1] != '\n')
                     {
-                        field.Append(c);
+                        field.Append(c); // a CRLF inside a quoted field is kept as LF
                     }
                     continue;
                 }
@@ -40,6 +49,7 @@ namespace RFL.Editor
                 {
                     case '"':
                         quoted = true;
+                        quoteLine = line;
                         break;
                     case ',':
                         row.Add(field.ToString());
@@ -58,6 +68,8 @@ namespace RFL.Editor
                         break;
                 }
             }
+            if (quoted)
+                throw new FormatException($"line {quoteLine}: quote opened here is never closed");
             if (field.Length > 0 || row.Count > 0)
             {
                 row.Add(field.ToString());

@@ -21,12 +21,26 @@ namespace RFL.Editor
         public const string TableName = "UI";
         public static readonly string[] Codes = { "id", "en" };
         static readonly Regex KeyFormat = new Regex(@"^[a-z0-9_]+(\.[a-z0-9_]+)+$");
+        static readonly Regex Placeholder = new Regex(@"\{(\d+)[^}]*\}");
 
-        public static List<StringRow> Load(out List<string> errors)
+        public static List<StringRow> Load(out List<string> errors) =>
+            Parse(File.ReadAllText(CsvPath), out errors);
+
+        /// <summary>Checks the CSV text; every problem found is listed in <paramref name="errors"/>.</summary>
+        public static List<StringRow> Parse(string text, out List<string> errors)
         {
             errors = new List<string>();
             var rows = new List<StringRow>();
-            var table = CsvTable.Read(File.ReadAllText(CsvPath));
+            List<string[]> table;
+            try
+            {
+                table = CsvTable.Read(text);
+            }
+            catch (System.FormatException e)
+            {
+                errors.Add($"{CsvPath}: {e.Message}");
+                return rows;
+            }
             if (table.Count == 0 || string.Join(",", table[0]) != "key,id,en")
             {
                 errors.Add($"{CsvPath}: header must be exactly key,id,en");
@@ -55,10 +69,28 @@ namespace RFL.Editor
                     errors.Add($"line {line}: '{key}' has no Bahasa Indonesia text");
                 if (string.IsNullOrWhiteSpace(r[2]))
                     errors.Add($"line {line}: '{key}' has no English text");
+                string idSlots = Slots(r[1]);
+                string enSlots = Slots(r[2]);
+                if (idSlots != enSlots)
+                    errors.Add(
+                        $"line {line}: '{key}' placeholders differ: id has {{{idSlots}}}, en has {{{enSlots}}}"
+                    );
                 rows.Add(new StringRow(line, key, r[1], r[2]));
             }
             return rows;
         }
+
+        /// <summary>The distinct {n} indices of a text, sorted, e.g. "0,1".</summary>
+        static string Slots(string text) =>
+            string.Join(
+                ",",
+                Placeholder
+                    .Matches(text)
+                    .Cast<Match>()
+                    .Select(m => int.Parse(m.Groups[1].Value))
+                    .Distinct()
+                    .OrderBy(n => n)
+            );
 
         [MenuItem("RFL/Import UI Strings")]
         public static void Import()
