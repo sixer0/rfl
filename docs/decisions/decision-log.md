@@ -28,8 +28,9 @@ by Rafif in two copies; asset_src/manifest.csv has a row per pushed file. In DN-
 DN-010 stays. C-BUD noted that a pushed branch is public before the check, and recommended a private repository.
 Revisit: if a file is pushed that fails the list, or the repository becomes private. If RAF rejects this entry,
 the card texts of b4ab705 return.
-Status: proposed. BUD: decided by Budi's merge. RAF: pending, own words on PR 25 naming the commit. Until a later
-record PR links RAF's words, DN-010 holds and no asset file is pushed.
+Status: BUD accepted 2026-11-30. Budi in the session: "DN 13 sudah saya dan rafif setujui langsung jadi langsung
+apply saja". RAF: agreement reported by Budi; no words of Rafif are on GitHub when this is written, and which
+text Rafif read is not recorded. In force when Budi merges this line (departure 9). Until then DN-010 holds.
 
 DN-012 | 2026-11-30 | decider: BUD (replaces the confirmation sentence of DN-005, for Budi only)
 Budi's decisions and review confirmations are taken by option picker and recorded by C-BUD.
