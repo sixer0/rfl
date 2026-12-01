@@ -272,12 +272,12 @@ Source: PR 8, commit `02e5c9c`, `FightInput.cs`, `DeviceKind.cs`; new tests
 - [ ] Parity test pad against keyboard
 
 ## APP-033 · Controllable main character in training
-Window: this week (by 5 Dec 2026) · Depends: APP-032, APP-034, APP-036, ART-012 · Done when: from boot, with pad and with keyboard, a player opens Training, controls the main character with the controls of the design document, hits a dummy, resets, pauses and returns to the menu, with zero console errors
+Window: this week (by 5 Dec 2026) · Depends: APP-032, APP-034, APP-036, ART-014 · Done when: from boot, with pad and with keyboard, a player opens Training, controls the main character with the controls of the design document, hits a dummy, resets, pauses and returns to the menu, with zero console errors
 Assignee: Rafif (RAF)
 Source: new `Assets/RFL/Game/Training/` and Training scene; reference only: PR 8, commit `02e5c9c`, `RobotView.cs`, `GreyBoxController.cs`
 
 - [ ] 60 Hz accumulator in the match driver runs Simulation.Tick; the driver owns MatchState, the view only reads it
-- [ ] ART-012 prefab follows position, facing and move phase of P1; same body with the dummy livery for P2
+- [ ] ART-014 stand-in prefab (ART-012 when it closes) follows position, facing and move phase of P1; same body with the dummy livery for P2
 - [ ] Procedural poses from simulation frames for every action APP-036 exposes, plus hit, block and knockdown
 - [ ] Idle dummy; placeholder floor, light and side camera
 - [ ] Timer off, set once by the driver after NewMatch; instant reset of positions, meters and parts (from APP-010)
@@ -318,9 +318,10 @@ Window: this week (by 5 Dec 2026) · Depends: APP-016 · Done when: every contro
 Assignee: Rafif (RAF)
 Source: DN-011, CR-03; the design document revision named in open-questions.md
 
-- [ ] Open question 7 answered (design revision named) and Budi holds the dated export of Game Plan v1.2
+- [ ] Open question 7 answered: Game Plan v1.2, export of 1 Dec 2026, held by Budi
 - [ ] Table of design rule, port behaviour, and kept, changed or later given to Budi directly; Budi agrees before code changes; the repository holds rule numbers and results only
 - [ ] Attack buttons and movement of the training slice follow the design document; actions it excludes cannot be reached from input
+- [ ] Free jump taken out (Budi, 1 Dec, week record): no input reaches it, with a test; it may return in a later improvement cycle
 - [ ] Test per changed control; InputFrame change, if any, needs a new DN
 - [ ] Rules outside controls and movement listed for APP-005 and APP-009, not changed here
 

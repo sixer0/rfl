@@ -86,7 +86,7 @@ all of them are delivered within the week, in the order their Depends lines allo
 | Owner | Tickets |
 |---|---|
 | BUD + C-BUD | APP-031, APP-035, DOC-009, DOC-010, DOC-011, DOC-012, DOC-013, DOC-014, DOC-015, DOC-016 |
-| RAF + AI-RAF | APP-001, APP-003, APP-016, APP-017, APP-032, APP-033, APP-034, APP-036, ART-012, ART-013 |
+| RAF + AI-RAF | APP-001, APP-003, APP-016, APP-017, APP-032, APP-033, APP-034, APP-036, ART-012, ART-013, ART-014 |
 
 The code chain APP-016, APP-036, APP-032, APP-034, APP-033 sets the pace; asset work runs beside it.
 Hours and rest days follow WORKING-RULES. If time runs short: first simpler surface detail,

@@ -21,9 +21,16 @@ not read the PDF text; the card leaves it blank.
 holds its rights? Title and revision only here: this
 repository is public. C-BUD has read page 1 only, not the character
 sheets. Which views are approved, and does it hold stock, template or AI-generated elements?
+4 | 2026-12-01 | answer by Budi, recorded by C-BUD: "the team own it, and all member shared responsibility for the
+content". Reference: Game Plan v1.2, export of 1 Dec 2026 as reported by Rafif. Still open: which pages hold stock,
+templates or AI images, and which views Budi names.
 
 5 | 2026-11-30 | C-BUD | card C-0006 | Does the asset work already done start from a generated mesh,
 or only use one as reference? A remodel traced over a generated mesh may keep its licence terms.
+5 | 2026-12-01 | Rafif's message, as relayed by Budi to C-BUD: earlier prototype robots came out of a generator; the new
+STANDARD first pass is built in Blender by script from basic shapes and reads no generated mesh. Rafif confirms the
+origin in the PROVENANCE row.
+5 | 2026-12-01 | answer by Budi, recorded by C-BUD: see DN-014.
 
 6 | 2026-11-30 | C-BUD | card C-0006 | Which robot is the main character this week? ART-012 is written
 for STANDARD; the design document differs. Details are with Budi, not in this public file.

@@ -9,6 +9,29 @@ Newest on top. DN-001 to DN-011 were drafted by C-BUD on 2026-11-30. How an acce
 - An entry with two deciders is in force only when both lines are there. An unanswered item stays open.
 
 ```text
+DN-014 | 2026-12-01 | decider: BUD (replaces parts of DN-009, DN-010 and DN-013, named below)
+A robot model may come from any process; the model file that is uploaded is a Blender file.
+Evidence: Budi, 1 Dec: "we can accept huanyuan3d. but the final file must modified in blender"; then, typed in the
+picker: "the final file that uploaded must be on blender format. we dont care the process. i assume that rafif
+will create 2d sample with flux, convert to mesh with huayuan3d, then improvement using blender".
+Choice: the uploaded model is a .blend, modified in Blender; a generated base is allowed. Budi was told the generator
+licence terms and picked "I accept the risk, push allowed" for the public push. A written licence answer is
+needed before any build or store page leaves the team. Details are in a private note of 1 Dec kept outside this
+repository (SHA-256 3e94d51039c1b53504e600a45430496d19aa575ae4b998ad8c7832994e61afbe).
+C-BUD's reading, decided by the merge: an FBX exported from the .blend may stand beside it for Unity. "Modified" means
+visible work on the shape: the PR carries the "after" capture and a list of changes; a "before" capture of generated
+material goes to Budi directly, never into the PR or the repository. Unedited generated meshes, textures
+and images are not uploaded, also not inside a .blend or FBX (hidden objects, packed files, orphan data: purge
+before saving). The base is Rafif's own work or Rafif's own generator output, not a downloaded model.
+Replaced, for models that meet this entry only: in DN-009 the headline "the model of this training slice is a Blender
+remodel" and "Generated meshes and textures are reference only"; in DN-010 "uncleared generator output" and
+"unclear licence" among the files never pushed; in DN-013 "generator output is reference only" in (e); ART-012 and
+ART-013 boxes to match. SDLC rule 21 stays: PROVENANCE names every tool and the AI share and marks the file as
+machine generated in part. "In doubt, no push" stays for everything else; ART-010 keeps its licence box.
+Departure 10. C-BUD recommended a local base only.
+Revisit: when the written licence answer exists, or before any build or store page.
+Status: BUD, 2026-12-01. In force when Budi merges this line.
+
 DN-013 | 2026-11-30 | decider: BUD (directive as repository admin; replaces parts of DN-010 and DN-012, named below)
 Rafif brings assets in through pull requests; Budi checks them there. No publish mark before the push.
 Options (written by C-BUD afterwards, not shown in a picker): publish mark before any push vs check in the PR.
