@@ -16,12 +16,13 @@ Tidak ada tiket yang diikat ke hari tertentu. Yang penting semuanya terkirim min
 | C-0001 | APP-001 | Boot scene dan setting proyek | Take-over check (C-0017) |
 | C-0002 | APP-003 | Tiket fixed-point ditutup dengan bukti | C-0001 |
 | C-0004 | APP-017 | String table ID dan EN | C-0001 |
-| C-0006 | ART-012 | Model karakter utama (remodel Blender) | Lokal dari prototype; push: DN-013, Git LFS, export v1.2, open-questions 1–6 |
+| C-0022 | ART-014 | Model sementara (first pass) untuk pemain dan dummy | Aturan Git LFS di `main` |
+| C-0006 | ART-012 | Model final | Lembar Canva baru dan export-nya, open-questions 1–6 |
 | C-0005 | APP-016 | Port simulasi, 7.1 dan 7.3 beres | C-0002, C-0003 |
-| C-0016 | APP-036 | Kontrol dan aturan mengikuti dokumen desain | C-0005, export Canva v1.2 |
+| C-0016 | APP-036 | Kontrol dan aturan mengikuti dokumen desain; lompat bebas dihilangkan | C-0005, export v1.2 |
 | C-0007 | APP-032 | Input pad dan keyboard | C-0016 |
 | C-0008 | APP-034 | Menu utama dan pilih Training | C-0001, C-0004, C-0007 |
-| C-0009 | APP-033 | Karakter bisa dikontrol di training | C-0006 sampai C-0008, C-0016 |
+| C-0009 | APP-033 | Karakter bisa dikontrol di training (satu model) | C-0022, C-0007, C-0008, C-0016 |
 
 Jam kerja dan hari istirahat mengikuti WORKING-RULES. Kalau waktu kurang: sederhanakan detail permukaan
 model dulu, lalu kurangi pose, lalu geser C-0009 utuh. Regression test, provenance dan review tidak
@@ -88,8 +89,9 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 
 ### C-0006 Model karakter utama
 - Acuan tampilan dan proporsi: dokumen desain di Canva. Final: remodel di Blender.
-- Mesh dan tekstur hasil generator hanya referensi, tidak ikut masuk repo (DN-009). Tulis jujur kalau
-  remodel dijiplak langsung dari mesh hasil generator, dan tunggu jawaban open-questions 5.
+- Rancang lembar stock body (depan, belakang, samping) di Canva dulu, lalu export dengan revisi dan tanggal.
+- Prosesnya bebas, termasuk basis dari generator. File model yang di-upload wajib `.blend` yang sudah dimodifikasi
+  di Blender, dengan capture sebelum dan sesudah di PR (DN-014). Sebutkan semua tool di PROVENANCE.
 - Jangan mengambil aset dari repo `swarm`; repo itu hanya pembanding.
 - Nama joint persis seperti di card. Cek metadata file supaya tidak memuat nama atau path pribadi.
 
@@ -100,7 +102,8 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 - Repo ini **public**: branch yang di-push sudah terlihat umum sebelum Budi mengecek, dan tidak bisa ditarik.
   Jalankan daftar di card **sendiri, bukan agent**, pada setiap file di setiap commit **sebelum push**. Ragu
   berarti tidak di-push; tanya Budi. Dokumen desain dan export-nya tidak di-push tanpa izin tertulis Budi.
-- Hasil generator (termasuk prototype bila dibuat generator) hanya acuan dan tidak di-push (DN-009).
+- Hasil generator yang belum diubah (mesh, tekstur, gambar) tidak di-push, juga tidak di dalam `.blend` atau FBX.
+  Bersihkan objek tersembunyi, file packed dan orphan data sebelum menyimpan (DN-014).
 - Urutan PR: `.gitattributes` (Git LFS) dulu, lalu file per folder beserta baris manifest dan PROVENANCE.
 - File yang ditahan: sebutkan ke Budi, dan simpan dua salinan.
 
