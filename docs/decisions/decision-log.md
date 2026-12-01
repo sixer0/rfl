@@ -9,6 +9,24 @@ Newest on top. DN-001 to DN-011 were drafted by C-BUD on 2026-11-30. How an acce
 - An entry with two deciders is in force only when both lines are there. An unanswered item stays open.
 
 ```text
+DN-014 | 2026-12-01 | decider: BUD (replaces parts of DN-009, DN-013 (e) and the ART-012 and ART-013 boxes, named below)
+A robot model may come from any process; the model file that is uploaded is a Blender file.
+Options shown: local base only / edited mesh may be pushed and shipped / edited mesh, not in the public repository.
+Evidence: Budi, 1 Dec, answer typed in the picker: "the final file that uploaded must be on blender format. we dont
+care the process. i assume that rafif will create 2d sample with flux, convert to mesh with huayuan3d, then
+improvement using blender".
+Choice: the uploaded model is a .blend, worked on in Blender; an FBX exported from it for Unity may stand beside it.
+A generated base is allowed. Raw generator output (an unedited mesh, texture or image) is still not uploaded.
+Replaced: in DN-009 "Generated meshes and textures are reference only" and in DN-013 "(e) ... generator output is
+reference only", for models that meet this entry; the boxes that bar traced or generated meshes. SDLC rule 21
+stays: PROVENANCE names every tool and the AI share, and marks the file as machine generated in part.
+Known conflicts, read by C-BUD on 1 Dec, not legal advice: the Hunyuan 3D 2.1 licence, s.5(c), bars use and
+distribution of outputs in the EU, the UK and South Korea, and does not say that editing lifts this; the manual
+lists such outputs as "Do not ship"; WORKING-RULES lets AI tools ship only with commercial terms. The FLUX terms
+were not read. A push to a public repository cannot be withdrawn. C-BUD recommended "local base only".
+Revisit: before any store page, demo or build leaves the team; a written licence answer is needed then.
+Status: BUD, 2026-12-01. In force when Budi merges this line.
+
 DN-013 | 2026-11-30 | decider: BUD (directive as repository admin; replaces parts of DN-010 and DN-012, named below)
 Rafif brings assets in through pull requests; Budi checks them there. No publish mark before the push.
 Options (written by C-BUD afterwards, not shown in a picker): publish mark before any push vs check in the PR.

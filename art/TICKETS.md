@@ -130,8 +130,8 @@ Assignee: Rafif (RAF)
 Source: the Canva design document of open question 4 (look and proportions); final remodel in Blender by RAF + AI-RAF (DN-009); existing work as listed by ART-013
 
 - [ ] Every file passes the ART-013 list before any push; no push before DN-013 is in force and the Git LFS rules are in main
-- [ ] Local work may start from the prototype, as reference; Budi holds the dated export of Game Plan v1.2 and questions 1 to 6 are answered before the final model is pushed; a mesh traced, retopologised or baked from generator output is not pushed to this repository until its licence is approved in writing
-- [ ] Final mesh remodelled in Blender from the design document; generator output is reference only and no generated mesh or texture is shipped
+- [ ] Stock-body sheet (front, back, side) designed in Canva by Rafif first, and exported with a new revision and date; Budi holds that export before the final model is pushed
+- [ ] The uploaded model is a .blend worked on in Blender; an FBX exported from it may stand beside it; raw generator output is not uploaded (DN-014)
 - [ ] Joints: Hips, Spine, Head, and Left/Right UpperArm, LowerArm, Hand, UpperLeg, LowerLeg, Foot
 - [ ] Height 2.3 m within 2 % unless the exported design document names another (open question 1); pivot at foot base, import scale 1, forward +Z
 - [ ] Hero livery and sparring-unit livery as two materials on the same body
@@ -146,7 +146,7 @@ Assignee: Rafif (RAF)
 Source: Budi's instructions of 30 Nov 2026; DN-010 as changed by DN-013
 
 - [ ] Before any push to any branch, Rafif himself (no agent) runs the list below on every file of every commit: a pushed branch is public before Budi can check it, and a file removed in a later commit stays public
-- [ ] Own work, or a licence that allows publication in a public repository; no generator output (DN-009), no stock, template or third-party element without such a licence
+- [ ] Own work, a licence that allows publication in a public repository, or a model under DN-014; no raw generator output, no stock, template or third-party element without such a licence
 - [ ] Nothing Budi has asked to withhold; design documents and their exports only after Budi's written yes
 - [ ] Embedded fonts, linked files, names, faces and text inside images, PDF and .blend checked too
 - [ ] Doubt means no push: the file stays local, Rafif tells Budi, and Budi decides in writing
@@ -155,11 +155,22 @@ Source: Budi's instructions of 30 Nov 2026; DN-010 as changed by DN-013
 - [ ] Layout: asset_src/design/ (Canva and document exports), asset_src/art/, asset_src/audio/
 - [ ] Canva design document exported in full and kept by Rafif and Budi: PDF, and PNG per character sheet at original resolution, with title, revision and export date; not pushed without Budi's written yes
 - [ ] Every document the design refers to exported and kept the same way
-- [ ] Questions 4 and 5 answered before a design file or a model that may come from a generator is pushed
+- [ ] The open part of question 4 (stock, templates, AI images) answered before a design file is pushed
 - [ ] Design document shared with named people only
 - [ ] Source files pushed where they pass the list: .blend, textures, references, audio, concept images; not only the exports
 - [ ] asset_src/manifest.csv row per pushed file, in the same PR: path, type, maker and holder as owner codes, tool and AI involvement, origin, licence, status (reference, draft, final), SHA-256, size
-- [ ] Files kept out (generator output, unclear licence, third-party elements) are named to Budi directly; Rafif keeps them, with a second copy
+- [ ] Files kept out (raw generator output, unclear licence, third-party elements) are named to Budi directly; Rafif keeps them, with a second copy
 - [ ] No personal data, account name, local path, password or token in files or metadata
 - [ ] PROVENANCE.md row per pushed file in the same commit; the copyright notice Budi gives stands beside them
 - [ ] Budi checks each asset PR against this list, opens the files from a fresh clone and compares SHA-256; only Budi merges
+
+## ART-014 · Stand-in body for the training slice
+Window: this week (by 5 Dec 2026) · Depends: ART-013 · Done when: the first-pass STANDARD body is in the project through a pull request Budi checked, is named a stand-in, and serves the controllable robot and the training dummy
+Assignee: Rafif (RAF)
+Source: Rafif's local first pass of 1 Dec 2026; Budi's answers of 1 Dec
+
+- [ ] Starts when the Git LFS rules of ART-013 are in main; every file passes the ART-013 list before any push
+- [ ] One model only, for player and dummy, told apart by the two liveries
+- [ ] Uploaded as .blend, with the FBX for Unity beside it (DN-014); captures and Unity checks in the PR
+- [ ] Prefab under Assets/RFL/Art/Robots/, named as a stand-in; every file 10 MB or smaller; PROVENANCE.md row per file
+- [ ] Replaced when ART-012 closes
