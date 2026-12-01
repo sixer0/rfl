@@ -51,8 +51,9 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 2. Lakukan **take-over check** di `tools/ci_handoff.md` dulu (boleh sekarang), lalu C-0001. DN-001 sampai
    DN-012 sudah berlaku. Push asset menunggu DN-013: setelah
    itu lewat PR, dan Budi mengecek di sana.
-   C-0006 boleh dikerjakan lokal dari prototype setelah DN-013 berlaku; push model final menunggu export dan DN-013. C-0016 menunggu export Canva bertanggal (Game Plan v1.2) ada pada Budi.
-   **C-0007, C-0008 dan C-0009 ikut menunggu C-0016**, jadi demo minggu ini bergantung pada export itu.
+   Model sementara (C-0022, first pass) dipakai untuk demo minggu ini; push-nya menunggu aturan Git LFS di `main`.
+   Model final (C-0006) menunggu lembar stock body baru di Canva dan export-nya. Export Game Plan v1.2 tanggal 1 Des
+   2026 menjadi acuan C-0016; **C-0007, C-0008 dan C-0009 menunggu C-0016** lewat urutannya.
 3. Pakai branch baru dari `main`, satu branch per card. Jangan push lagi ke branch PR 7 dan PR 8.
 4. Cek author sebelum push; alamatnya harus noreply:
    ```bash

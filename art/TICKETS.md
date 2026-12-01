@@ -167,7 +167,7 @@ Source: Budi's instructions of 30 Nov 2026; DN-010 as changed by DN-013
 - [ ] Budi checks each asset PR against this list, opens the files from a fresh clone and compares SHA-256; only Budi merges
 
 ## ART-014 · Stand-in body for the training slice
-Window: this week (by 5 Dec 2026) · Depends: — · Done when: the first-pass STANDARD body is in the project through a pull request Budi checked, is named a stand-in, and serves the controllable robot and the training dummy
+Window: this week (by 5 Dec 2026) · Depends: — · Done when: the first-pass STANDARD body is in the project through a pull request Budi checked, is named a stand-in, and captures show both liveries with every joint turning freely
 Assignee: Rafif (RAF)
 Source: Rafif's local first pass of 1 Dec 2026; Budi's answers of 1 Dec
 
