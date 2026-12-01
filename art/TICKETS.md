@@ -131,7 +131,7 @@ Source: the Canva design document of open question 4 (look and proportions); fin
 
 - [ ] Every file passes the ART-013 list before any push; no push before DN-013 is in force and the Git LFS rules are in main
 - [ ] Stock-body sheet (front, back, side) designed in Canva first, and exported with a new revision and date; Budi holds that export before the final model is pushed
-- [ ] The uploaded model is a .blend modified in Blender, before and after captures in the PR; an FBX exported from it may stand beside it (DN-014)
+- [ ] The uploaded model is a .blend modified in Blender: "after" capture and list of changes in the PR, "before" of generated material to Budi only; an FBX exported from it may stand beside it (DN-014)
 - [ ] Open questions 1 to 6 answered before the final model is pushed; the stand-in of ART-014 replaced
 - [ ] Joints: Hips, Spine, Head, and Left/Right UpperArm, LowerArm, Hand, UpperLeg, LowerLeg, Foot
 - [ ] Height 2.3 m within 2 % unless the exported design document names another (open question 1); pivot at foot base, import scale 1, forward +Z

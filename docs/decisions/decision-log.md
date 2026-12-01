@@ -16,9 +16,11 @@ picker: "the final file that uploaded must be on blender format. we dont care th
 will create 2d sample with flux, convert to mesh with huayuan3d, then improvement using blender".
 Choice: the uploaded model is a .blend, modified in Blender; a generated base is allowed. Budi was told the generator
 licence terms and picked "I accept the risk, push allowed" for the public push. A written licence answer is
-needed before any build or store page leaves the team. Details are in a note held by Budi.
+needed before any build or store page leaves the team. Details are in a private note of 1 Dec kept outside this
+repository (SHA-256 3e94d51039c1b53504e600a45430496d19aa575ae4b998ad8c7832994e61afbe).
 C-BUD's reading, decided by the merge: an FBX exported from the .blend may stand beside it for Unity. "Modified" means
-visible work on the shape, shown by before and after captures in the PR. Unedited generated meshes, textures
+visible work on the shape: the PR carries the "after" capture and a list of changes; a "before" capture of generated
+material goes to Budi directly, never into the PR or the repository. Unedited generated meshes, textures
 and images are not uploaded, also not inside a .blend or FBX (hidden objects, packed files, orphan data: purge
 before saving). The base is Rafif's own work or Rafif's own generator output, not a downloaded model.
 Replaced, for models that meet this entry only: in DN-009 the headline "the model of this training slice is a Blender

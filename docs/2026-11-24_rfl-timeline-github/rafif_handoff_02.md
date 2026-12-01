@@ -92,7 +92,7 @@ pendekatan, baca setiap diff, jalankan cek, dan putuskan apa yang masuk PR (CR-0
 - Acuan tampilan dan proporsi: dokumen desain di Canva. Final: remodel di Blender.
 - Rancang lembar stock body (depan, belakang, samping) di Canva dulu, lalu export dengan revisi dan tanggal.
 - Prosesnya bebas, termasuk basis dari generator. File model yang di-upload wajib `.blend` yang sudah dimodifikasi
-  di Blender, dengan capture sebelum dan sesudah di PR (DN-014). Sebutkan semua tool di PROVENANCE.
+  di Blender (DN-014): capture **sesudah** dan daftar perubahan di PR; capture **sebelum** langsung ke Budi, jangan di PR. Sebutkan semua tool di PROVENANCE.
 - Jangan mengambil aset dari repo `swarm`; repo itu hanya pembanding.
 - Nama joint persis seperti di card. Cek metadata file supaya tidak memuat nama atau path pribadi.
 
