@@ -79,4 +79,58 @@ else
     fi
 fi
 
+# 6 and 7. Files the Git LFS rules cover are committed as LFS pointers, and no committed
+# file is over 100 MB (ART-013). Reads the index: needs neither git-lfs nor the contents.
+lfs_out=$(python3 - <<'PY'
+import subprocess
+LIMIT = 100_000_000
+POINTER = b"version https://git-lfs.github.com/spec/v1\n"
+listing = subprocess.run(["git", "ls-files", "-s", "-z"], capture_output=True, check=True).stdout
+blobs = {}
+for entry in listing.split(b"\0"):
+    if entry:
+        meta, path = entry.split(b"\t", 1)
+        blobs[path] = meta.split()[1]
+attrs = subprocess.run(["git", "check-attr", "-z", "--stdin", "filter"], input=b"\0".join(blobs) + b"\0",
+                       capture_output=True, check=True).stdout.split(b"\0")
+lfs = {attrs[i] for i in range(0, len(attrs) - 2, 3) if attrs[i + 2] == b"lfs"}
+cat = subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+not_pointer, too_big = [], []
+for path, sha in blobs.items():
+    cat.stdin.write(sha + b"\n")
+    cat.stdin.flush()
+    header = cat.stdout.readline().split()
+    if header[1] == b"missing":
+        continue
+    kind, size = header[1], int(header[2])
+    body = cat.stdout.read(size)
+    cat.stdout.read(1)
+    if kind != b"blob":
+        continue
+    name = path.decode("utf-8", "replace")
+    if body.startswith(POINTER) and size < 1024:
+        size = int(next(l for l in body.split(b"\n") if l.startswith(b"size ")).split()[1])
+    elif path in lfs:
+        not_pointer.append(name)
+    if size > LIMIT:
+        too_big.append(f"{name} ({size:,} bytes)")
+cat.stdin.close()
+cat.wait()
+for name in not_pointer:
+    print("  not an LFS pointer: " + name)
+for name in too_big:
+    print("  over 100 MB: " + name)
+print("pointers=" + ("bad" if not_pointer else "ok") + " size=" + ("bad" if too_big else "ok"))
+PY
+)
+printf '%s\n' "$lfs_out" | grep '^  '
+case "$lfs_out" in
+    *'pointers=ok'*) ok "LFS files committed as pointers" ;;
+    *) bad "LFS files committed as pointers" ;;
+esac
+case "$lfs_out" in
+    *'size=ok'*) ok "no file over 100 MB" ;;
+    *) bad "no file over 100 MB" ;;
+esac
+
 exit $fail
