@@ -154,7 +154,7 @@ Source: Budi's instructions of 30 Nov 2026; DN-010 as changed by DN-013
 - [ ] Doubt means no push: the file stays local, Rafif tells Budi, and Budi decides in writing
 - [ ] No asset from swarm
 - [ ] Git LFS on for everything under asset_src/design/, asset_src/art/, asset_src/audio/ and for binaries under Assets/RFL/Art/, in .gitattributes before the first binary; git lfs install documented; quota checked; no file over 100 MB
-- [ ] Layout: asset_src/design/ (Canva and document exports), asset_src/art/, asset_src/audio/
+- [x] Layout: asset_src/design/ (Canva and document exports), asset_src/art/, asset_src/audio/
 - [ ] Canva design document exported in full and kept by Rafif and Budi: PDF, and PNG per character sheet at original resolution, with title, revision and export date; not pushed without Budi's written yes
 - [ ] Every document the design refers to exported and kept the same way
 - [ ] The open part of question 4 (stock, templates, AI images) answered before a design file is pushed
