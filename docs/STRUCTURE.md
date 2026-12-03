@@ -34,9 +34,13 @@ Sample numbers illustrate the format and match manual Rev A values where stated.
 │  ├─ Data/                        read-only tables (RFL.Data)
 │  ├─ Game/                        presentation glue (RFL.Game)
 │  ├─ Editor/                      importer and tooling (RFL.Editor)
+│  ├─ Art/                         models, textures, materials, prefabs (binaries in Git LFS)
 │  └─ Tests/                       EditMode/ and PlayMode/ suites (RFL.Tests.*)
 ├─ asset_src/
 │  ├─ data/                        tuning.json, moves.csv
+│  ├─ design/                      Canva and document exports (Git LFS)
+│  ├─ art/                         .blend, own textures, references (Git LFS)
+│  ├─ audio/                       sound and music sources (Git LFS)
 │  ├─ ledger.csv                   asset census with AST ids
 │  └─ Art/Generated/PROVENANCE.md  generated-asset ledger
 ├─ .github/workflows/ci.yml        pipeline watchdog on every push and PR
