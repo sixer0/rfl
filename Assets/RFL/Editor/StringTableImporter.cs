@@ -57,9 +57,10 @@ namespace RFL.Editor
             errors = new List<string>();
             var rows = new List<StringRow>();
             List<string[]> table;
+            List<int> lines;
             try
             {
-                table = CsvTable.Read(text);
+                table = CsvTable.Read(text, out lines);
             }
             catch (System.FormatException e)
             {
@@ -75,7 +76,7 @@ namespace RFL.Editor
             for (int i = 1; i < table.Count; i++)
             {
                 var r = table[i];
-                int line = i + 1;
+                int line = lines[i];
                 if (r.Length == 1 && string.IsNullOrWhiteSpace(r[0]))
                     continue;
                 if (r.Length != 3)

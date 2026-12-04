@@ -48,6 +48,11 @@ namespace RFL.Tests
             Header + "a.b,Ronde {10},Round {10}\n",
             "line 2: 'a.b' English text is not a valid format string"
         )]
+        // A quoted value over two lines: the next row is reported on its own file line, line 4.
+        [TestCase(
+            Header + "a.b,\"dua\nbaris\",two lines\nBad.Key,Ya,Yes\n",
+            "line 4: key 'Bad.Key' is not lower-case dotted"
+        )]
         // An escaped {{0}} is literal text, not slot 0.
         [TestCase(
             Header + "a.b,Skor {{0}},Score {0}\n",

@@ -11,9 +11,15 @@ namespace RFL.Editor
     /// </summary>
     public static class CsvTable
     {
-        public static List<string[]> Read(string text)
+        public static List<string[]> Read(string text) => Read(text, out _);
+
+        /// <summary>As <see cref="Read(string)"/>; <paramref name="lines"/> holds the file line each row starts on,
+        /// which differs from the row number once a quoted value spans several lines.</summary>
+        public static List<string[]> Read(string text, out List<int> lines)
         {
             var rows = new List<string[]>();
+            lines = new List<int>();
+            int rowLine = 1;
             var row = new List<string>();
             var field = new StringBuilder();
             bool quoted = false;
@@ -61,6 +67,8 @@ namespace RFL.Editor
                         row.Add(field.ToString());
                         field.Clear();
                         rows.Add(row.ToArray());
+                        lines.Add(rowLine);
+                        rowLine = line;
                         row.Clear();
                         break;
                     default:
@@ -74,6 +82,7 @@ namespace RFL.Editor
             {
                 row.Add(field.ToString());
                 rows.Add(row.ToArray());
+                lines.Add(rowLine);
             }
             return rows;
         }
