@@ -113,7 +113,7 @@ attrs = subprocess.run(["git", "check-attr", "-z", "--stdin", "filter"], input=b
                        capture_output=True, check=True).stdout.split(b"\0")
 lfs = {attrs[i] for i in range(0, len(attrs) - 2, 3) if attrs[i + 2] == b"lfs"}
 cat = subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
-not_pointer, too_big, binary = [], [], []
+not_pointer, too_big, binary, malformed = [], [], [], []
 for (path, sha), commit in blobs.items():
     cat.stdin.write(sha + b"\n")
     cat.stdin.flush()
@@ -127,7 +127,11 @@ for (path, sha), commit in blobs.items():
         continue
     name = path.decode("utf-8", "replace") + (f" (commit {commit}, removed later)" if commit else "")
     if body.startswith(POINTER) and size < 1024:
-        size = int(next(l for l in body.split(b"\n") if l.startswith(b"size ")).split()[1])
+        sizes = [l[5:] for l in body.split(b"\n") if l.startswith(b"size ")]
+        if len(sizes) != 1 or not sizes[0].isdigit():
+            malformed.append(name)
+            continue
+        size = int(sizes[0])
     elif path in lfs:
         not_pointer.append(name)
     elif b"\0" in body[:8000] and path not in PLAIN_BINARY:  # git's own test for binary
@@ -138,6 +142,8 @@ cat.stdin.close()
 cat.wait()
 for name in not_pointer:
     print("  not an LFS pointer: " + name)
+for name in malformed:
+    print("  malformed LFS pointer: " + name)
 for name in binary:
     print("  binary outside LFS: " + name)
 for name in too_big:
@@ -145,7 +151,7 @@ for name in too_big:
 if base.returncode != 0:
     print("  origin/main not found: run git fetch origin")
 print("history=" + ("ok" if base.returncode == 0 else "bad") + f" commits={len(commits)}")
-print("pointers=" + ("bad" if not_pointer else "ok") + " binary=" + ("bad" if binary else "ok")
+print("pointers=" + ("bad" if not_pointer or malformed else "ok") + " binary=" + ("bad" if binary else "ok")
       + " size=" + ("bad" if too_big else "ok"))
 PY
 )
