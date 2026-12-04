@@ -36,10 +36,10 @@ Assignee:
 Window: this week (by 5 Dec 2026) · Depends: APP-001 · Done when: core suite green on Mac and Windows; no floats in core code
 Assignee:
 
-- [ ] Fix struct: fromInt, fromRaw, add, sub, mul, div, compare, toString
-- [ ] Seeded deterministic RNG; no UnityEngine.Random or System.Random in core
-- [ ] EditMode test per operation
-- [ ] State-hash helper for snapshots
+- [x] Fix struct: fromInt, fromRaw, add, sub, mul, div, compare, toString
+- [x] Seeded deterministic RNG; no UnityEngine.Random or System.Random in core
+- [x] EditMode test per operation
+- [x] State-hash helper for snapshots
 
 ## APP-004 · Determinism guard
 Window: day 2–3 · Depends: APP-002, APP-003, APP-016 · Done when: same seed + inputs give equal hash after 10,000 ticks on Mac and Windows CI
