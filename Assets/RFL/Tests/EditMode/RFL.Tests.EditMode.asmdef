@@ -6,6 +6,8 @@
         "RFL.Data",
         "RFL.Game",
         "RFL.Editor",
+        "Unity.InputSystem",
+        "Unity.InputSystem.TestFramework",
         "Unity.Localization",
         "Unity.Localization.Editor",
         "UnityEngine.TestRunner",
