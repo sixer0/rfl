@@ -4,6 +4,7 @@ using RFL.Sim;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
+using UnityEngine.InputSystem.LowLevel;
 
 namespace RFL.Game.Input
 {
@@ -19,6 +20,9 @@ namespace RFL.Game.Input
         readonly Layout? _layout;
         byte _latchedButtons;
         byte _latchedDirs;
+
+        // The Input System update last latched, so a press is latched once whatever the call order.
+        long _latchedUpdate = -1;
 
         public FightInput(InputDevice? device)
         {
@@ -39,7 +43,10 @@ namespace RFL.Game.Input
 
         bool Live => _layout != null && _device!.added && _device.enabled;
 
-        /// <summary>Call once per rendered frame, after the Input System has updated.</summary>
+        /// <summary>
+        /// Call once per rendered frame, after the Input System has updated. A second call in the same
+        /// update does nothing, and <see cref="Sample"/> latches first, so the order of the two does not matter.
+        /// </summary>
         public void Latch()
         {
             if (!Live)
@@ -47,6 +54,10 @@ namespace RFL.Game.Input
                 Clear();
                 return;
             }
+            uint update = InputState.updateCount;
+            if (_latchedUpdate == update)
+                return;
+            _latchedUpdate = update;
             _latchedButtons |= Read(_layout!.Buttons, pressedThisFrame: true);
             _latchedDirs |= Read(_layout.Dirs, pressedThisFrame: true);
         }
@@ -54,11 +65,9 @@ namespace RFL.Game.Input
         /// <summary>Call once per simulation tick, right before the step. Empties the latch.</summary>
         public InputFrame Sample()
         {
+            Latch();
             if (!Live)
-            {
-                Clear();
                 return default;
-            }
             byte buttons = (byte)(
                 Read(_layout!.Buttons, pressedThisFrame: false) | _latchedButtons
             );

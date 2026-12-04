@@ -80,6 +80,38 @@ namespace RFL.Tests
         }
 
         [Test]
+        public void SampleBeforeLatchCountsAPressOnce()
+        {
+            // The driver may step the sim before it latches in a frame; the press counts in one tick only.
+            var keys = InputSystem.AddDevice<Keyboard>();
+            using var input = new FightInput(keys);
+
+            Press(keys.uKey, queueEventOnly: true);
+            InputSystem.Update();
+            Assert.AreEqual(InputFrame.LeftPunch, input.Sample().Buttons, "held at the tick");
+            input.Latch();
+            Release(keys.uKey, queueEventOnly: true);
+            Frame(input);
+            Assert.AreEqual(0, input.Sample().Buttons, "released before the next tick");
+        }
+
+        [Test]
+        public void TapInTheFrameOfATickReachesThatTick()
+        {
+            var keys = InputSystem.AddDevice<Keyboard>();
+            using var input = new FightInput(keys);
+            Frame(input); // the game latches every frame; the first read starts the press tracking
+
+            Press(keys.uKey, queueEventOnly: true);
+            Release(keys.uKey, queueEventOnly: true);
+            InputSystem.Update(); // pressed and released inside one rendered frame
+            Assert.AreEqual(InputFrame.LeftPunch, input.Sample().Buttons, "that tick");
+            input.Latch();
+            Frame(input);
+            Assert.AreEqual(0, input.Sample().Buttons, "and only that tick");
+        }
+
+        [Test]
         public void HeldDirectionWinsOverATapOfTheOpposite()
         {
             var keys = InputSystem.AddDevice<Keyboard>();
