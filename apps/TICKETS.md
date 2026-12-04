@@ -15,12 +15,12 @@ REQ-019a: 1% low ≥ 58 fps. REQ-019b: press-to-screen ≤ 50 ms. Tests run thro
 Window: this week (by 5 Dec 2026) · Depends: APP-035 · Done when: project opens clean on Mac, zero console errors, boot scene shows camera + light
 Assignee:
 
-- [ ] Create Unity 6.3 LTS project, URP active
-- [ ] Assembly definitions per Chapter 13 paths (RFL.Sim, RFL.Data, RFL.Game, RFL.Editor)
-- [ ] Boot scene: Main Camera + Directional Light
-- [ ] Fixed timestep 1/60; simulation 60 ticks/s; render follows VSync, on in the PC level (DN-002; 5.4)
-- [ ] Linear color space, HDR on
-- [ ] Line endings, Unity merge-driver notes and test-scene ignore rule (5.5, 5.6, 5.10)
+- [x] Create Unity 6.3 LTS project, URP active
+- [x] Assembly definitions per Chapter 13 paths (RFL.Sim, RFL.Data, RFL.Game, RFL.Editor)
+- [x] Boot scene: Main Camera + Directional Light
+- [x] Fixed timestep 1/60; simulation 60 ticks/s; render follows VSync, on in the PC level (DN-002; 5.4)
+- [x] Linear color space, HDR on
+- [x] Line endings, Unity merge-driver notes and test-scene ignore rule (5.5, 5.6, 5.10)
 
 ## APP-002 · Test runner and CI
 Window: day 1–2 · Depends: APP-001, APP-035 · Done when: every push runs all suites; a failing suite blocks merge
