@@ -21,7 +21,9 @@ namespace RFL.Game.UI
         static bool _hooked;
 
         // Keys already reported missing, per language, so a label refreshed every frame warns once.
-        static readonly HashSet<string> Warned = new HashSet<string>();
+        // A (code, key) pair, not a joined string: a miss allocates nothing after the first warning.
+        static readonly HashSet<(string Code, string Key)> Warned =
+            new HashSet<(string Code, string Key)>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
@@ -74,7 +76,7 @@ namespace RFL.Game.UI
             var entry = table != null ? table.GetEntry(key) : null;
             if (entry == null)
             {
-                if (Warned.Add(Code + "/" + key))
+                if (Warned.Add((Code, key)))
                     UnityEngine.Debug.LogWarning(
                         $"Missing string '{key}' in table {Table} ({Code})."
                     );
