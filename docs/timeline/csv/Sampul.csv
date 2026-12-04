@@ -1,0 +1,21 @@
+
+
+
+,ROBOT FIGHTING LEAGUE
+
+,"Timetable, evaluasi dua minggu, dan rencana usulan sampai rilis produk"
+
+
+,Dokumen,RFL Timetable dan Rencana Rilis
+,Revisi,C
+,Tanggal,2026-12-04
+,Disusun oleh,"C-BUD (Claude, sesi Budi) untuk Budi"
+,Status,USULAN: belum disetujui Budi (DOC-011)
+,Klasifikasi,"Publik: docs/timeline/ di repo sixer0/rfl, atas keputusan Budi 4 Des 2026 (DN-015)."
+,Sumber,"Repo sixer0/rfl per 4 Des 2026 (main 51c47fb), PR #1-#29, docs/TIMELINE.md, TICKETS, week_2026_49.md"
+
+
+,Riwayat revisi
+,"Rev A, 4 Des 2026","Terbitan pertama: evaluasi W48-W49 dan rencana W50 sampai 2027-W16 dengan 10 poin per minggu, karena target minggu 49 tidak tercapai dan timeline lama dibuat untuk tim empat orang."
+,"Rev B, 4 Des 2026","Dipadatkan atas arahan Budi: kapasitas 100% = output maksimum W48-W49 (Rafif 18 poin, Budi 14 poin per minggu); setiap minggu diisi sampai 100%. Rilis maju ke 9 Feb 2027."
+,"Rev C, 4 Des 2026",Diunggah ke repo public apa adanya atas keputusan Budi (DN-015); hanya Budi yang mengubahnya langsung di main. Isi rencana sama dengan Rev B.

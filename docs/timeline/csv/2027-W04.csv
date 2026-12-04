@@ -1,0 +1,22 @@
+Minggu 2027-W04
+Usulan rencana
+Kode minggu,2027-W04,,,,,,,Poin RAF (rencana),14
+Mulai (Senin),2027-01-25,,,,,,,Kapasitas RAF,18
+Selesai (Sabtu),2027-01-30,,,,,,,Beban RAF,0.7778
+Fase,F5 Beta dan polish / F6 RC dan rilis,,,,,,,Poin BUD (rencana),6
+Gate / milestone,G4 Feature freeze / beta (Jumat 29 Jan),,,,,,,Kapasitas BUD,14
+Tujuan minggu,Fokus: Perbaikan bug ringan; Perbaikan dari playtest 1; Playtest 2; Perbaikan playtest 2 dan polish.,,,,,,,Beban BUD,0.4286
+Faktor RAF / BUD,1,1,,,,,,Item selesai,0
+Catatan kalender,,,,,,,,Item total,9
+,,,,,,,,Poin RAF belum selesai,14
+
+No,ID,Pekerjaan,Area,Pemilik,Ukuran,Poin,Bergantung pada,Selesai bila,Status,Bukti / catatan
+1,REV,Review dan merge PR minggu ini,DOC,BUD,M,2,-,Antrean review kosong tiap Jumat,Rencana
+2,BUG,Perbaikan bug ringan,APP,RAF,M,2,-,Bug kecil tertutup,Rencana,Minggu Idul Fitri (perkiraan)
+3,PLAY-1,Rekap playtest 1,REL,BUD,S,1,PLAY-1,Daftar perbaikan,Rencana
+4,BUG,Perbaikan dari playtest 1,APP,RAF,L,4,PLAY-1,Daftar perbaikan tertutup,Rencana
+5,BUILD-1,Build pertama ke review Valve,REL,RAF,S,1,APP-025,Build terkirim,Rencana
+6,G4,Gate G4 feature freeze / beta,REL,RAF+BUD,S,1,-,Tinggal perbaikan,Rencana
+7,PLAY-2,Playtest 2,REL,BUD,M,2,G4,Catatan playtest,Rencana
+8,BUG,Perbaikan playtest 2 dan polish,APP,RAF,L,4,PLAY-2,Tidak ada bug S1/S2,Rencana
+9,APP-015,Build RC dan paket review,APP,RAF,M,2,APP-014,Build RC,Rencana

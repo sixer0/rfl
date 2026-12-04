@@ -8,7 +8,7 @@ WORKING-RULES.md and SDLC.md. MUST / SHOULD / MAY follow RFC 2119 as in CODING-S
 
 | Name | URL | Used for |
 |---|---|---|
-| `origin` | https://github.com/sixer0/rfl.git | the team repository: every developer branch, push and pull request; main moves only by merged pull requests plus gate approvals |
+| `origin` | https://github.com/sixer0/rfl.git | the team repository: every developer branch, push and pull request; main moves only by merged pull requests, gate approvals and Budi's timetable pushes (DN-015) |
 | `swarm` | https://github.com/sixer0/swarm.git | information only: worked exclusively by the agent swarm as a benchmark |
 
 Team developers set `origin` only:
@@ -138,6 +138,9 @@ Check: tools/run-tests.sh -> EditMode 214 passed, determinism hash equal on both
   PR body.
 - Gate approvals are the exception to the PR path: Budi commits `gate: Gn approved`
   directly on main, Rafif co-signs in the body.
+- The timetable is the second exception (DN-015): Budi pushes changes to `docs/timeline/`
+  directly on main. Save the workbook in Excel, run `python3 tools/timeline_csv.py`, and commit
+  the xlsx and the CSV copies together. A direct push touches nothing outside `docs/timeline/`.
 - After feature freeze (G4) every merge body names its S1 item; anything else waits for
   Edition 2 (rule 5).
 

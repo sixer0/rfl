@@ -1,0 +1,43 @@
+Evaluasi dua minggu: W48 (23-29 Nov) dan W49 (30 Nov-5 Des 2026)
+"Per Jumat 4 Des 2026. Sumber: GitHub sixer0/rfl, main 51c47fb, PR #1-#29."
+
+1. Angka utama
+Ukuran,W48,W49,Keterangan
+Pekerjaan tercatat,11,22,W49 = tiket target minggu ini ditambah review
+Selesai (merged),9,3
+Menunggu review Budi,0,6,Semua PR Rafif W49 menunggu sejak 30 Nov - 3 Des
+Berjalan,0,4
+Belum mulai,0,9,Hampir semua pekerjaan slice yang bisa dimainkan
+Persentase selesai,0.8182,0.1364
+Poin RAF selesai (merged),6,0,Kode Rafif di W49 belum ada yang masuk main
+Poin RAF diserahkan (PR menunggu review),0,16,Output Rafif nyata; tertahan di review
+Poin BUD selesai,14,5,"Dokumen, keputusan, CI"
+PR merged ke main,6,10,"W48: #1, #2, #9-#12. W49: #13-#20, #25, #28. Semua dibuka akun sixer0"
+PR Rafif dibuka,6,7,"W48: #3-#8 (draft). W49: #21-#24, #26, #27, #29"
+PR Rafif terbuka menunggu review,2,6,"#7, #8 (draft lama, sudah digantikan); #22, #23, #24, #26, #27, #29"
+Test di main / di PR terbesar,34,94,Core suite; PR #27 menaikkan ke 94. PlayMode: 0 test
+
+
+2. Target minggu 49: alur yang harus bisa dimainkan
+Langkah,Tiket,Status 4 Des,Penghambat
+Boot membuka scene pertama,APP-001,Review,PR #23 menunggu merge; konflik dengan #26
+Main menu,APP-034,Belum,Menunggu string table (#26)
+Pilih Training,APP-034,Belum,Sama
+Karakter utama dikontrol pad dan keyboard,"APP-032, APP-033, APP-036",Belum,Menunggu port simulasi (#27) dan aturan kontrol
+Memukul dummy,"APP-033, ART-014",Belum,Badan stand-in menunggu aturan LFS (#29)
+Kembali ke menu,APP-033,Belum
+Langkah yang bisa dimainkan,,0 dari 6
+
+
+3. Temuan dan rekomendasi
+Temuan,Bukti,,Dampak,Rekomendasi
+Review Budi menjadi hambatan utama.,6 PR Rafif menunggu 1-4 hari; 0 kode Rafif masuk main di W49,,Seluruh rantai slice berhenti walaupun kode sudah ditulis,Slot review harian 30-60 menit; target respons review 1 hari kerja; reviewer agent dijalankan saat PR dibuka
+Target W49 terlalu besar untuk dua orang.,"Rencana RAF W49 sekitar 3x kapasitas (lihat Ringkasan); rantai dependensi 5 tingkat: APP-016 > APP-036 > APP-032 > APP-034/033, LFS > ART-014",,Satu PR telat menahan semua tiket di belakangnya,Target mingguan dihitung dari velocity; rantai maksimal 2 tingkat per minggu
+Beban proses dan dokumen tinggi.,10 PR merged di W49 semuanya dokumen dan CI,,"Waktu Budi habis di proses, bukan di review kode",Satu PR catatan keputusan per minggu; DN baru hanya bila mengubah cara kerja
+Prasyarat asset datang terlambat.,PR #29 (LFS) baru dibuka 3 Des; ART-014 tidak boleh mulai sebelum LFS di main,,Pekerjaan asset W49 nol,"Prasyarat infrastruktur dijadwalkan di awal minggu, sebelum pekerjaan yang membutuhkannya"
+Kotak tiket tidak diperbarui.,"APP-031, APP-035, DOC-009 sudah merged tetapi kotaknya kosong",,Progres terlihat lebih rendah dari kenyataan,Centang kotak di PR yang menutup pekerjaan itu
+Versi Unity dan PlayMode belum siap.,Mac Budi hanya punya 6000.3.29f1; PlayMode test 0 di semua PR,,Bukti Unity tidak bisa diulang Budi; alur menu tidak teruji otomatis,Putuskan CR-05 di G0; PlayMode test pertama di APP-034
+Kualitas kerja Rafif baik.,Semua PR hijau di 3 OS; bukti lengkap di badan PR; test 34 > 94,,Risiko teknis rendah,Pertahankan; temuan review kecil diperbaiki di PR yang sama
+"Port cepat, pekerjaan baru akan lebih lambat.","W49 Rafif menyerahkan sekitar 13 poin, sebagian besar port dari Project Fighter",,Velocity W49 terlalu optimis untuk art dan game feel,"Rev B memakai output maksimum dua minggu sebagai 100%: tidak ada cadangan, kalibrasi tiap Jumat"
+
+"Kesimpulan: target W49 tidak tercapai (0 dari 6 langkah bisa dimainkan). Penyebab utamanya antrean review dan rantai dependensi, bukan kecepatan coding. Rencana Rev B (beban 100% tiap minggu) menutup target W49 di G0 18 Des 2026 dan menargetkan rilis produk Selasa 9 Feb 2027."

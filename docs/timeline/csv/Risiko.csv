@@ -1,0 +1,28 @@
+Risiko dan keputusan yang dibutuhkan
+
+Risiko
+ID,Risiko,Tingkat,Respons,Pemilik,Pantau di
+R1,Review tertahan; PR menunggu lebih dari satu hari,Tinggi,Slot review harian; reviewer agent otomatis; target respons 1 hari kerja,BUD,Setiap Jumat
+R2,Onboarding Steamworks dan dokumen legal lewat 15-30 hari,Tinggi,Mulai W50; nama pemegang dan rekening harus cocok,BUD,2026-W50
+R3,Jawaban lisensi generator model 3D belum tertulis sebelum build atau halaman toko,Tinggi,Minta jawaban tertulis sebelum G3; siapkan model pengganti bila ditolak,BUD,2027-W06
+R4,Satu orang membuat semua model dan animasi (sekitar 24 klip),Tinggi,Beli paket animasi atau aset (lever L2) atau kurangi klip di cut list,BUD,2026-W52
+R5,Cakupan bertambah satu per satu,Sedang,Tolak di triage; tambahan harus menyebut apa yang diganti,BUD,Setiap gate
+R6,"Kapasitas Rafif turun (sekolah, ujian, libur)",Sedang,"Kalibrasi velocity tiap Jumat; geser fase, bukan menumpuk",BUD,Setiap Jumat
+R7,Tanggal Ramadan dan Idul Fitri 2027 berbeda dari perkiraan,Rendah,Cocokkan dengan SKB resmi; ubah faktor di Inputs,BUD,2027-W05
+R8,Versi Unity berbeda antara Mac Budi (29f1) dan proyek (28f1),Sedang,Putuskan CR-05 di G0,BUD,2026-W51
+R9,Kuota Git LFS habis saat asset bertambah,Sedang,Cek kuota di W50; pantau tiap gate,BUD,2026-W50
+R10,Beban 100% tanpa cadangan: satu minggu di bawah output maksimum langsung menggeser rilis,Tinggi,Pakai cut list yang disetujui di muka; lihat uji sensitivitas di Ringkasan,BUD,Setiap Jumat
+
+
+Keputusan Budi yang dibutuhkan
+ID,Keputusan,Paling lambat,Kenapa,Status,Catatan
+K1,Setujui rencana ini dan target rilis 9 Feb 2027 (DOC-011),2026-W50,Semua minggu setelah W50 bergantung padanya,Terbuka
+K2,"Pemegang akun Steam, legal dan pembayaran; mulai onboarding",2026-W50,Dokumen Steam butuh 15-30 hari,Terbuka
+K3,"PR #29: kuota LFS, ejaan folder Art/art, file teks di asset_src",2026-W50,Asset tidak bisa masuk sebelum LFS di main,Terbuka,Dari review 4 Des
+K4,PR #26: baris Versus/CPU di string table tetap atau dihapus,2026-W50,Teks tidak boleh menjanjikan fitur yang tidak ada,Terbuka,Dari review 4 Des
+K5,"Tiket held: Versus PvP, Versus CPU, script build, settings (DOC-014)",2026-W51,Menentukan isi F4,Terbuka
+K6,"Cut list yang disetujui di muka (tutorial 4 langkah, satu livery, dll.)",2026-W51,Jalan keluar bila velocity rendah,Terbuka
+K7,CR-05: pindah ke Unity 6000.3.29f1,2026-W51,Mac Budi hanya punya 29f1,Terbuka
+K8,Beli paket animasi atau aset (lever L2) atau buat sendiri,2026-W52,Animasi adalah jalur kritis F3-F4,Terbuka
+K9,Jawaban lisensi tertulis untuk generator model 3D,2027-W06,Dibutuhkan sebelum build atau halaman toko,Terbuka
+K10,Target respons review 1 hari kerja,2026-W50,Penyebab utama W49 tidak tercapai,Terbuka

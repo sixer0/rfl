@@ -1,0 +1,30 @@
+Minggu 2026-W51
+Usulan rencana
+Kode minggu,2026-W51,,,,,,,Poin RAF (rencana),17
+Mulai (Senin),2026-12-14,,,,,,,Kapasitas RAF,18
+Selesai (Sabtu),2026-12-19,,,,,,,Beban RAF,0.9444
+Fase,F0 Penutupan slice / F1 Pra-produksi / F2 Core loop,,,,,,,Poin BUD (rencana),14
+Gate / milestone,G0 Siap produksi (Jumat 18 Des),,,,,,,Kapasitas BUD,14
+Tujuan minggu,"Fokus: Move list dengan frame data; Lembar stock-body (depan, belakang, samping) di Canva, revisi baru; Art bible untuk produk; Importer data tuning.",,,,,,,Beban BUD,1
+Faktor RAF / BUD,1,1,,,,,,Item selesai,0
+Catatan kalender,,,,,,,,Item total,17
+,,,,,,,,Poin RAF belum selesai,17
+
+No,ID,Pekerjaan,Area,Pemilik,Ukuran,Poin,Bergantung pada,Selesai bila,Status,Bukti / catatan
+1,REV,Review dan merge PR minggu ini,DOC,BUD,M,2,-,Antrean review kosong tiap Jumat,Rencana
+2,CR-05,Pindah ke Unity 6000.3.29f1 di gate,APP,RAF,S,1,-,Semua suite hijau di 29f1,Rencana
+3,G0,Gate G0 siap produksi: demo slice dicek Budi,REL,RAF+BUD,S,1,APP-033,Lulus / lulus dengan syarat,Rencana
+4,STO-001,Pitch dan pillars satu halaman,STO,BUD,S,1,-,Disetujui,Rencana
+5,STO-002,Move list dengan frame data,STO,BUD,M,2,STO-001,Masuk data,Rencana
+6,DOC-014,"Keputusan tiket held (Versus, CPU, build script, settings)",DOC,BUD,S,1,-,Setiap tiket held diputuskan,Rencana
+7,NAMA,Nama game final dan cek merek dagang,REL,BUD,S,1,-,Nama dikunci,Rencana
+8,ART-012,"Lembar stock-body (depan, belakang, samping) di Canva, revisi baru",ART,RAF,M,2,-,Export bertanggal dipegang Budi,Rencana,Canva dulu (jawaban Budi 1 Des)
+9,ART-001,Art bible untuk produk,ART,RAF,M,2,-,Disetujui Budi,Rencana
+10,APP-005,Importer data tuning,APP,RAF,M,2,STO-002,Data masuk tanpa error,Rencana
+11,APP-006,Lapisan input final,APP,RAF,S,1,APP-032,Satu InputFrame per tick,Rencana
+12,STO-004,Spesifikasi aturan tarung,STO,BUD,M,2,STO-002,Disetujui,Rencana
+13,STO-003,Risk chart dan catatan punish,STO,BUD,S,1,STO-002,Disetujui,Rencana
+14,DOC-015,Aturan upload di hari yang sama,DOC,BUD,S,1,-,Aturan tertulis,Rencana
+15,APP-007,Mekanik tempur inti,APP,RAF,L,4,"APP-005, APP-006",Test per mekanik,Rencana
+16,ART-012,"Model utama di Blender (dari hasil generator, dimodifikasi)",ART,RAF,L,4,Lembar Canva,"Sendi berputar bebas; tinggi 2,3 m",Rencana,File final .blend (DN-014)
+17,STO-005,Set tuning dibekukan sebagai data,STO,BUD,M,2,STO-004,Data di repo,Rencana

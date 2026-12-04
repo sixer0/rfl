@@ -13,6 +13,7 @@ Sample numbers illustrate the format and match manual Rev A values where stated.
 ├─ apps/                           TICKETS.md            engineering
 ├─ docs/
 │  ├─ TIMELINE.md                  master schedule
+│  ├─ timeline/                    rfl-timetable.xlsx, csv/  week plan; Budi pushes directly (DN-015)
 │  ├─ CODING-STANDARD.md           binding for code
 │  ├─ WORKING-RULES.md             binding for process
 │  ├─ SDLC.md                      mandatory rules and workflow order
@@ -39,7 +40,7 @@ Sample numbers illustrate the format and match manual Rev A values where stated.
 │  ├─ ledger.csv                   asset census with AST ids
 │  └─ Art/Generated/PROVENANCE.md  generated-asset ledger
 ├─ .github/workflows/ci.yml        pipeline watchdog on every push and PR
-└─ tools/                          watchdog.sh checks; run-tests.sh test entry
+└─ tools/                          watchdog.sh checks; run-tests.sh test entry; timeline_csv.py
 ```
 
 Naming: folders as shown; card and CR files zero-pad as in their ID (`C-0007.md`,

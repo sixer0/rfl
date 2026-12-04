@@ -1,0 +1,22 @@
+Minggu 2027-W01
+Usulan rencana
+Kode minggu,2027-W01,,,,,,,Poin RAF (rencana),18
+Mulai (Senin),2027-01-04,,,,,,,Kapasitas RAF,18
+Selesai (Sabtu),2027-01-09,,,,,,,Beban RAF,1
+Fase,F3 Vertical slice,,,,,,,Poin BUD (rencana),4
+Gate / milestone,-,,,,,,,Kapasitas BUD,14
+Tujuan minggu,Fokus: Animasi set A bagian 2: serangan; Visual kerusakan; Layout menu; Profil dan layanan settings.,,,,,,,Beban BUD,0.2857
+Faktor RAF / BUD,1,1,,,,,,Item selesai,0
+Catatan kalender,,,,,,,,Item total,9
+,,,,,,,,Poin RAF belum selesai,18
+
+No,ID,Pekerjaan,Area,Pemilik,Ukuran,Poin,Bergantung pada,Selesai bila,Status,Bukti / catatan
+1,REV,Review dan merge PR minggu ini,DOC,BUD,M,2,-,Antrean review kosong tiap Jumat,Rencana
+2,ART-004,Animasi set A bagian 2: serangan,ART,RAF,L,4,ART-002,Klip masuk dan diuji,Rencana
+3,ART-003,Visual kerusakan,ART,RAF,M,2,ART-002,Tampil sesuai damage model,Rencana
+4,APP-011,Layout menu,APP,RAF,M,2,APP-034,Semua teks dari string table,Rencana
+5,APP-018,Profil dan layanan settings,APP,RAF,M,2,APP-017,Settings tersimpan,Rencana
+6,ART-009,Sumber audio (beli atau lisensi),ART,BUD,M,2,-,Lisensi tertulis,Rencana
+7,ART-006,Arena ring,ART,RAF,L,4,ART-001,Arena di build,Rencana
+8,ART-009,Integrasi audio dan hook audio (APP-013),APP,RAF,M,2,ART-009,Cue terdengar di match,Rencana
+9,FEEL,Hit-stop dan shake A/B,APP,RAF,M,2,APP-020,A/B diputuskan,Rencana

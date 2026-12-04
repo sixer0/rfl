@@ -1,0 +1,22 @@
+Minggu 2026-W52
+Usulan rencana
+Kode minggu,2026-W52,,,,,,,Poin RAF (rencana),14
+Mulai (Senin),2026-12-21,,,,,,,Kapasitas RAF,14.4
+Selesai (Sabtu),2026-12-26,,,,,,,Beban RAF,0.9722
+Fase,F2 Core loop,,,,,,,Poin BUD (rencana),4
+Gate / milestone,-,,,,,,,Kapasitas BUD,11.2
+Tujuan minggu,"Fokus: Model damage; Alur ronde dan match; Tampilan match grey box; Selesaikan model utama: dua livery, PROVENANCE, PR.",,,,,,,Beban BUD,0.3571
+Faktor RAF / BUD,0.8,0.8,,,,,,Item selesai,0
+Catatan kalender,Natal 25 Des,,,,,,,Item total,9
+,,,,,,,,Poin RAF belum selesai,14
+
+No,ID,Pekerjaan,Area,Pemilik,Ukuran,Poin,Bergantung pada,Selesai bila,Status,Bukti / catatan
+1,REV,Review dan merge PR minggu ini,DOC,BUD,M,2,-,Antrean review kosong tiap Jumat,Rencana
+2,STEAM,Cek status onboarding Steamworks,REL,BUD,S,1,STEAM,Status tercatat,Rencana
+3,APP-008,Model damage,APP,RAF,M,2,APP-007,Test damage,Rencana
+4,APP-009,Alur ronde dan match,APP,RAF,M,2,APP-008,Match lengkap di test,Rencana
+5,APP-020,Tampilan match grey box,APP,RAF,M,2,APP-009,Match bisa dimainkan,Rencana
+6,ART-012,"Selesaikan model utama: dua livery, PROVENANCE, PR",ART,RAF,M,2,-,Stand-in diganti model utama,Rencana
+7,STO-006,Spesifikasi mode Training,STO,BUD,S,1,STO-004,Disetujui,Rencana
+8,APP-021,Pilihan corner-break,APP,RAF,M,2,APP-020,Test corner-break,Rencana
+9,ART-002,Badan STANDARD dan skeleton final (rig),ART,RAF,L,4,ART-012,Rig lolos cek Unity,Rencana

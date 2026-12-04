@@ -1,0 +1,17 @@
+Minggu 2027-W06
+Usulan rencana
+Kode minggu,2027-W06,,,,,,,Poin RAF (rencana),3
+Mulai (Senin),2027-02-08,,,,,,,Kapasitas RAF,16.2
+Selesai (Sabtu),2027-02-13,,,,,,,Beban RAF,0.1852
+Fase,F6 RC dan rilis / F7 Pantau rilis,,,,,,,Poin BUD (rencana),4
+Gate / milestone,G6 RILIS PRODUK (Selasa 9 Feb),,,,,,,Kapasitas BUD,12.6
+Tujuan minggu,Fokus: Pantau hari rilis dan hotfix.,,,,,,,Beban BUD,0.3175
+Faktor RAF / BUD,0.9,0.9,,,,,,Item selesai,0
+Catatan kalender,Ramadan mulai (perkiraan),,,,,,,Item total,4
+,,,,,,,,Poin RAF belum selesai,3
+
+No,ID,Pekerjaan,Area,Pemilik,Ukuran,Poin,Bergantung pada,Selesai bila,Status,Bukti / catatan
+1,REV,Review dan merge PR minggu ini,DOC,BUD,M,2,-,Antrean review kosong tiap Jumat,Rencana
+2,G6,RILIS PRODUK di Steam,REL,RAF+BUD,S,1,BUILD-F,Produk live dan stabil,Rencana,Selasa 9 Feb 2027
+3,WATCH,Pantau hari rilis dan hotfix,APP,RAF,M,2,G6,Crash dan bug kritis tertutup,Rencana
+4,WATCH,Pantau dan komunikasi pemain,REL,BUD,S,1,G6,Laporan harian,Rencana

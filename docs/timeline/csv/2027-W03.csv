@@ -1,0 +1,26 @@
+Minggu 2027-W03
+Usulan rencana
+Kode minggu,2027-W03,,,,,,,Poin RAF (rencana),18
+Mulai (Senin),2027-01-18,,,,,,,Kapasitas RAF,18
+Selesai (Sabtu),2027-01-23,,,,,,,Beban RAF,1
+Fase,F4 Konten lengkap / F5 Beta dan polish,,,,,,,Poin BUD (rencana),9
+Gate / milestone,G3 Konten lengkap / alpha (Jumat 22 Jan),,,,,,,Kapasitas BUD,14
+Tujuan minggu,Fokus: Teks menu ID dan EN; Tutorial 5 langkah; UI art untuk semua layar; Lokalisasi ID/EN lengkap dan tab settings.,,,,,,,Beban BUD,0.6429
+Faktor RAF / BUD,1,1,,,,,,Item selesai,0
+Catatan kalender,,,,,,,,Item total,13
+,,,,,,,,Poin RAF belum selesai,18
+
+No,ID,Pekerjaan,Area,Pemilik,Ukuran,Poin,Bergantung pada,Selesai bila,Status,Bukti / catatan
+1,REV,Review dan merge PR minggu ini,DOC,BUD,M,2,-,Antrean review kosong tiap Jumat,Rencana
+2,APP-025,Script build pemain,APP,RAF,S,1,APP-002,Build Mac dan Windows otomatis,Rencana
+3,STO-007,Teks menu ID dan EN,STO,BUD,M,2,STO-001,Semua key terisi,Rencana
+4,TUTOR,Tutorial 5 langkah,APP,RAF,L,4,STO-TUT,Tutorial bisa diselesaikan,Rencana,Cut 5: jadi 4 langkah bila telat
+5,ART-008,UI art untuk semua layar,ART,RAF,M,2,ART-001,Semua layar memakai UI art,Rencana
+6,APP-023,Lokalisasi ID/EN lengkap dan tab settings,APP,RAF,M,2,STO-007,0 key hilang,Rencana
+7,G3,Gate G3 konten lengkap / alpha,REL,RAF+BUD,S,1,-,Semua aset dan layar ada di build,Rencana
+8,STORE,Halaman toko publik (Coming Soon),REL,BUD,S,1,STORE,Halaman publik,Rencana
+9,APP-014,Performance pass dan cek Steam Deck,APP,RAF,M,2,G3,Target fps tercapai,Rencana
+10,TRAILER,Capture dan trailer,REL,RAF,M,2,G3,Trailer di halaman toko,Rencana
+11,BUG,Perbaikan bug alpha,APP,RAF,L,4,G3,Bug S1/S2 tertutup,Rencana
+12,STO-008,Protokol playtest,STO,BUD,S,1,STO-006,Disetujui,Rencana
+13,PLAY-1,Playtest 1,REL,BUD,M,2,STO-008,Catatan playtest,Rencana

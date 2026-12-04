@@ -9,6 +9,23 @@ Newest on top. DN-001 to DN-011 were drafted by C-BUD on 2026-11-30. How an acce
 - An entry with two deciders is in force only when both lines are there. An unanswered item stays open.
 
 ```text
+DN-015 | 2026-12-04 | decider: BUD (directive as repository admin; adds an exception to "main moves only by merged pull requests" in GIT-WORKFLOW.md)
+The project timetable lives in docs/timeline/ and Budi updates it by pushing directly to main; nothing else is pushed directly.
+Options (option picker, 4 Dec): who pushes directly: "Hanya Budi" vs Budi and Rafif on a separate branch vs Rafif through
+pull requests; content: "Apa adanya" vs without the per-person evaluation vs the schedule only; text copies: "xlsx + CSV per
+minggu" vs xlsx only; first upload: "Langsung push sekarang" vs through a pull request.
+Evidence: Budi, 4 Dec: "upload the timetable into the main repository and only those file can be direct changes align
+with progres". Picked: "Hanya Budi", "Apa adanya", "xlsx + CSV per minggu", "Langsung push sekarang".
+Choice: docs/timeline/rfl-timetable.xlsx plus docs/timeline/csv/*.csv, exported by tools/timeline_csv.py in the same
+commit. Only Budi (sixer0, admin bypass) pushes directly, and a direct push changes nothing outside docs/timeline/.
+Every other path, tools/timeline_csv.py included, keeps the pull-request path. Rafif proposes timetable changes to
+Budi or in a pull request. The workbook is published as it is, with the per-person evaluation and the risk list;
+Budi was told the repository is public and that history cannot be withdrawn. This first commit also adds this entry,
+the export tool and the workflow lines, and is pushed directly on Budi's pick "Langsung push sekarang".
+C-BUD recommended the first upload through a pull request and the workbook without the per-person evaluation.
+Revisit: at G0, or when a direct push touches anything outside docs/timeline/.
+Status: BUD, 2026-12-04, option picker, recorded by C-BUD. In force with this commit.
+
 DN-014 | 2026-12-01 | decider: BUD (replaces parts of DN-009, DN-010 and DN-013, named below)
 A robot model may come from any process; the model file that is uploaded is a Blender file.
 Evidence: Budi, 1 Dec: "we can accept huanyuan3d. but the final file must modified in blender"; then, typed in the

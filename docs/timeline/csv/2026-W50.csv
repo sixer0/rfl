@@ -1,0 +1,28 @@
+Minggu 2026-W50
+Usulan rencana
+Kode minggu,2026-W50,,,,,,,Poin RAF (rencana),18
+Mulai (Senin),2026-12-07,,,,,,,Kapasitas RAF,18
+Selesai (Sabtu),2026-12-12,,,,,,,Beban RAF,1
+Fase,F0 Penutupan slice,,,,,,,Poin BUD (rencana),9
+Gate / milestone,-,,,,,,,Kapasitas BUD,14
+Tujuan minggu,"Fokus: Kontrol dan aturan dari dokumen desain; lompat bebas dihapus; Slice input pemain (pad dan keyboard); Badan stand-in (satu model, dua livery); Main menu dan pilih Training.",,,,,,,Beban BUD,0.6429
+Faktor RAF / BUD,1,1,,,,,,Item selesai,0
+Catatan kalender,,,,,,,,Item total,15
+,,,,,,,,Poin RAF belum selesai,18
+
+No,ID,Pekerjaan,Area,Pemilik,Ukuran,Poin,Bergantung pada,Selesai bila,Status,Bukti / catatan
+1,REV,"Putuskan dan merge PR #23, #24, #22, #27",DOC,BUD,M,2,-,Antrean review kosong tiap Jumat,Rencana
+2,ART-013,"Perbaiki PR #29 (LFS huruf besar, format, ejaan Art/art) lalu merge",ART,RAF,S,1,-,Watchdog merah untuk .JPG/.webp di Linux,Rencana
+3,K-LFS,Cek kuota LFS; putuskan ejaan folder dan file teks di asset_src,DOC,BUD,S,1,-,Jawaban tercatat di PR #29,Rencana
+4,APP-017,"Perbaiki PR #26 (encoding, placeholder), rebase setelah #23",APP,RAF,S,1,APP-001,Merged; konflik EditorBuildSettings beres,Rencana
+5,APP-036,Kontrol dan aturan dari dokumen desain; lompat bebas dihapus,APP,RAF,M,2,APP-016,Tabel aturan disetujui Budi; test per kontrol,Rencana
+6,APP-036,Setujui tabel aturan kontrol,DOC,BUD,S,1,-,Persetujuan tertulis,Rencana
+7,APP-032,Slice input pemain (pad dan keyboard),APP,RAF,M,2,APP-036,Test paritas pad dan keyboard,Rencana
+8,ART-014,"Badan stand-in (satu model, dua livery)",ART,RAF,M,2,ART-013,PR asset lolos cek Budi,Rencana
+9,APP-034,Main menu dan pilih Training,APP,RAF,M,2,APP-017,PlayMode test boot > menu > Training > kembali,Rencana,PlayMode test pertama
+10,DOC-011,Setujui replan dua orang (workbook ini),DOC,BUD,M,2,-,Tanggal rilis target disetujui,Rencana
+11,DOC-012,Paket review minggu 49,DOC,BUD,S,1,-,Laporan ditutup,Rencana
+12,STEAM,Tetapkan pemegang akun dan legal; mulai onboarding Steamworks,REL,BUD,M,2,-,Onboarding berjalan (15-30 hari),Rencana,Harus mulai paling lambat minggu ini
+13,APP-033,Karakter utama bisa dikontrol di Training,APP,RAF,L,4,"APP-032, APP-034, ART-014","Boot sampai pukul dummy dan kembali, 0 error console",Rencana,Target minggu 49 selesai
+14,APP-002,Test runner Unity dan CI tanpa secret,APP,RAF,M,2,APP-035,EditMode dan PlayMode berjalan otomatis,Rencana,Waiver DN-007 berakhir 11 Des
+15,APP-004,Determinism guard,APP,RAF,M,2,APP-016,Hash sama setelah 10.000 tick di Mac dan Windows,Rencana

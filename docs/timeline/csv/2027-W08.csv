@@ -1,0 +1,16 @@
+Minggu 2027-W08
+Usulan rencana
+Kode minggu,2027-W08,,,,,,,Poin RAF (rencana),1
+Mulai (Senin),2027-02-22,,,,,,,Kapasitas RAF,16.2
+Selesai (Sabtu),2027-02-27,,,,,,,Beban RAF,0.0617
+Fase,F7 Pantau rilis,,,,,,,Poin BUD (rencana),5
+Gate / milestone,G7 Review pasca rilis (Jumat 26 Feb),,,,,,,Kapasitas BUD,12.6
+Tujuan minggu,Fokus: Rencana update berikut.,,,,,,,Beban BUD,0.3968
+Faktor RAF / BUD,0.9,0.9,,,,,,Item selesai,0
+Catatan kalender,Ramadan (perkiraan),,,,,,,Item total,3
+,,,,,,,,Poin RAF belum selesai,1
+
+No,ID,Pekerjaan,Area,Pemilik,Ukuran,Poin,Bergantung pada,Selesai bila,Status,Bukti / catatan
+1,REV,Review dan merge PR minggu ini,DOC,BUD,M,2,-,Antrean review kosong tiap Jumat,Rencana
+2,G7,Gate G7 review pasca rilis,REL,RAF+BUD,S,1,METRIK,Pelajaran dan keputusan berikut,Rencana
+3,NEXT,Rencana update berikut,DOC,BUD,M,2,G7,Rencana disetujui,Rencana

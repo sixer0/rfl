@@ -1,0 +1,19 @@
+Minggu 2027-W05
+Usulan rencana
+Kode minggu,2027-W05,,,,,,,Poin RAF (rencana),4
+Mulai (Senin),2027-02-01,,,,,,,Kapasitas RAF,18
+Selesai (Sabtu),2027-02-06,,,,,,,Beban RAF,0.2222
+Fase,F6 RC dan rilis,,,,,,,Poin BUD (rencana),7
+Gate / milestone,G5 Release candidate (Jumat 5 Feb),,,,,,,Kapasitas BUD,14
+Tujuan minggu,Fokus: Paket bukti gate; Cadangan perbaikan dari review Valve; Checklist rilis dan materi pengumuman.,,,,,,,Beban BUD,0.5
+Faktor RAF / BUD,1,1,,,,,,Item selesai,0
+Catatan kalender,,,,,,,,Item total,6
+,,,,,,,,Poin RAF belum selesai,4
+
+No,ID,Pekerjaan,Area,Pemilik,Ukuran,Poin,Bergantung pada,Selesai bila,Status,Bukti / catatan
+1,REV,Review dan merge PR minggu ini,DOC,BUD,M,2,-,Antrean review kosong tiap Jumat,Rencana
+2,G5,Gate G5 release candidate,REL,RAF+BUD,S,1,APP-015,Build bisa dirilis apa adanya,Rencana
+3,DOC-005,Paket bukti gate,DOC,BUD,M,2,-,docs/reports/gate-Gn.md,Rencana
+4,BUILD-F,Build final ke Valve,REL,RAF,S,1,G5,Disetujui Valve,Rencana
+5,BUFFER,Cadangan perbaikan dari review Valve,APP,RAF,M,2,BUILD-F,Temuan Valve tertutup,Rencana,Minggu cadangan
+6,LAUNCH,Checklist rilis dan materi pengumuman,REL,BUD,M,2,-,Checklist lengkap,Rencana

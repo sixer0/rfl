@@ -1,0 +1,24 @@
+Minggu 2026-W48
+Aktual (evaluasi)
+Kode minggu,2026-W48,,,,,,,Poin RAF (rencana),18
+Mulai (Senin),2026-11-23,,,,,,,Kapasitas RAF,18
+Selesai (Sabtu),2026-11-28,,,,,,,Beban RAF,1
+Fase,Evaluasi: fondasi repo dan standar,,,,,,,Poin BUD (rencana),14
+Gate / milestone,-,,,,,,,Kapasitas BUD,14
+Tujuan minggu,"Repo, standar kerja, timeline dan tiket dari Production Manual; port awal kode Rafif masuk main.",,,,,,,Beban BUD,1
+Faktor RAF / BUD,1,1,,,,,,Item selesai,9
+Catatan kalender,Evaluasi (aktual),,,,,,,Item total,11
+,,,,,,,,Poin RAF belum selesai,0
+
+No,ID,Pekerjaan,Area,Pemilik,Ukuran,Poin,Bergantung pada,Selesai bila,Status,Bukti / catatan
+1,DOC-001,"Repo, standar coding, working rules, glossary, struktur, SDLC, git workflow",DOC,BUD,L,4,-,Standar ada di main,Selesai,Commit 24 Nov
+2,TIMELINE,"Timeline produksi dan tiket art, story, apps, docs dari Production Manual",DOC,BUD,L,4,-,TIMELINE.md dan 4 TICKETS di main,Selesai,Commit 24 Nov
+3,CI,Pipeline watchdog: CI di setiap push dan PR,APP,BUD,M,2,-,Watchdog hijau,Selesai,Commit 24 Nov
+4,TIM,Definisi tim dua orang dan peran swarm,DOC,BUD,S,1,-,Merged,Selesai,PR #1
+5,AI-PAIR,Rafif boleh pair-program dengan agent AI pilihannya,DOC,BUD,S,1,-,Merged,Selesai,PR #2
+6,INTAKE,Catatan intake Project Fighter dipetakan ke tiket,DOC,RAF,M,2,-,Merged,Selesai,PR #9 (dari #3)
+7,APP-001,Kerangka proyek Unity 6.3 LTS,APP,RAF,M,2,-,Merged,Selesai,PR #10 (dari #5)
+8,APP-003,"Fix Q48.16, seeded random, state hasher",APP,RAF,M,2,APP-001,"Merged, 34 test",Selesai,PR #11 (dari #4/#6)
+9,REVIEW,Review dan handoff PR Rafif minggu itu,DOC,BUD,M,2,-,Merged,Selesai,PR #12
+10,PORT-SIM,Draft port simulasi dan data awal,APP,RAF,L,4,-,-,Diganti,"Draft #7, diganti PR #27"
+11,PORT-UI,"Draft port menu, Training grey box, HUD, tooling",APP,RAF,XL,8,-,-,Diganti,"Draft #8, dipecah ke APP-017/033/034"

@@ -1,0 +1,27 @@
+Petunjuk pemakaian
+
+Isi workbook
+Inputs,"Semua angka yang boleh Anda ubah (font biru): velocity Rafif, kapasitas Budi, skala poin, faktor libur per minggu, tanggal mulai minggu dan target rilis."
+Evaluasi,"Hasil dua minggu pertama (W48 dan W49): angka utama, status alur target minggu 49, velocity aktual, temuan dan rekomendasi."
+Ringkasan,"Satu baris per minggu: fase, gate, poin rencana, kapasitas, beban. Di bawahnya proyeksi rilis, uji sensitivitas velocity, dan Gantt fase."
+Risiko,"Risiko utama dan keputusan yang dibutuhkan dari Budi, dengan minggu paling lambat."
+2026-W48 ... 2027-W08,Satu sheet per minggu ISO (Senin-Sabtu). W48 dan W49 berisi aktual; W50 dan seterusnya adalah usulan.
+
+Cara pakai tiap minggu
+1. Jumat sore,Ubah kolom Status di sheet minggu itu (pilihan dari daftar). Kolom Poin dihitung dari Ukuran.
+2. Pindah pekerjaan,"Pekerjaan yang tidak selesai: biarkan statusnya, lalu salin barisnya ke sheet minggu berikut dengan status Rencana."
+3. Cek beban,"Di Ringkasan, kolom Beban merah berarti minggu itu melebihi kapasitas: geser pekerjaan atau pakai cut list."
+4. Kalibrasi,"Bila poin Selesai Rafif per minggu berbeda dari velocity di Inputs, ubah velocity. Proyeksi rilis di Ringkasan ikut berubah."
+
+Konvensi
+Font biru,Input yang boleh diubah.
+Font hitam,Rumus. Jangan ditimpa.
+Font hijau,Tautan dari sheet lain.
+Poin,"S = 1 (sekitar setengah hari kerja Rafif dengan agent), M = 2, L = 4, XL = 8. Skala ada di Inputs."
+Pemilik,"RAF = Rafif (dengan agent AI-RAF), BUD = Budi (dengan C-BUD), RAF+BUD = keduanya; poinnya dihitung di kedua kapasitas."
+Status,"Selesai = merged ke main. Review = PR menunggu Budi. Berjalan, Belum, Rencana, Ditunda, Diganti (draft yang digantikan PR lain)."
+
+Batasan
+Asumsi,"Velocity, ukuran tiap pekerjaan, faktor libur (termasuk tanggal Ramadan dan Idul Fitri 2027) adalah perkiraan C-BUD, bukan fakta. Ditandai di Inputs."
+Definisi rilis,"Rilis = produk game dengan cakupan demo di TIMELINE.md (satu tipe robot, mirror match, sistem tempur lengkap, Training, Versus, tutorial) live di Steam dengan kualitas lulus G5. Tahap berbayar di luar workbook ini."
+Repo public,"File ini ada di docs/timeline/ (public). Hanya Budi yang push langsung ke main untuk docs/timeline/ (DN-015). Setiap update: simpan di Excel, jalankan python3 tools/timeline_csv.py, commit xlsx dan CSV bersama."
