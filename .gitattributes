@@ -15,4 +15,17 @@
 *.uss     text eol=lf
 *.tss     text eol=lf
 *.csv     text eol=lf
-# Binary rules (Git LFS) wait for Budi's art and LFS decision; no binaries ship yet.
+# Git LFS (ART-013): everything under the asset source folders, whatever its type
+asset_src/design/** filter=lfs diff=lfs merge=lfs -text
+asset_src/art/**    filter=lfs diff=lfs merge=lfs -text
+asset_src/audio/**  filter=lfs diff=lfs merge=lfs -text
+# Git LFS (ART-013): everything under Assets/RFL/Art, whatever its type or letter case
+Assets/RFL/Art/** filter=lfs diff=lfs merge=lfs -text
+# ...except Unity's own text files, which stay readable in a pull request
+Assets/RFL/Art/**/*.meta   -filter -diff -merge text eol=lf
+Assets/RFL/Art/**/*.prefab -filter -diff text merge=unityyamlmerge eol=lf
+Assets/RFL/Art/**/*.mat    -filter -diff text merge=unityyamlmerge eol=lf
+Assets/RFL/Art/**/*.asset  -filter -diff text merge=unityyamlmerge eol=lf
+Assets/RFL/Art/**/*.unity  -filter -diff text merge=unityyamlmerge eol=lf
+# The provenance ledger stays reviewable text, whatever folder or letter case holds it
+asset_src/**/PROVENANCE.md -filter -diff -merge text eol=lf
