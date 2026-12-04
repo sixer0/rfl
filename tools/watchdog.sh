@@ -125,7 +125,9 @@ for (path, sha), commit in blobs.items():
     cat.stdout.read(1)
     if kind != b"blob":
         continue
-    name = path.decode("utf-8", "replace") + (f" (commit {commit}, removed later)" if commit else "")
+    # Escape control characters: a crafted name must not write its own line into the CI log.
+    name = "".join(ch if ch.isprintable() else f"\\x{ord(ch):02x}" for ch in path.decode("utf-8", "replace"))
+    name += f" (commit {commit}, removed later)" if commit else ""
     if body.startswith(POINTER) and size < 1024:
         sizes = [l[5:] for l in body.split(b"\n") if l.startswith(b"size ")]
         if len(sizes) != 1 or not sizes[0].isdigit():
