@@ -7,7 +7,7 @@
 
 
 ,Dokumen,RFL Timetable dan Rencana Rilis
-,Revisi,C
+,Revisi,D
 ,Tanggal,2026-12-04
 ,Disusun oleh,"C-BUD (Claude, sesi Budi) untuk Budi"
 ,Status,USULAN: belum disetujui Budi (DOC-011)
@@ -19,3 +19,4 @@
 ,"Rev A, 4 Des 2026","Terbitan pertama: evaluasi W48-W49 dan rencana W50 sampai 2027-W16 dengan 10 poin per minggu, karena target minggu 49 tidak tercapai dan timeline lama dibuat untuk tim empat orang."
 ,"Rev B, 4 Des 2026","Dipadatkan atas arahan Budi: kapasitas 100% = output maksimum W48-W49 (Rafif 18 poin, Budi 14 poin per minggu); setiap minggu diisi sampai 100%. Rilis maju ke 9 Feb 2027."
 ,"Rev C, 4 Des 2026",Diunggah ke repo public apa adanya atas keputusan Budi (DN-015); hanya Budi yang mengubahnya langsung di main. Isi rencana sama dengan Rev B.
+,"Rev D, 4 Des 2026","Status Jumat sore: #22, #23, #24, #27 merged; #26 dan #29 dikembalikan ke Rafif; review W50 selesai lebih awal. Jadwal dan kapasitas tidak berubah."

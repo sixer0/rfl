@@ -6,12 +6,12 @@ Selesai (Sabtu),2026-12-12,,,,,,,Beban RAF,1
 Fase,F0 Penutupan slice,,,,,,,Poin BUD (rencana),9
 Gate / milestone,-,,,,,,,Kapasitas BUD,14
 Tujuan minggu,"Fokus: Kontrol dan aturan dari dokumen desain; lompat bebas dihapus; Slice input pemain (pad dan keyboard); Badan stand-in (satu model, dua livery); Main menu dan pilih Training.",,,,,,,Beban BUD,0.6429
-Faktor RAF / BUD,1,1,,,,,,Item selesai,0
+Faktor RAF / BUD,1,1,,,,,,Item selesai,1
 Catatan kalender,,,,,,,,Item total,15
 ,,,,,,,,Poin RAF belum selesai,18
 
 No,ID,Pekerjaan,Area,Pemilik,Ukuran,Poin,Bergantung pada,Selesai bila,Status,Bukti / catatan
-1,REV,"Putuskan dan merge PR #23, #24, #22, #27",DOC,BUD,M,2,-,Antrean review kosong tiap Jumat,Rencana
+1,REV,"Putuskan dan merge PR #23, #24, #22, #27",DOC,BUD,M,2,-,Merged ke main,Selesai,"Selesai lebih awal, 4 Des"
 2,ART-013,"Perbaiki PR #29 (LFS huruf besar, format, ejaan Art/art) lalu merge",ART,RAF,S,1,-,Watchdog merah untuk .JPG/.webp di Linux,Rencana
 3,K-LFS,Cek kuota LFS; putuskan ejaan folder dan file teks di asset_src,DOC,BUD,S,1,-,Jawaban tercatat di PR #29,Rencana
 4,APP-017,"Perbaiki PR #26 (encoding, placeholder), rebase setelah #23",APP,RAF,S,1,APP-001,Merged; konflik EditorBuildSettings beres,Rencana
