@@ -27,6 +27,22 @@ namespace RFL.Tests
         static string OtherThan(string code) => code == "id" ? "en" : "id";
 
         [UnityTest]
+        public IEnumerator LanguageSwitchesAtRuntime()
+        {
+            Loc.SetLanguage("en");
+            yield return null;
+            Assert.AreEqual("en", Loc.Code);
+            Assert.AreEqual("Main menu", Loc.Get("ui.menu.title"));
+            Assert.AreEqual("1,550", Loc.Number(1550));
+
+            Loc.SetLanguage("id");
+            yield return null;
+            Assert.AreEqual("id", Loc.Code);
+            Assert.AreEqual("Menu utama", Loc.Get("ui.menu.title"));
+            Assert.AreEqual("1.550", Loc.Number(1550));
+        }
+
+        [UnityTest]
         public IEnumerator SecondPlaySessionWithoutDomainReloadFiresChangedOnce()
         {
             Loc.Get("ui.menu.title"); // the first play session hooks the locale event
