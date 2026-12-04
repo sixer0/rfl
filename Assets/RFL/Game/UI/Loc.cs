@@ -36,8 +36,12 @@ namespace RFL.Game.UI
             if (_hooked)
                 return;
             _hooked = true;
-            LocalizationSettings.SelectedLocaleChanged += _ => Changed?.Invoke();
+            // Remove first: with domain reload off, the handler of the previous play session is still attached.
+            LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+            LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
         }
+
+        static void OnLocaleChanged(Locale _) => Changed?.Invoke();
 
         public static bool Ready => LocalizationSettings.InitializationOperation.IsDone;
 
