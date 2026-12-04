@@ -109,6 +109,11 @@ git lfs install             # once per user account; adds the LFS hooks
   are allowed, the manual PDF at the root and Budi's timetable workbook (DN-015); Budi decides
   whether they move to LFS. A commit made on a machine without Git LFS is the usual cause:
   install it, then `git rm --cached <path>` and `git add <path>` again.
+- The watchdog reads every commit of the branch since `origin/main`, not only the final tree:
+  a pushed file stays public after a later commit removes it. A file caught there is reported
+  with its commit. Not pushed yet: reset the branch to `origin/main` and commit again without
+  the file. Already pushed: the file is public, so tell Budi at once. Run `git fetch origin`
+  before the watchdog.
 - LFS storage and bandwidth count against the repository owner's GitHub quota; Budi checks
   it before large uploads.
 

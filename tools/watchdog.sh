@@ -80,8 +80,9 @@ else
 fi
 
 # 6, 7 and 8. Files the Git LFS rules cover are committed as LFS pointers, no other binary file
-# is committed outside LFS, and no committed file is over 100 MB (ART-013). Reads the index:
-# needs neither git-lfs nor the contents.
+# is committed outside LFS, and no committed file is over 100 MB (ART-013). Reads the index
+# and every commit since origin/main, since a pushed file stays public after a later commit
+# removes it; needs neither git-lfs nor the contents. CI checks out the full history.
 lfs_out=$(python3 - <<'PY'
 import subprocess
 LIMIT = 100_000_000
@@ -90,17 +91,30 @@ POINTER = b"version https://git-lfs.github.com/spec/v1\n"
 # DN-015. Budi decides whether they move to LFS (PR 29).
 PLAIN_BINARY = {b"RFL Production Manual 002-GSP-KT-XI-2026 RevA.pdf", b"docs/timeline/rfl-timetable.xlsx"}
 listing = subprocess.run(["git", "ls-files", "-s", "-z"], capture_output=True, check=True).stdout
-blobs = {}
+blobs = {}  # (path, sha) -> "" when in the tree now, else the commit that added it
 for entry in listing.split(b"\0"):
     if entry:
         meta, path = entry.split(b"\t", 1)
-        blobs[path] = meta.split()[1]
-attrs = subprocess.run(["git", "check-attr", "-z", "--stdin", "filter"], input=b"\0".join(blobs) + b"\0",
+        blobs[(path, meta.split()[1])] = ""
+base = subprocess.run(["git", "rev-parse", "--verify", "-q", "origin/main"], capture_output=True)
+commits = []
+if base.returncode == 0:
+    commits = subprocess.run(["git", "rev-list", "--no-merges", base.stdout.strip() + b"..HEAD"],
+                             capture_output=True, check=True).stdout.split()
+for commit in commits:
+    diff = subprocess.run(["git", "diff-tree", "-r", "-z", "--root", "--no-renames", "--no-commit-id", commit],
+                          capture_output=True, check=True).stdout.split(b"\0")
+    for i in range(0, len(diff) - 1, 2):
+        meta, path = diff[i].split(), diff[i + 1]
+        if meta[4] != b"D" and meta[1] != b"160000":
+            blobs.setdefault((path, meta[3]), commit[:7].decode())
+paths = {path for path, _ in blobs}
+attrs = subprocess.run(["git", "check-attr", "-z", "--stdin", "filter"], input=b"\0".join(paths) + b"\0",
                        capture_output=True, check=True).stdout.split(b"\0")
 lfs = {attrs[i] for i in range(0, len(attrs) - 2, 3) if attrs[i + 2] == b"lfs"}
 cat = subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
 not_pointer, too_big, binary = [], [], []
-for path, sha in blobs.items():
+for (path, sha), commit in blobs.items():
     cat.stdin.write(sha + b"\n")
     cat.stdin.flush()
     header = cat.stdout.readline().split()
@@ -111,7 +125,7 @@ for path, sha in blobs.items():
     cat.stdout.read(1)
     if kind != b"blob":
         continue
-    name = path.decode("utf-8", "replace")
+    name = path.decode("utf-8", "replace") + (f" (commit {commit}, removed later)" if commit else "")
     if body.startswith(POINTER) and size < 1024:
         size = int(next(l for l in body.split(b"\n") if l.startswith(b"size ")).split()[1])
     elif path in lfs:
@@ -128,11 +142,18 @@ for name in binary:
     print("  binary outside LFS: " + name)
 for name in too_big:
     print("  over 100 MB: " + name)
+if base.returncode != 0:
+    print("  origin/main not found: run git fetch origin")
+print("history=" + ("ok" if base.returncode == 0 else "bad") + f" commits={len(commits)}")
 print("pointers=" + ("bad" if not_pointer else "ok") + " binary=" + ("bad" if binary else "ok")
       + " size=" + ("bad" if too_big else "ok"))
 PY
 )
 printf '%s\n' "$lfs_out" | grep '^  '
+case "$lfs_out" in
+    *'history=ok'*) ok "branch commits scanned since origin/main" ;;
+    *) bad "branch commits scanned since origin/main" ;;
+esac
 case "$lfs_out" in
     *'pointers=ok'*) ok "LFS files committed as pointers" ;;
     *) bad "LFS files committed as pointers" ;;
