@@ -23,6 +23,14 @@ namespace RFL.Tests
         [TestCase(Header + "a.b, ,Yes\n", "line 2: 'a.b' has no Bahasa Indonesia text")]
         [TestCase(Header + "a.b,Ya,\n", "line 2: 'a.b' has no English text")]
         [TestCase(
+            Header + "a.b, Ya,Yes\n",
+            "line 2: 'a.b' Bahasa Indonesia text has spaces at the start or end"
+        )]
+        [TestCase(
+            Header + "a.b,Ya,Yes \n",
+            "line 2: 'a.b' English text has spaces at the start or end"
+        )]
+        [TestCase(
             Header + "a.b,Versi {0},Version\n",
             "line 2: 'a.b' placeholders differ: id has {0}, en has {}"
         )]

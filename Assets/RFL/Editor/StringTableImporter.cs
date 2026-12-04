@@ -103,6 +103,8 @@ namespace RFL.Editor
                     errors.Add($"line {line}: '{key}' has no Bahasa Indonesia text");
                 if (string.IsNullOrWhiteSpace(r[2]))
                     errors.Add($"line {line}: '{key}' has no English text");
+                CheckSpaces(errors, line, key, "Bahasa Indonesia", r[1]);
+                CheckSpaces(errors, line, key, "English", r[2]);
                 CheckFormat(errors, line, key, "Bahasa Indonesia", r[1]);
                 CheckFormat(errors, line, key, "English", r[2]);
                 string idSlots = Slots(r[1]);
@@ -114,6 +116,19 @@ namespace RFL.Editor
                 rows.Add(new StringRow(line, key, r[1], r[2]));
             }
             return rows;
+        }
+
+        // A space at the start or end of a text is almost always a typing slip, and the CSV is shown as written.
+        static void CheckSpaces(
+            List<string> errors,
+            int line,
+            string key,
+            string language,
+            string text
+        )
+        {
+            if (!string.IsNullOrWhiteSpace(text) && text != text.Trim())
+                errors.Add($"line {line}: '{key}' {language} text has spaces at the start or end");
         }
 
         // Ten arguments: a text may use the slots {0} to {9}, with any alignment or format.
