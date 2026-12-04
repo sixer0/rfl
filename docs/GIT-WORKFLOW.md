@@ -104,8 +104,10 @@ git lfs install             # once per user account; adds the LFS hooks
 - Before committing an asset, check that git stores it as a pointer: `git lfs ls-files`
   lists it, and `git show :<path> | head -1` prints `version https://git-lfs.github.com/spec/v1`.
 - No file over 100 MB, in LFS or not; a card may set a lower limit.
-- `tools/watchdog.sh` fails when a file the rules cover is committed without LFS, or when a
-  file is over 100 MB. A commit made on a machine without Git LFS is the usual cause:
+- `tools/watchdog.sh` fails when a file the rules cover is committed without LFS, when any
+  other binary file is committed outside LFS, or when a file is over 100 MB. Two plain binaries
+  are allowed, the manual PDF at the root and Budi's timetable workbook (DN-015); Budi decides
+  whether they move to LFS. A commit made on a machine without Git LFS is the usual cause:
   install it, then `git rm --cached <path>` and `git add <path>` again.
 - LFS storage and bandwidth count against the repository owner's GitHub quota; Budi checks
   it before large uploads.
@@ -135,8 +137,9 @@ git lfs install             # once per user account; adds the LFS hooks
 - CI green is a merge requirement (rule 11). The pipeline watchdog runs on every push
   and pull request through `.github/workflows/ci.yml`: relative links resolve, ticket
   files keep the standard shape, the mission pointer is set, the latest G-SEC verdict
-  is PASS or an accepted CAUTION, files the LFS rules cover are LFS pointers, and no file
-  is over 100 MB. Run it locally before pushing: `bash tools/watchdog.sh`.
+  is PASS or an accepted CAUTION, files the LFS rules cover are LFS pointers, no other
+  binary is committed outside LFS, and no file is over 100 MB. Run it locally before
+  pushing: `bash tools/watchdog.sh`.
   `core-tests` runs the engine-free suite on Linux, Mac and Windows; Unity suites follow with APP-002.
 - Merge requires a clean review: zero HIGH and zero CRITICAL findings across code review
   (structure, duplication, dependency impact) and security review (secrets, injection,
