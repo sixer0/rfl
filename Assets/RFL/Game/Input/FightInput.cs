@@ -23,6 +23,7 @@ namespace RFL.Game.Input
 
         // The Input System update last latched, so a press is latched once whatever the call order.
         long _latchedUpdate = -1;
+        bool _disposed;
 
         public FightInput(InputDevice? device)
         {
@@ -41,7 +42,7 @@ namespace RFL.Game.Input
 
         public InputDevice? Device => _device;
 
-        bool Live => _layout != null && _device!.added && _device.enabled;
+        bool Live => !_disposed && _layout != null && _device!.added && _device.enabled;
 
         /// <summary>
         /// Call once per rendered frame, after the Input System has updated. A second call in the same
@@ -80,8 +81,12 @@ namespace RFL.Game.Input
             return new InputFrame(buttons, dirs);
         }
 
+        /// <summary>Drops the two handlers; from then on every frame is empty.</summary>
         public void Dispose()
         {
+            if (_disposed)
+                return;
+            _disposed = true;
             if (_layout != null)
             {
                 InputSystem.onDeviceChange -= OnDeviceChange;

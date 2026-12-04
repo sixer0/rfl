@@ -238,6 +238,19 @@ namespace RFL.Tests
         }
 
         [Test]
+        public void DisposedInputGivesEmptyFrames()
+        {
+            var keys = InputSystem.AddDevice<Keyboard>();
+            var input = new FightInput(keys);
+
+            Press(keys.uKey, queueEventOnly: true);
+            Frame(input);
+            input.Dispose();
+            Frame(input);
+            Assert.AreEqual(default(InputFrame), input.Sample());
+        }
+
+        [Test]
         public void NoDeviceGivesEmptyFrames()
         {
             var input = new FightInput(null);
