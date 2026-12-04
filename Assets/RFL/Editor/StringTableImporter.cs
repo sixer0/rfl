@@ -1,5 +1,6 @@
 #nullable enable
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -93,6 +94,8 @@ namespace RFL.Editor
                     errors.Add($"line {line}: '{key}' has no Bahasa Indonesia text");
                 if (string.IsNullOrWhiteSpace(r[2]))
                     errors.Add($"line {line}: '{key}' has no English text");
+                CheckFormat(errors, line, key, "Bahasa Indonesia", r[1]);
+                CheckFormat(errors, line, key, "English", r[2]);
                 string idSlots = Slots(r[1]);
                 string enSlots = Slots(r[2]);
                 if (idSlots != enSlots)
@@ -104,12 +107,34 @@ namespace RFL.Editor
             return rows;
         }
 
-        /// <summary>The distinct {n} indices of a text, sorted, e.g. "0,1".</summary>
+        // Ten arguments: a text may use the slots {0} to {9}, with any alignment or format.
+        static readonly object[] DummyArgs = Enumerable.Repeat<object>(0, 10).ToArray();
+
+        /// <summary>
+        /// Formats the text the way Loc.Format will at runtime, so a text it would throw on
+        /// ({name}, an unclosed {0, a stray }) fails the import instead.
+        /// </summary>
+        static void CheckFormat(List<string> errors, int line, string key, string language, string text)
+        {
+            try
+            {
+                string.Format(CultureInfo.InvariantCulture, text, DummyArgs);
+            }
+            catch (System.FormatException)
+            {
+                errors.Add(
+                    $"line {line}: '{key}' {language} text is not a valid format string "
+                        + "(slots {0} to {9}; write {{ and }} for a literal brace)"
+                );
+            }
+        }
+
+        /// <summary>The distinct {n} indices of a text, sorted, e.g. "0,1"; escaped {{ and }} are not slots.</summary>
         static string Slots(string text) =>
             string.Join(
                 ",",
                 Placeholder
-                    .Matches(text)
+                    .Matches(text.Replace("{{", "").Replace("}}", ""))
                     .Cast<Match>()
                     .Select(m => int.Parse(m.Groups[1].Value))
                     .Distinct()

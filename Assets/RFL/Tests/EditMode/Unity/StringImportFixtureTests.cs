@@ -31,6 +31,28 @@ namespace RFL.Tests
             "line 2: 'a.b' placeholders differ: id has {0,1}, en has {0,2}"
         )]
         [TestCase(Header + "a.b,\"Ya,Yes\n", "line 2: quote opened here is never closed")]
+        // Texts Loc.Format would throw on at runtime fail the import.
+        [TestCase(
+            Header + "a.b,Halo {name},Hello {name}\n",
+            "line 2: 'a.b' Bahasa Indonesia text is not a valid format string"
+        )]
+        [TestCase(
+            Header + "a.b,Versi {0},Version {0\n",
+            "line 2: 'a.b' English text is not a valid format string"
+        )]
+        [TestCase(
+            Header + "a.b,Skor } 1,Score } 1\n",
+            "line 2: 'a.b' English text is not a valid format string"
+        )]
+        [TestCase(
+            Header + "a.b,Ronde {10},Round {10}\n",
+            "line 2: 'a.b' English text is not a valid format string"
+        )]
+        // An escaped {{0}} is literal text, not slot 0.
+        [TestCase(
+            Header + "a.b,Skor {{0}},Score {0}\n",
+            "line 2: 'a.b' placeholders differ: id has {}, en has {0}"
+        )]
         public void BadFixtureIsRejected(string csv, string expected)
         {
             StringTableImporter.Parse(csv, out var errors);
@@ -71,6 +93,17 @@ namespace RFL.Tests
         {
             var rows = StringTableImporter.Parse(
                 Header + "a.b,{1} dari {0:N0},{0:N0} of {1}\n",
+                out var errors
+            );
+            Assert.IsEmpty(errors, string.Join("\n", errors));
+            Assert.AreEqual(1, rows.Count);
+        }
+
+        [Test]
+        public void EscapedBracesAreAccepted()
+        {
+            var rows = StringTableImporter.Parse(
+                Header + "a.b,Kurung {{ }} dan {0},Braces {{ }} and {0}\n",
                 out var errors
             );
             Assert.IsEmpty(errors, string.Join("\n", errors));
