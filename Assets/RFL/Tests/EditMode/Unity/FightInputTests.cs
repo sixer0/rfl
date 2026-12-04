@@ -112,6 +112,27 @@ namespace RFL.Tests
         }
 
         [Test]
+        public void LaterOfTwoOppositeTapsWins()
+        {
+            var keys = InputSystem.AddDevice<Keyboard>();
+            using var input = new FightInput(keys);
+
+            Press(keys.aKey, queueEventOnly: true);
+            Frame(input);
+            Release(keys.aKey, queueEventOnly: true);
+            Frame(input);
+            Press(keys.dKey, queueEventOnly: true);
+            Frame(input);
+            Release(keys.dKey, queueEventOnly: true);
+            Frame(input);
+            Assert.AreEqual(
+                InputFrame.Right,
+                input.Sample().Dirs,
+                "left, then right, within one tick"
+            );
+        }
+
+        [Test]
         public void HeldDirectionWinsOverATapOfTheOpposite()
         {
             var keys = InputSystem.AddDevice<Keyboard>();

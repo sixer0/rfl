@@ -59,7 +59,9 @@ namespace RFL.Game.Input
                 return;
             _latchedUpdate = update;
             _latchedButtons |= Read(_layout!.Buttons, pressedThisFrame: true);
-            _latchedDirs |= Read(_layout.Dirs, pressedThisFrame: true);
+            // A direction tap replaces an earlier tap of the opposite one, so the later tap wins.
+            byte tapped = Read(_layout.Dirs, pressedThisFrame: true);
+            _latchedDirs = (byte)((_latchedDirs & ~Opposite(tapped)) | tapped);
         }
 
         /// <summary>Call once per simulation tick, right before the step. Empties the latch.</summary>
