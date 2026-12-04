@@ -23,6 +23,7 @@ namespace RFL.Editor
         public const string TableName = "UI";
         public static readonly string[] Codes = { "id", "en" };
         static readonly Regex KeyFormat = new Regex(@"^[a-z0-9_]+(\.[a-z0-9_]+)+$");
+
         // [0-9], not \d: \d also matches non-ASCII digits, which string.Format does not accept.
         static readonly Regex Placeholder = new Regex(@"\{([0-9]+)[^}]*\}");
 
@@ -30,7 +31,10 @@ namespace RFL.Editor
             Parse(File.ReadAllBytes(CsvPath), out errors);
 
         // Strict UTF-8: an invalid byte is an error, never a silent U+FFFD.
-        static readonly UTF8Encoding StrictUtf8 = new UTF8Encoding(false, throwOnInvalidBytes: true);
+        static readonly UTF8Encoding StrictUtf8 = new UTF8Encoding(
+            false,
+            throwOnInvalidBytes: true
+        );
 
         /// <summary>Decodes the CSV bytes as strict UTF-8, then checks them as <see cref="Parse(string, out List{string})"/>.</summary>
         public static List<StringRow> Parse(byte[] bytes, out List<string> errors)
@@ -46,7 +50,10 @@ namespace RFL.Editor
                 for (int i = 0; i < e.Index && i < bytes.Length; i++)
                     if (bytes[i] == (byte)'\n')
                         line++;
-                errors = new List<string> { $"{CsvPath}: line {line}: not valid UTF-8; save the file as UTF-8" };
+                errors = new List<string>
+                {
+                    $"{CsvPath}: line {line}: not valid UTF-8; save the file as UTF-8",
+                };
                 return new List<StringRow>();
             }
             return Parse(text, out errors);
@@ -116,7 +123,13 @@ namespace RFL.Editor
         /// Formats the text the way Loc.Format will at runtime, so a text it would throw on
         /// ({name}, an unclosed {0, a stray }) fails the import instead.
         /// </summary>
-        static void CheckFormat(List<string> errors, int line, string key, string language, string text)
+        static void CheckFormat(
+            List<string> errors,
+            int line,
+            string key,
+            string language,
+            string text
+        )
         {
             try
             {
@@ -139,7 +152,12 @@ namespace RFL.Editor
                     .Matches(text.Replace("{{", "").Replace("}}", ""))
                     .Cast<Match>()
                     .Select(m =>
-                        int.TryParse(m.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int n)
+                        int.TryParse(
+                            m.Groups[1].Value,
+                            NumberStyles.None,
+                            CultureInfo.InvariantCulture,
+                            out int n
+                        )
                             ? n
                             : -1 // too large for int; CheckFormat has reported the text already
                     )
