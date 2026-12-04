@@ -178,6 +178,25 @@ namespace RFL.Tests
         }
 
         [Test]
+        public void RemovalEmptiesTheLatchBeforeAnySample()
+        {
+            // No Sample runs while the pad is gone, so only the device-change handler can empty the latch.
+            // Disabling is not tested on its own: the Input System also resets a device it disables or
+            // enables, and the reset empties the latch (NothingStaysHeldAfterTheDeviceIsResetOrDisabled).
+            var pad = InputSystem.AddDevice<Gamepad>();
+            using var input = new FightInput(pad);
+
+            Press(pad.buttonWest, queueEventOnly: true);
+            Frame(input);
+            Release(pad.buttonWest, queueEventOnly: true);
+            InputSystem.Update();
+            InputSystem.RemoveDevice(pad);
+            InputSystem.AddDevice(pad);
+            Frame(input);
+            Assert.AreEqual(0, input.Sample().Buttons, "the tap from before the removal is gone");
+        }
+
+        [Test]
         public void NothingStaysHeldAfterTheDeviceIsResetOrDisabled()
         {
             // The Input System resets or disables a device on focus changes, depending on its settings.
