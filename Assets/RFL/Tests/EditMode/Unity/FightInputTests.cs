@@ -1,4 +1,5 @@
 #nullable enable
+using System.Reflection;
 using NUnit.Framework;
 using RFL.Game.Input;
 using RFL.Sim;
@@ -20,7 +21,7 @@ namespace RFL.Tests
         public void OneFramePerTickCarriesHeldButtonsAndDirections()
         {
             var pad = InputSystem.AddDevice<Gamepad>();
-            var input = new FightInput(pad);
+            using var input = new FightInput(pad);
 
             Press(pad.buttonWest, queueEventOnly: true);
             Set(pad.leftStick, new UnityEngine.Vector2(1f, 0f), queueEventOnly: true);
@@ -42,6 +43,126 @@ namespace RFL.Tests
             f = input.Sample();
             Assert.AreEqual(0, f.Buttons);
             Assert.AreEqual(0, f.Dirs);
+        }
+
+        [Test]
+        public void ButtonTapShorterThanATickIsKept()
+        {
+            var pad = InputSystem.AddDevice<Gamepad>();
+            using var input = new FightInput(pad);
+
+            Press(pad.buttonNorth, queueEventOnly: true);
+            Frame(input);
+            Release(pad.buttonNorth, queueEventOnly: true);
+            Frame(input);
+            Assert.AreEqual(
+                InputFrame.RightPunch,
+                input.Sample().Buttons,
+                "the tap reaches the tick"
+            );
+            Frame(input);
+            Assert.AreEqual(0, input.Sample().Buttons, "and only that tick");
+        }
+
+        [Test]
+        public void DirectionTapShorterThanATickIsKept()
+        {
+            var keys = InputSystem.AddDevice<Keyboard>();
+            using var input = new FightInput(keys);
+
+            Press(keys.dKey, queueEventOnly: true);
+            Frame(input);
+            Release(keys.dKey, queueEventOnly: true);
+            Frame(input);
+            Assert.AreEqual(InputFrame.Right, input.Sample().Dirs, "the tap reaches the tick");
+            Frame(input);
+            Assert.AreEqual(0, input.Sample().Dirs, "and only that tick");
+        }
+
+        [Test]
+        public void HeldDirectionWinsOverATapOfTheOpposite()
+        {
+            var keys = InputSystem.AddDevice<Keyboard>();
+            using var input = new FightInput(keys);
+
+            Press(keys.aKey, queueEventOnly: true);
+            Frame(input);
+            Release(keys.aKey, queueEventOnly: true);
+            Frame(input);
+            Press(keys.dKey, queueEventOnly: true);
+            Frame(input);
+            Assert.AreEqual(
+                InputFrame.Right,
+                input.Sample().Dirs,
+                "left was tapped, right is held"
+            );
+        }
+
+        [Test]
+        public void NothingStaysLatchedAfterThePadIsRemoved()
+        {
+            var pad = InputSystem.AddDevice<Gamepad>();
+            using var input = new FightInput(pad);
+
+            Press(pad.buttonWest, queueEventOnly: true);
+            Frame(input);
+            Release(pad.buttonWest, queueEventOnly: true);
+            InputSystem.Update(); // the tap is latched, not yet sampled
+            InputSystem.RemoveDevice(pad);
+            Assert.AreEqual(
+                default(InputFrame),
+                input.Sample(),
+                "a removed pad gives empty frames"
+            );
+
+            InputSystem.AddDevice(pad); // a reconnect adds the same device again
+            Frame(input);
+            Assert.AreEqual(
+                0,
+                input.Sample().Buttons,
+                "the tap from before is gone when it comes back"
+            );
+        }
+
+        [Test]
+        public void NothingStaysHeldAfterTheDeviceIsResetOrDisabled()
+        {
+            // The Input System resets or disables a device on focus changes, depending on its settings.
+            var keys = InputSystem.AddDevice<Keyboard>();
+            using var input = new FightInput(keys);
+
+            Press(keys.uKey, queueEventOnly: true);
+            Press(keys.wKey, queueEventOnly: true);
+            Frame(input);
+            InputSystem.ResetDevice(keys);
+            Assert.AreEqual(default(InputFrame), input.Sample(), "after a reset");
+
+            Press(keys.uKey, queueEventOnly: true);
+            Frame(input);
+            InputSystem.DisableDevice(keys);
+            Assert.AreEqual(default(InputFrame), input.Sample(), "while disabled");
+            InputSystem.EnableDevice(keys);
+            Release(keys.uKey, queueEventOnly: true);
+            Frame(input);
+            Assert.AreEqual(default(InputFrame), input.Sample(), "after it is enabled again");
+        }
+
+        [Test]
+        public void FocusLossEmptiesTheLatch()
+        {
+            // The Input System gives no focus callback; FightInput listens to Application.focusChanged,
+            // which a test cannot raise, so the handler is called directly.
+            var keys = InputSystem.AddDevice<Keyboard>();
+            using var input = new FightInput(keys);
+
+            Press(keys.uKey, queueEventOnly: true);
+            Frame(input);
+            Release(keys.uKey, queueEventOnly: true);
+            InputSystem.Update(); // released while the game is in the background; no frame runs
+            typeof(FightInput)
+                .GetMethod("OnFocusChanged", BindingFlags.NonPublic | BindingFlags.Instance)!
+                .Invoke(input, new object[] { false });
+            Assert.AreEqual(0, input.Sample().Buttons);
         }
 
         [Test]

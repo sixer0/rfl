@@ -1,132 +1,207 @@
 #nullable enable
+using System;
 using RFL.Sim;
+using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 namespace RFL.Game.Input
 {
     /// <summary>
-    /// Turns one device into one <see cref="InputFrame"/> per simulation tick. Presses are latched every
-    /// rendered frame, so a tap shorter than a tick is never lost. Layout (Xbox names): X left punch,
-    /// Y right punch, A left kick, B right kick; keyboard U, I, J, K and WASD or arrows.
+    /// Turns one device into one <see cref="InputFrame"/> per simulation tick. Presses and direction taps are
+    /// latched every rendered frame, so a tap shorter than a tick is never lost. When the game loses focus, or
+    /// the device is removed, disconnected, reset or disabled, the latch is cleared and nothing stays held. Layout (Xbox names): X left punch, Y right punch, A left kick, B right kick; keyboard U, I, J, K
+    /// and WASD or arrows. The controls of the design document replace it with APP-036.
     /// </summary>
-    public sealed class FightInput
+    public sealed class FightInput : IDisposable
     {
         readonly InputDevice? _device;
-        byte _latched;
+        readonly Layout? _layout;
+        byte _latchedButtons;
+        byte _latchedDirs;
 
-        public FightInput(InputDevice? device) => _device = device;
+        public FightInput(InputDevice? device)
+        {
+            _device = device;
+            _layout = device switch
+            {
+                Gamepad g => Layout.For(g),
+                Keyboard k => Layout.For(k),
+                _ => null,
+            };
+            if (_layout == null)
+                return;
+            InputSystem.onDeviceChange += OnDeviceChange;
+            Application.focusChanged += OnFocusChanged;
+        }
 
         public InputDevice? Device => _device;
 
-        /// <summary>Call once per rendered frame.</summary>
+        bool Live => _layout != null && _device!.added && _device.enabled;
+
+        /// <summary>Call once per rendered frame, after the Input System has updated.</summary>
         public void Latch()
         {
-            if (_device == null || !_device.added)
+            if (!Live)
+            {
+                Clear();
                 return;
-            _latched |= Pressed();
+            }
+            _latchedButtons |= Read(_layout!.Buttons, pressedThisFrame: true);
+            _latchedDirs |= Read(_layout.Dirs, pressedThisFrame: true);
         }
 
-        /// <summary>Call once per simulation tick.</summary>
+        /// <summary>Call once per simulation tick, right before the step. Empties the latch.</summary>
         public InputFrame Sample()
         {
-            if (_device == null || !_device.added)
+            if (!Live)
+            {
+                Clear();
                 return default;
-            var f = new InputFrame((byte)(Held() | _latched), Dirs());
-            _latched = 0;
-            return f;
-        }
-
-        byte Held()
-        {
-            switch (_device)
-            {
-                case Gamepad g:
-                    return Bits(
-                        g.buttonWest.isPressed,
-                        g.buttonNorth.isPressed,
-                        g.buttonSouth.isPressed,
-                        g.buttonEast.isPressed
-                    );
-                case Keyboard k:
-                    return Bits(
-                        k.uKey.isPressed,
-                        k.iKey.isPressed,
-                        k.jKey.isPressed,
-                        k.kKey.isPressed
-                    );
-                default:
-                    return 0;
             }
-        }
-
-        byte Pressed()
-        {
-            switch (_device)
-            {
-                case Gamepad g:
-                    return Bits(
-                        g.buttonWest.wasPressedThisFrame,
-                        g.buttonNorth.wasPressedThisFrame,
-                        g.buttonSouth.wasPressedThisFrame,
-                        g.buttonEast.wasPressedThisFrame
-                    );
-                case Keyboard k:
-                    return Bits(
-                        k.uKey.wasPressedThisFrame,
-                        k.iKey.wasPressedThisFrame,
-                        k.jKey.wasPressedThisFrame,
-                        k.kKey.wasPressedThisFrame
-                    );
-                default:
-                    return 0;
-            }
-        }
-
-        byte Dirs()
-        {
-            bool left,
-                right,
-                up,
-                down;
-            switch (_device)
-            {
-                case Gamepad g:
-                {
-                    var s = g.leftStick.ReadValue();
-                    var d = g.dpad.ReadValue();
-                    left = d.x < -0.5f || s.x < -0.5f;
-                    right = d.x > 0.5f || s.x > 0.5f;
-                    up = d.y > 0.5f || s.y > 0.5f;
-                    down = d.y < -0.5f || s.y < -0.5f;
-                    break;
-                }
-                case Keyboard k:
-                    left = k.aKey.isPressed || k.leftArrowKey.isPressed;
-                    right = k.dKey.isPressed || k.rightArrowKey.isPressed;
-                    up = k.wKey.isPressed || k.upArrowKey.isPressed;
-                    down = k.sKey.isPressed || k.downArrowKey.isPressed;
-                    break;
-                default:
-                    return 0;
-            }
-            byte b = 0;
-            if (left && !right)
-                b |= InputFrame.Left;
-            if (right && !left)
-                b |= InputFrame.Right;
-            if (up && !down)
-                b |= InputFrame.Up;
-            if (down && !up)
-                b |= InputFrame.Down;
-            return b;
-        }
-
-        static byte Bits(bool lp, bool rp, bool lk, bool rk) =>
-            (byte)(
-                (lp ? InputFrame.LeftPunch : 0)
-                | (rp ? InputFrame.RightPunch : 0)
-                | (lk ? InputFrame.LeftKick : 0)
-                | (rk ? InputFrame.RightKick : 0)
+            byte buttons = (byte)(
+                Read(_layout!.Buttons, pressedThisFrame: false) | _latchedButtons
             );
+            byte held = Read(_layout.Dirs, pressedThisFrame: false);
+            // A tap counts unless the opposite direction is held now; held wins.
+            byte dirs = Cancel((byte)(held | (_latchedDirs & ~Opposite(held))));
+            Clear();
+            return new InputFrame(buttons, dirs);
+        }
+
+        public void Dispose()
+        {
+            if (_layout != null)
+            {
+                InputSystem.onDeviceChange -= OnDeviceChange;
+                Application.focusChanged -= OnFocusChanged;
+            }
+            Clear();
+        }
+
+        void Clear()
+        {
+            _latchedButtons = 0;
+            _latchedDirs = 0;
+        }
+
+        // runInBackground is off: the player stops on focus loss and the Input System only syncs the device
+        // when focus returns, so a press latched just before would otherwise reach the first tick after.
+        void OnFocusChanged(bool focus)
+        {
+            if (!focus)
+                Clear();
+        }
+
+        void OnDeviceChange(InputDevice device, InputDeviceChange change)
+        {
+            if (device != _device)
+                return;
+            switch (change)
+            {
+                case InputDeviceChange.Removed:
+                case InputDeviceChange.Disconnected:
+                case InputDeviceChange.Disabled:
+                case InputDeviceChange.SoftReset:
+                case InputDeviceChange.HardReset:
+                    Clear();
+                    break;
+            }
+        }
+
+        const byte Horizontal = InputFrame.Left | InputFrame.Right;
+        const byte Vertical = InputFrame.Up | InputFrame.Down;
+
+        static byte Opposite(byte d) =>
+            (byte)(
+                ((d & InputFrame.Left) != 0 ? InputFrame.Right : 0)
+                | ((d & InputFrame.Right) != 0 ? InputFrame.Left : 0)
+                | ((d & InputFrame.Up) != 0 ? InputFrame.Down : 0)
+                | ((d & InputFrame.Down) != 0 ? InputFrame.Up : 0)
+            );
+
+        /// <summary>Left with right, or up with down, cancel out.</summary>
+        static byte Cancel(byte d)
+        {
+            if ((d & Horizontal) == Horizontal)
+                d &= unchecked((byte)~Horizontal);
+            if ((d & Vertical) == Vertical)
+                d &= unchecked((byte)~Vertical);
+            return d;
+        }
+
+        static byte Read(Binding[] bindings, bool pressedThisFrame)
+        {
+            byte bits = 0;
+            foreach (var b in bindings)
+            {
+                foreach (var c in b.Controls)
+                {
+                    if (pressedThisFrame ? c.wasPressedThisFrame : c.isPressed)
+                    {
+                        bits |= b.Bit;
+                        break;
+                    }
+                }
+            }
+            return bits;
+        }
+
+        readonly struct Binding
+        {
+            public readonly byte Bit;
+            public readonly ButtonControl[] Controls;
+
+            public Binding(byte bit, params ButtonControl[] controls)
+            {
+                Bit = bit;
+                Controls = controls;
+            }
+        }
+
+        /// <summary>One table per device: each InputFrame bit and the controls that set it.</summary>
+        sealed class Layout
+        {
+            public Binding[] Buttons = Array.Empty<Binding>();
+            public Binding[] Dirs = Array.Empty<Binding>();
+
+            public static Layout For(Gamepad g) =>
+                new Layout
+                {
+                    Buttons = new[]
+                    {
+                        new Binding(InputFrame.LeftPunch, g.buttonWest),
+                        new Binding(InputFrame.RightPunch, g.buttonNorth),
+                        new Binding(InputFrame.LeftKick, g.buttonSouth),
+                        new Binding(InputFrame.RightKick, g.buttonEast),
+                    },
+                    Dirs = new[]
+                    {
+                        new Binding(InputFrame.Left, g.dpad.left, g.leftStick.left),
+                        new Binding(InputFrame.Right, g.dpad.right, g.leftStick.right),
+                        new Binding(InputFrame.Up, g.dpad.up, g.leftStick.up),
+                        new Binding(InputFrame.Down, g.dpad.down, g.leftStick.down),
+                    },
+                };
+
+            public static Layout For(Keyboard k) =>
+                new Layout
+                {
+                    Buttons = new[]
+                    {
+                        new Binding(InputFrame.LeftPunch, k.uKey),
+                        new Binding(InputFrame.RightPunch, k.iKey),
+                        new Binding(InputFrame.LeftKick, k.jKey),
+                        new Binding(InputFrame.RightKick, k.kKey),
+                    },
+                    Dirs = new[]
+                    {
+                        new Binding(InputFrame.Left, k.aKey, k.leftArrowKey),
+                        new Binding(InputFrame.Right, k.dKey, k.rightArrowKey),
+                        new Binding(InputFrame.Up, k.wKey, k.upArrowKey),
+                        new Binding(InputFrame.Down, k.sKey, k.downArrowKey),
+                    },
+                };
+        }
     }
 }
