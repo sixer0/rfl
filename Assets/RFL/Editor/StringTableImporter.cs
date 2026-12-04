@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEditor.Localization;
@@ -24,7 +25,30 @@ namespace RFL.Editor
         static readonly Regex Placeholder = new Regex(@"\{(\d+)[^}]*\}");
 
         public static List<StringRow> Load(out List<string> errors) =>
-            Parse(File.ReadAllText(CsvPath), out errors);
+            Parse(File.ReadAllBytes(CsvPath), out errors);
+
+        // Strict UTF-8: an invalid byte is an error, never a silent U+FFFD.
+        static readonly UTF8Encoding StrictUtf8 = new UTF8Encoding(false, throwOnInvalidBytes: true);
+
+        /// <summary>Decodes the CSV bytes as strict UTF-8, then checks them as <see cref="Parse(string, out List{string})"/>.</summary>
+        public static List<StringRow> Parse(byte[] bytes, out List<string> errors)
+        {
+            string text;
+            try
+            {
+                text = StrictUtf8.GetString(bytes);
+            }
+            catch (DecoderFallbackException e)
+            {
+                int line = 1;
+                for (int i = 0; i < e.Index && i < bytes.Length; i++)
+                    if (bytes[i] == (byte)'\n')
+                        line++;
+                errors = new List<string> { $"{CsvPath}: line {line}: not valid UTF-8; save the file as UTF-8" };
+                return new List<StringRow>();
+            }
+            return Parse(text, out errors);
+        }
 
         /// <summary>Checks the CSV text; every problem found is listed in <paramref name="errors"/>.</summary>
         public static List<StringRow> Parse(string text, out List<string> errors)

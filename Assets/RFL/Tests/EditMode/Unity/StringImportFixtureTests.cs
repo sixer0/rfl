@@ -1,4 +1,6 @@
 #nullable enable
+using System.Collections.Generic;
+using System.Text;
 using NUnit.Framework;
 using RFL.Editor;
 
@@ -37,6 +39,31 @@ namespace RFL.Tests
                 errors.Exists(e => e.Contains(expected)),
                 $"expected an error containing \"{expected}\", got:\n" + string.Join("\n", errors)
             );
+        }
+
+        [Test]
+        public void InvalidUtf8IsRejectedWithItsLine()
+        {
+            // 0xFF never appears in UTF-8; a lenient read would turn it into U+FFFD and pass.
+            var bytes = new List<byte>(Encoding.ASCII.GetBytes(Header + "a.b,Ya,Yes\nc.d,Ya"));
+            bytes.Add(0xFF);
+            bytes.AddRange(Encoding.ASCII.GetBytes(",Yes\n"));
+            var rows = StringTableImporter.Parse(bytes.ToArray(), out var errors);
+            Assert.IsEmpty(rows);
+            Assert.IsTrue(
+                errors.Exists(e => e.Contains("line 3: not valid UTF-8")),
+                "got:\n" + string.Join("\n", errors)
+            );
+        }
+
+        [Test]
+        public void Utf8WithBomIsAccepted()
+        {
+            var bytes = new List<byte> { 0xEF, 0xBB, 0xBF };
+            bytes.AddRange(Encoding.UTF8.GetBytes(Header + "a.b,Pukulan ✓,Punch ✓\n"));
+            var rows = StringTableImporter.Parse(bytes.ToArray(), out var errors);
+            Assert.IsEmpty(errors, string.Join("\n", errors));
+            Assert.AreEqual("Pukulan ✓", rows[0].Id);
         }
 
         [Test]
