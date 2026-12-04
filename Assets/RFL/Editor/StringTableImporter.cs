@@ -23,7 +23,8 @@ namespace RFL.Editor
         public const string TableName = "UI";
         public static readonly string[] Codes = { "id", "en" };
         static readonly Regex KeyFormat = new Regex(@"^[a-z0-9_]+(\.[a-z0-9_]+)+$");
-        static readonly Regex Placeholder = new Regex(@"\{(\d+)[^}]*\}");
+        // [0-9], not \d: \d also matches non-ASCII digits, which string.Format does not accept.
+        static readonly Regex Placeholder = new Regex(@"\{([0-9]+)[^}]*\}");
 
         public static List<StringRow> Load(out List<string> errors) =>
             Parse(File.ReadAllBytes(CsvPath), out errors);
@@ -137,7 +138,12 @@ namespace RFL.Editor
                 Placeholder
                     .Matches(text.Replace("{{", "").Replace("}}", ""))
                     .Cast<Match>()
-                    .Select(m => int.Parse(m.Groups[1].Value))
+                    .Select(m =>
+                        int.TryParse(m.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int n)
+                            ? n
+                            : -1 // too large for int; CheckFormat has reported the text already
+                    )
+                    .Where(n => n >= 0)
                     .Distinct()
                     .OrderBy(n => n)
             );

@@ -48,6 +48,15 @@ namespace RFL.Tests
             Header + "a.b,Ronde {10},Round {10}\n",
             "line 2: 'a.b' English text is not a valid format string"
         )]
+        // Slot numbers that int.Parse would throw on are reported, not thrown.
+        [TestCase(
+            Header + "a.b,Ronde {99999999999},Round {99999999999}\n",
+            "line 2: 'a.b' English text is not a valid format string"
+        )]
+        [TestCase(
+            Header + "a.b,Ronde {\u0660},Round {\u0660}\n",
+            "line 2: 'a.b' English text is not a valid format string"
+        )]
         // A quoted value over two lines: the next row is reported on its own file line, line 4.
         [TestCase(
             Header + "a.b,\"dua\nbaris\",two lines\nBad.Key,Ya,Yes\n",
