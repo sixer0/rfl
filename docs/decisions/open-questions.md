@@ -40,4 +40,9 @@ for STANDARD; the design document differs. Details are with Budi, not in this pu
 named as the source (DN-011)? Needed before APP-036; until then APP-016 continues unchanged.
 7 | 2026-11-30 | answer by Budi, option picker, recorded by C-BUD: the revision is Game Plan v1.2, export still to come.
 APP-036 and ART-012 start only when Budi holds the exported file.
+
+8 | 2026-11-30 | RAF + AI-RAF | card C-0005 | Free jump: the card carries jump as ported behaviour, but the manual's
+guardrail says "No free jumping" and "No jump state" (3.15, Table 3.10, p. 53). C-0005 carries it as built and lists it;
+should the training slice keep the free jump, or does APP-036 remove it?
+
 ```

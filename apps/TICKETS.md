@@ -169,17 +169,17 @@ Window: this week (by 5 Dec 2026) · Depends: APP-003, APP-031 · Done when: tra
 Assignee: Rafif (RAF)
 Source: PR 7, commit `8beff27`, `Assets/RFL/Sim/`, `Assets/RFL/Data/` (StarterMoves, StarterTypes, StarterTypeDef, WeightClass), `FightRulesTests.cs`, `SimulationTests.cs`
 
-- [ ] DN-003 approved by Budi and Rafif: tuning values stay in C# until APP-005, each one listed in docs/state/backlog.md (7.5); no new tuning literal
-- [ ] One 16-bit input frame per player per tick (from APP-006, DN-004)
-- [ ] 7.1: simultaneous jabs both deal their damage; regression test
-- [ ] 7.3: a dash asked for on the time-out tick does not repeat in RoundOver; regression test
-- [ ] POWER and SPEED rows, MatchMode and CpuLevel carried as inert data only: nothing outside the tests selects them (DN-006)
-- [ ] 7.4: stun-frame convention decided and documented; advantage test per starter move; the rope-stun assertion in FightRulesTests may change with it, with the reason in the PR
-- [ ] 7.6: seeded random inside MatchState, seeded in NewMatch and hashed
-- [ ] 7.9: no mutable static arrays in the carried code
-- [ ] Determinism test uses the full input set over one full round, with a golden hash (7.7)
-- [ ] Jump, crouch, walk, dash and wake-up listed in the card as carried behaviour
-- [ ] List of what is absent: parry, sidestep, chord, throw, submission, per-part pools, groggy immunity (7.2)
+- [x] DN-003 approved by Budi and Rafif: tuning values stay in C# until APP-005, each one listed in docs/state/backlog.md (7.5); no new tuning literal
+- [x] One 16-bit input frame per player per tick (from APP-006, DN-004)
+- [x] 7.1: simultaneous jabs both deal their damage; regression test
+- [x] 7.3: a dash asked for on the time-out tick does not repeat in RoundOver; regression test
+- [x] POWER and SPEED rows, MatchMode and CpuLevel carried as inert data only: nothing outside the tests selects them (DN-006)
+- [x] 7.4: stun-frame convention decided and documented; advantage test per starter move; the rope-stun assertion in FightRulesTests may change with it, with the reason in the PR
+- [x] 7.6: seeded random inside MatchState, seeded in NewMatch and hashed
+- [x] 7.9: no mutable static arrays in the carried code
+- [x] Determinism test uses the full input set over one full round, with a golden hash (7.7)
+- [x] Jump, crouch, walk, dash and wake-up listed in the card as carried behaviour
+- [x] List of what is absent: parry, sidestep, chord, throw, submission, per-part pools, groggy immunity (7.2)
 
 ## APP-017 · String-table importer and localization runtime
 Window: this week (by 5 Dec 2026) · Depends: APP-001 · Done when: importer rejects every bad fixture; language switches at runtime; 0 missing keys in ID and EN
