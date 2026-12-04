@@ -10,8 +10,11 @@ namespace RFL.Game.Input
 {
     /// <summary>
     /// Turns one device into one <see cref="InputFrame"/> per simulation tick. Presses and direction taps are
-    /// latched every rendered frame, so a tap shorter than a tick is never lost. When the game loses focus, or
-    /// the device is removed, disconnected, reset or disabled, the latch is cleared and nothing stays held. Layout (Xbox names): X left punch, Y right punch, A left kick, B right kick; keyboard U, I, J, K
+    /// latched every rendered frame, so a tap shorter than a tick is never lost. The latch is emptied when the
+    /// game loses focus and when the device is removed, disconnected, reset or disabled. Held buttons are read
+    /// from the device, so they let go when the Input System resets or syncs it; with runInBackground off, it
+    /// does that when focus returns. A removed or disabled device gives empty frames.
+    /// Layout (Xbox names): X left punch, Y right punch, A left kick, B right kick; keyboard U, I, J, K
     /// and WASD or arrows. The controls of the design document replace it with APP-036.
     /// </summary>
     public sealed class FightInput : IDisposable
