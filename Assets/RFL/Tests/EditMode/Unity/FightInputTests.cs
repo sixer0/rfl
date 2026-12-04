@@ -231,9 +231,18 @@ namespace RFL.Tests
             Frame(input);
             Release(keys.uKey, queueEventOnly: true);
             InputSystem.Update(); // released while the game is in the background; no frame runs
-            typeof(FightInput)
-                .GetMethod("OnFocusChanged", BindingFlags.NonPublic | BindingFlags.Instance)!
-                .Invoke(input, new object[] { false });
+            var onFocusChanged = typeof(FightInput).GetMethod(
+                "OnFocusChanged",
+                BindingFlags.NonPublic | BindingFlags.Instance,
+                null,
+                new[] { typeof(bool) },
+                null
+            );
+            Assert.IsNotNull(
+                onFocusChanged,
+                "FightInput has no private OnFocusChanged(bool); if the focus handler was renamed, rename it here too"
+            );
+            onFocusChanged!.Invoke(input, new object[] { false });
             Assert.AreEqual(0, input.Sample().Buttons);
         }
 
