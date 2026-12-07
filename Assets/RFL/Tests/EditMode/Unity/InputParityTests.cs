@@ -12,7 +12,8 @@ namespace RFL.Tests
 {
     /// <summary>
     /// The same scripted presses on a pad and on a keyboard give identical InputFrame sequences, including
-    /// taps shorter than one tick (APP-032). Each step is one rendered frame; some end with a tick.
+    /// taps shorter than one tick, a release and press again inside one tick, the later of two opposite taps,
+    /// and a stick held near its press point (APP-032). Each step is one rendered frame; some end with a tick.
     /// </summary>
     public class InputParityTests : InputTestFixture
     {
@@ -31,11 +32,16 @@ namespace RFL.Tests
                 Dirs;
             public readonly bool Tick;
 
-            public Step(byte buttons, byte dirs, bool tick)
+            // On the stick, the direction is held at 0.48 instead of 1: below the press point, above the
+            // release point (FightInputTests.StickNearThePressPointDoesNotTapAgain). Keys and d-pad hold it.
+            public readonly bool Near;
+
+            public Step(byte buttons, byte dirs, bool tick, bool near = false)
             {
                 Buttons = buttons;
                 Dirs = dirs;
                 Tick = tick;
+                Near = near;
             }
         }
 
@@ -55,7 +61,18 @@ namespace RFL.Tests
             new Step(LK, U, false),
             new Step(LK | RK, U, true),
             new Step(0, D, true),
-            new Step(0, L | R, true), // opposite directions cancel (not possible on a stick)
+            new Step(0, L | R, true), // opposite directions cancel (keys and d-pad; a stick is centred)
+            new Step(LP, 0, true),
+            new Step(0, 0, false), // released and pressed again inside one tick
+            new Step(LP, 0, true),
+            new Step(LP, 0, true),
+            new Step(0, L, false), // two opposite taps inside one tick: the later wins
+            new Step(0, R, false),
+            new Step(0, 0, true),
+            new Step(0, 0, true),
+            new Step(0, R, true),
+            new Step(0, R, true, near: true), // the stick stays held near its press point
+            new Step(0, R, true),
             new Step(0, 0, true),
         };
 
@@ -69,6 +86,14 @@ namespace RFL.Tests
             new InputFrame(LK | RK, U),
             new InputFrame(0, D),
             new InputFrame(0, 0),
+            new InputFrame(LP, 0),
+            new InputFrame(0, 0), // one empty tick between the two presses
+            new InputFrame(LP, 0),
+            new InputFrame(0, R),
+            new InputFrame(0, 0),
+            new InputFrame(0, R),
+            new InputFrame(0, R),
+            new InputFrame(0, R),
             new InputFrame(0, 0),
         };
 
@@ -111,10 +136,11 @@ namespace RFL.Tests
                 Add((s.Dirs & D) != 0, GamepadButton.DpadDown);
             }
             var state = new GamepadState(buttons.ToArray());
+            float tilt = s.Near ? 0.48f : 1f;
             if (stick)
                 state.leftStick = new Vector2(
-                    ((s.Dirs & R) != 0 ? 1f : 0f) - ((s.Dirs & L) != 0 ? 1f : 0f),
-                    ((s.Dirs & U) != 0 ? 1f : 0f) - ((s.Dirs & D) != 0 ? 1f : 0f)
+                    ((s.Dirs & R) != 0 ? tilt : 0f) - ((s.Dirs & L) != 0 ? tilt : 0f),
+                    ((s.Dirs & U) != 0 ? tilt : 0f) - ((s.Dirs & D) != 0 ? tilt : 0f)
                 );
             return state;
         }
