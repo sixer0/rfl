@@ -92,7 +92,9 @@ Check: tools/run-tests.sh -> EditMode 214 passed, determinism hash equal on both
 Art, design and audio files travel through Git LFS (ART-013); `.gitattributes` names them.
 Everything under `asset_src/design/`, `asset_src/art/` and `asset_src/audio/` is stored in LFS,
 whatever its type. Everything under `Assets/RFL/Art/` is stored in LFS too, except Unity's own
-text files (`.meta`, `.prefab`, `.mat`, `.asset`, `.unity`), which stay readable in a pull request.
+text files (`.meta`, `.prefab`, `.mat`, `.asset`, `.unity`, `.anim`, `.controller`,
+`.overrideController`, `.physicMaterial`, `.mixer`, in any letter case), which stay readable in a
+pull request.
 
 - Install Git LFS once per machine, before the first clone or commit that holds an asset:
 

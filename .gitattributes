@@ -21,12 +21,17 @@ asset_src/art/**    filter=lfs diff=lfs merge=lfs -text
 asset_src/audio/**  filter=lfs diff=lfs merge=lfs -text
 # Git LFS (ART-013): everything under Assets/RFL/Art, whatever its type or letter case
 Assets/RFL/Art/** filter=lfs diff=lfs merge=lfs -text
-# ...except Unity's own text files, which stay readable in a pull request. "!" puts an attribute
-# back to git's default (text diff, text merge); "-" would turn diff and merge off.
-Assets/RFL/Art/**/*.meta   !filter !diff !merge text eol=lf
-Assets/RFL/Art/**/*.prefab !filter !diff text merge=unityyamlmerge eol=lf
-Assets/RFL/Art/**/*.mat    !filter !diff text merge=unityyamlmerge eol=lf
-Assets/RFL/Art/**/*.asset  !filter !diff text merge=unityyamlmerge eol=lf
-Assets/RFL/Art/**/*.unity  !filter !diff text merge=unityyamlmerge eol=lf
+# ...except Unity's own text files, which stay readable in a pull request, in any letter case.
+# "!" puts an attribute back to git's default (text diff, text merge); "-" would turn diff and merge off.
+Assets/RFL/Art/**/*.[mM][eE][tT][aA] !filter !diff !merge text eol=lf
+Assets/RFL/Art/**/*.[pP][rR][eE][fF][aA][bB] !filter !diff text merge=unityyamlmerge eol=lf
+Assets/RFL/Art/**/*.[mM][aA][tT] !filter !diff text merge=unityyamlmerge eol=lf
+Assets/RFL/Art/**/*.[aA][sS][sS][eE][tT] !filter !diff text merge=unityyamlmerge eol=lf
+Assets/RFL/Art/**/*.[uU][nN][iI][tT][yY] !filter !diff text merge=unityyamlmerge eol=lf
+Assets/RFL/Art/**/*.[aA][nN][iI][mM] !filter !diff text merge=unityyamlmerge eol=lf
+Assets/RFL/Art/**/*.[cC][oO][nN][tT][rR][oO][lL][lL][eE][rR] !filter !diff text merge=unityyamlmerge eol=lf
+Assets/RFL/Art/**/*.[oO][vV][eE][rR][rR][iI][dD][eE][cC][oO][nN][tT][rR][oO][lL][lL][eE][rR] !filter !diff text merge=unityyamlmerge eol=lf
+Assets/RFL/Art/**/*.[pP][hH][yY][sS][iI][cC][mM][aA][tT][eE][rR][iI][aA][lL] !filter !diff text merge=unityyamlmerge eol=lf
+Assets/RFL/Art/**/*.[mM][iI][xX][eE][rR] !filter !diff text merge=unityyamlmerge eol=lf
 # The provenance ledger stays reviewable text, whatever folder or letter case holds it
 asset_src/**/PROVENANCE.md !filter !diff !merge text eol=lf
