@@ -13,7 +13,8 @@ namespace RFL.Game.Input
     /// latched every rendered frame, so a tap shorter than a tick is never lost. The latch is emptied when the
     /// game loses focus and when the device is removed, disconnected, reset or disabled. Held buttons are read
     /// from the device, so they let go when the Input System resets or syncs it; with runInBackground off, it
-    /// does that when focus returns. A removed or disabled device gives empty frames. A stick direction is let go
+    /// does that when focus returns; a button still held then is the same press, not a new one. A removed or
+    /// disabled device gives empty frames. A stick direction is let go
     /// only below its release point (InputSettings.buttonReleaseThreshold of the press point), so a stick held
     /// near the press point does not tap again and again.
     /// Layout (Xbox names): X left punch, Y right punch, A left kick, B right kick; keyboard U, I, J, K
@@ -123,7 +124,7 @@ namespace RFL.Game.Input
             Latch();
             if (!Live)
             {
-                _lastButtons = _lastDirs = 0;
+                _lastButtons = _lastDirs = _stickHeld = 0;
                 return default;
             }
             byte heldButtons = Read(_layout!.Buttons, Edge.Held);
@@ -161,15 +162,18 @@ namespace RFL.Game.Input
             Clear();
         }
 
+        /// <summary>
+        /// Forgets latched presses and a press held back a tick. What is held is left to the device, so a
+        /// button or stick held through this stays the same press and does not reach the sim as a new one.
+        /// </summary>
         void Clear()
         {
             _latchedButtons = 0;
             _latchedDirs = 0;
             _carryButtons = 0;
             _carryDirs = 0;
-            _upButtons = 0xFF;
-            _upDirs = 0xFF;
-            _stickHeld = 0;
+            _upButtons = 0;
+            _upDirs = 0;
         }
 
         // runInBackground is off: the player stops on focus loss and the Input System only syncs the device

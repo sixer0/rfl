@@ -301,8 +301,6 @@ namespace RFL.Tests
         [Test]
         public void FocusLossEmptiesTheLatch()
         {
-            // The Input System gives no focus callback; FightInput listens to Application.focusChanged,
-            // which a test cannot raise, so the handler is called directly.
             var keys = InputSystem.AddDevice<Keyboard>();
             using var input = new FightInput(keys);
 
@@ -310,6 +308,57 @@ namespace RFL.Tests
             Frame(input);
             Release(keys.uKey, queueEventOnly: true);
             InputSystem.Update(); // released while the game is in the background; no frame runs
+            LoseFocus(input);
+            Assert.AreEqual(0, input.Sample().Buttons);
+        }
+
+        [Test]
+        public void HeldThroughAFocusLossIsNotPressedAgain()
+        {
+            // The device keeps its state through the focus loss (a sync on refocus, or a pad that keeps
+            // sending); the sim must see one long press, not a release and a new press.
+            var keys = InputSystem.AddDevice<Keyboard>();
+            using var input = new FightInput(keys);
+            var held = new InputFrame(InputFrame.LeftPunch, InputFrame.Right);
+
+            Press(keys.uKey, queueEventOnly: true);
+            Press(keys.dKey, queueEventOnly: true);
+            Frame(input);
+            Assert.AreEqual(held, input.Sample(), "held before the focus loss");
+            LoseFocus(input);
+            for (int i = 0; i < 2; i++)
+            {
+                Frame(input);
+                Assert.AreEqual(held, input.Sample(), $"still held, tick {i} after");
+            }
+        }
+
+        [Test]
+        public void StickHeldThroughAFocusLossKeepsItsReleasePoint()
+        {
+            var pad = InputSystem.AddDevice<Gamepad>();
+            using var input = new FightInput(pad);
+
+            Set(pad.leftStick, new UnityEngine.Vector2(0.8f, 0f), queueEventOnly: true);
+            Frame(input);
+            Assert.AreEqual(InputFrame.Right, input.Sample().Dirs, "held before the focus loss");
+            LoseFocus(input);
+            // Below the press point, above the release point (StickNearThePressPointDoesNotTapAgain).
+            Set(pad.leftStick, new UnityEngine.Vector2(0.48f, 0f), queueEventOnly: true);
+            Frame(input);
+            Assert.AreEqual(
+                InputFrame.Right,
+                input.Sample().Dirs,
+                "near the press point, still held"
+            );
+        }
+
+        /// <summary>
+        /// The Input System gives no focus callback and a test cannot raise Application.focusChanged,
+        /// so the handler FightInput subscribes is called directly.
+        /// </summary>
+        static void LoseFocus(FightInput input)
+        {
             var onFocusChanged = typeof(FightInput).GetMethod(
                 "OnFocusChanged",
                 BindingFlags.NonPublic | BindingFlags.Instance,
@@ -322,7 +371,6 @@ namespace RFL.Tests
                 "FightInput has no private OnFocusChanged(bool); if the focus handler was renamed, rename it here too"
             );
             onFocusChanged!.Invoke(input, new object[] { false });
-            Assert.AreEqual(0, input.Sample().Buttons);
         }
 
         [Test]
