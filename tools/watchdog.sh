@@ -97,6 +97,8 @@ for entry in listing.split(b"\0"):
         meta, path = entry.split(b"\t", 1)
         blobs[(path, meta.split()[1])] = ""
 base = subprocess.run(["git", "rev-parse", "--verify", "-q", "origin/main"], capture_output=True)
+# A shallow clone lacks the older commits of the branch, so they could not be scanned.
+shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], capture_output=True).stdout.strip() == b"true"
 commits = []
 if base.returncode == 0:
     commits = subprocess.run(["git", "rev-list", base.stdout.strip() + b"..HEAD"],
@@ -114,21 +116,22 @@ attrs = subprocess.run(["git", "check-attr", "-z", "--stdin", "filter"], input=b
                        capture_output=True, check=True).stdout.split(b"\0")
 lfs = {attrs[i] for i in range(0, len(attrs) - 2, 3) if attrs[i + 2] == b"lfs"}
 cat = subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
-not_pointer, too_big, binary, malformed = [], [], [], []
+not_pointer, too_big, binary, malformed, missing = [], [], [], [], []
 for (path, sha), commit in blobs.items():
     cat.stdin.write(sha + b"\n")
     cat.stdin.flush()
     header = cat.stdout.readline().split()
-    if header[1] == b"missing":
+    # Escape control characters: a crafted name must not write its own line into the CI log.
+    name = "".join(ch if ch.isprintable() else f"\\x{ord(ch):02x}" for ch in path.decode("utf-8", "replace"))
+    name += f" (commit {commit}, removed later)" if commit else ""
+    if header[1] == b"missing":  # a shallow or partial clone: the file cannot be checked, so fail
+        missing.append(name)
         continue
     kind, size = header[1], int(header[2])
     body = cat.stdout.read(size)
     cat.stdout.read(1)
     if kind != b"blob":
         continue
-    # Escape control characters: a crafted name must not write its own line into the CI log.
-    name = "".join(ch if ch.isprintable() else f"\\x{ord(ch):02x}" for ch in path.decode("utf-8", "replace"))
-    name += f" (commit {commit}, removed later)" if commit else ""
     if body.startswith(POINTER) and size < 1024:
         sizes = [l[5:] for l in body.split(b"\n") if l.startswith(b"size ")]
         if len(sizes) != 1 or not sizes[0].isdigit():
@@ -151,9 +154,13 @@ for name in binary:
     print("  binary outside LFS: " + name)
 for name in too_big:
     print("  over 100 MB: " + name)
+for name in missing:
+    print("  not in this clone, so not checked: " + name)
 if base.returncode != 0:
     print("  origin/main not found: run git fetch origin")
-print("history=" + ("ok" if base.returncode == 0 else "bad") + f" commits={len(commits)}")
+if shallow:
+    print("  shallow clone, older commits not scanned: run git fetch --unshallow origin")
+print("history=" + ("ok" if base.returncode == 0 and not missing and not shallow else "bad") + f" commits={len(commits)}")
 print("pointers=" + ("bad" if not_pointer or malformed else "ok") + " binary=" + ("bad" if binary else "ok")
       + " size=" + ("bad" if too_big else "ok"))
 PY
