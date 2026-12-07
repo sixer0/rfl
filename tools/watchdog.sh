@@ -109,18 +109,24 @@ for entry in listing.split(b"\0"):
 base = subprocess.run(["git", "rev-parse", "--verify", "-q", "origin/main"], capture_output=True)
 # A shallow clone lacks the older commits of the branch, so they could not be scanned.
 shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], capture_output=True).stdout.strip() == b"true"
-commits = []
+commits = set()
 if base.returncode == 0:
-    commits = subprocess.run(["git", "rev-list", base.stdout.strip() + b"..HEAD"],
-                             capture_output=True, check=True).stdout.split()
-for commit in commits:
-    # -m: a merge is compared with each parent, so a file added only in its resolution is seen.
-    diff = subprocess.run(["git", "diff-tree", "-m", "-r", "-z", "--root", "--no-renames", "--no-commit-id", commit],
-                          capture_output=True, check=True).stdout.split(b"\0")
-    for i in range(0, len(diff) - 1, 2):
-        meta, path = diff[i].split(), diff[i + 1]
-        if meta[4] != b"D" and meta[1] != b"160000":
-            blobs.setdefault((path, meta[3]), commit[:7].decode())
+    # One call for the whole branch. -m: a merge is compared with each parent, so a file added only
+    # in its resolution is seen. Each commit starts with \x01 and its hash, then its raw diff lines.
+    log = subprocess.run(["git", "log", "-m", "--raw", "-z", "--no-renames", "--no-abbrev", "--format=%x01%H",
+                          base.stdout.strip() + b"..HEAD"], capture_output=True, check=True).stdout.split(b"\0")
+    commit, i = "", 0
+    while i < len(log):
+        field = log[i].lstrip(b"\n")
+        if field.startswith(b"\x01"):
+            commit = field[1:8].decode()
+            commits.add(commit)
+        elif field.startswith(b":"):
+            meta, path = field.split(), log[i + 1]
+            i += 1
+            if meta[4] != b"D" and meta[1] != b"160000":
+                blobs.setdefault((path, meta[3]), commit)
+        i += 1
 paths = {path for path, _ in blobs}
 attrs = subprocess.run(["git", "check-attr", "-z", "--stdin", "filter"], input=b"\0".join(paths) + b"\0",
                        capture_output=True, check=True).stdout.split(b"\0")
