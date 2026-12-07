@@ -130,9 +130,12 @@ namespace RFL.Game.Input
             byte heldButtons = Read(_layout!.Buttons, Edge.Held);
             byte buttons = (byte)(heldButtons | _latchedButtons | _carryButtons);
             byte held = HeldDirs();
-            // A tap counts unless the opposite direction is held now; held wins.
+            // A tap counts unless the opposite direction is held now; held wins. A held-back press and a tap
+            // of the opposite direction in the same tick cancel out and neither reaches the sim (of two taps,
+            // the later wins; the held-back press is not a tap of this tick).
             byte dirs = Cancel((byte)(held | ((_latchedDirs | _carryDirs) & ~Opposite(held))));
             // Pressed again since the last tick reported it: report 0 now and the press on the next tick.
+            // A third press before that tick merges into the held-back one, so the sim sees two presses.
             byte againButtons = (byte)(_lastButtons & _upButtons & buttons);
             byte againDirs = (byte)(_lastDirs & _upDirs & dirs);
             buttons &= (byte)~againButtons;
