@@ -87,9 +87,19 @@ lfs_out=$(python3 - <<'PY'
 import subprocess
 LIMIT = 100_000_000
 POINTER = b"version https://git-lfs.github.com/spec/v1\n"
-# Binary files kept as plain git files: the manual, and Budi's timetable pushed directly under
-# DN-015. Budi decides whether they move to LFS (PR 29).
-PLAIN_BINARY = {b"RFL Production Manual 002-GSP-KT-XI-2026 RevA.pdf", b"docs/timeline/rfl-timetable.xlsx"}
+# Binary files kept as plain git files (Budi, PR 29, 7 Dec): the manual, and any timetable
+# workbook directly under docs/timeline/ (DN-015 lets Budi push there and rename it) that really
+# is an xlsx, which is a zip file.
+PLAIN_BINARY = {b"RFL Production Manual 002-GSP-KT-XI-2026 RevA.pdf"}
+
+
+def plain_binary(path, body):
+    if path in PLAIN_BINARY:
+        return True
+    folder, _, file = path.rpartition(b"/")
+    return folder == b"docs/timeline" and file.lower().endswith(b".xlsx") and body.startswith(b"PK\x03\x04")
+
+
 listing = subprocess.run(["git", "ls-files", "-s", "-z"], capture_output=True, check=True).stdout
 blobs = {}  # (path, sha) -> "" when in the tree now, else the commit that added it
 for entry in listing.split(b"\0"):
@@ -140,7 +150,7 @@ for (path, sha), commit in blobs.items():
         size = int(sizes[0])
     elif path in lfs:
         not_pointer.append(name)
-    elif b"\0" in body[:8000] and path not in PLAIN_BINARY:  # git's own test for binary
+    elif b"\0" in body[:8000] and not plain_binary(path, body):  # git's own test for binary
         binary.append(name)
     if size > LIMIT:
         too_big.append(f"{name} ({size:,} bytes)")

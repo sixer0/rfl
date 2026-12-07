@@ -108,9 +108,10 @@ git lfs install             # once per user account; adds the LFS hooks
   lists it, and `git show :<path> | head -1` prints `version https://git-lfs.github.com/spec/v1`.
 - No file over 100 MB, in LFS or not; a card may set a lower limit.
 - `tools/watchdog.sh` fails when a file the rules cover is committed without LFS, when any
-  other binary file is committed outside LFS, or when a file is over 100 MB. Two plain binaries
-  are allowed, the manual PDF at the root and Budi's timetable workbook (DN-015); Budi decides
-  whether they move to LFS. A commit made on a machine without Git LFS is the usual cause:
+  other binary file is committed outside LFS, or when a file is over 100 MB. Plain binaries
+  are allowed only for the manual PDF at the root and Budi's timetable workbooks directly under
+  `docs/timeline/` (DN-015), which must be real `.xlsx` files; Budi decided on 7 Dec that they stay
+  outside LFS. A commit made on a machine without Git LFS is the usual cause:
   install it, then `git rm --cached <path>` and `git add <path>` again.
 - The watchdog reads every commit of the branch since `origin/main`, not only the final tree:
   a pushed file stays public after a later commit removes it. A file caught there is reported
