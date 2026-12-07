@@ -34,11 +34,15 @@ Sample numbers illustrate the format and match manual Rev A values where stated.
 │  ├─ Data/                        read-only tables (RFL.Data)
 │  ├─ Game/                        presentation glue (RFL.Game)
 │  ├─ Editor/                      importer and tooling (RFL.Editor)
+│  ├─ Art/                         models, textures, materials, prefabs (binaries in Git LFS)
 │  └─ Tests/                       EditMode/ and PlayMode/ suites (RFL.Tests.*)
 ├─ asset_src/
 │  ├─ data/                        tuning.json, moves.csv
-│  ├─ ledger.csv                   asset census with AST ids
-│  └─ Art/Generated/PROVENANCE.md  generated-asset ledger
+│  ├─ design/                      Canva and document exports (Git LFS)
+│  ├─ art/                         .blend, own textures, references (Git LFS)
+│  │  └─ Generated/PROVENANCE.md   generated-asset ledger (text)
+│  ├─ audio/                       sound and music sources (Git LFS)
+│  └─ ledger.csv                   asset census with AST ids
 ├─ .github/workflows/ci.yml        pipeline watchdog on every push and PR
 └─ tools/                          watchdog.sh checks; run-tests.sh test entry; timeline_csv.py
 ```
@@ -136,7 +140,7 @@ Approver: Budi, commit `gate: G1 approved` · Director co-sign: Rafif
 Next: G2 at D12 — vertical slice; blind hit-stop A/B lands here.
 ```
 
-## Provenance row — `asset_src/Art/Generated/PROVENANCE.md`
+## Provenance row — `asset_src/art/Generated/PROVENANCE.md`
 
 ```markdown
 | File | Tool | Prompt or reference | Licence | Rights holder | Used in |

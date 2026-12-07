@@ -62,7 +62,7 @@ Assignee:
 Window: ongoing from day 2 · Depends: — · Done when: every generated or bought asset has one row
 Assignee:
 
-- [ ] asset_src/Art/Generated/PROVENANCE.md created
+- [ ] asset_src/art/Generated/PROVENANCE.md created
 - [ ] Row per file: tool, prompt or reference, licence, rights holder
 - [ ] Licence filled for every shipped item
 

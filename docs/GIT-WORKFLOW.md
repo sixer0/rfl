@@ -87,6 +87,45 @@ frame-data panel refreshed from the same import pass.
 Check: tools/run-tests.sh -> EditMode 214 passed, determinism hash equal on both runners.
 ```
 
+## Large files (Git LFS)
+
+Art, design and audio files travel through Git LFS (ART-013); `.gitattributes` names them.
+Everything under `asset_src/design/`, `asset_src/art/` and `asset_src/audio/` is stored in LFS,
+except text files (`.md`, `.txt`, `.py`, `.csv`, in any letter case), so build scripts, READMEs,
+licences and the PROVENANCE ledger stay readable in a pull request. Everything under `Assets/RFL/Art/` is stored in LFS too, except Unity's own
+text files (`.meta`, `.prefab`, `.mat`, `.asset`, `.unity`, `.anim`, `.controller`,
+`.overrideController`, `.physicMaterial`, `.mixer`, in any letter case), which stay readable in a
+pull request.
+
+- Install Git LFS once per machine, before the first clone or commit that holds an asset:
+
+```bash
+brew install git-lfs        # macOS; Git for Windows ships it
+git lfs install             # once per user account; adds the LFS hooks
+```
+
+- Before committing an asset, check that git stores it as a pointer: `git lfs ls-files`
+  lists it, and `git show :<path> | head -1` prints `version https://git-lfs.github.com/spec/v1`.
+- No file over 100 MB, in LFS or not; a card may set a lower limit.
+- `tools/watchdog.sh` fails when a file the rules cover is committed without LFS, when any
+  other binary file is committed outside LFS, or when a file is over 100 MB. Plain binaries
+  are allowed only for the manual PDF at the root and Budi's timetable workbooks directly under
+  `docs/timeline/` (DN-015), which must be real `.xlsx` files; Budi decided on 7 Dec that they stay
+  outside LFS. A commit made on a machine without Git LFS is the usual cause:
+  install it, then `git rm --cached <path>` and `git add <path>` again.
+- The watchdog reads every commit of the branch since `origin/main`, not only the final tree:
+  a pushed file stays public after a later commit removes it. A file caught there is reported
+  with its commit. Not pushed yet: reset the branch to `origin/main` and commit again without
+  the file. Already pushed: the file is public, so tell Budi at once. Run `git fetch origin`
+  before the watchdog. It fails in a shallow or partial clone, which lacks commits or files it
+  must read.
+- What the watchdog does not catch, so the reviewer still looks:
+  - an LFS pointer whose file was never uploaded to LFS;
+  - a binary file with no zero byte in its first 8000 bytes (git's own binary test);
+  - a direct push to `main`, where only the final tree is checked, not each commit.
+- LFS storage and bandwidth count against the repository owner's GitHub quota; Budi checks
+  it before large uploads.
+
 ## Pushing
 
 - Push your branch to `origin` at each natural break; the night queue only reviews
@@ -111,8 +150,10 @@ Check: tools/run-tests.sh -> EditMode 214 passed, determinism hash equal on both
   review (rule 9).
 - CI green is a merge requirement (rule 11). The pipeline watchdog runs on every push
   and pull request through `.github/workflows/ci.yml`: relative links resolve, ticket
-  files keep the standard shape, the mission pointer is set, and the latest G-SEC verdict
-  is PASS or an accepted CAUTION. Run it locally before pushing: `bash tools/watchdog.sh`.
+  files keep the standard shape, the mission pointer is set, the latest G-SEC verdict
+  is PASS or an accepted CAUTION, files the LFS rules cover are LFS pointers, no other
+  binary is committed outside LFS, and no file is over 100 MB. Run it locally before
+  pushing: `bash tools/watchdog.sh`.
   `core-tests` runs the engine-free suite on Linux, Mac and Windows; Unity suites follow with APP-002.
 - Merge requires a clean review: zero HIGH and zero CRITICAL findings across code review
   (structure, duplication, dependency impact) and security review (secrets, injection,
