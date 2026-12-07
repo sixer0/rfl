@@ -33,5 +33,9 @@ Assets/RFL/Art/**/*.[cC][oO][nN][tT][rR][oO][lL][lL][eE][rR] !filter !diff text 
 Assets/RFL/Art/**/*.[oO][vV][eE][rR][rR][iI][dD][eE][cC][oO][nN][tT][rR][oO][lL][lL][eE][rR] !filter !diff text merge=unityyamlmerge eol=lf
 Assets/RFL/Art/**/*.[pP][hH][yY][sS][iI][cC][mM][aA][tT][eE][rR][iI][aA][lL] !filter !diff text merge=unityyamlmerge eol=lf
 Assets/RFL/Art/**/*.[mM][iI][xX][eE][rR] !filter !diff text merge=unityyamlmerge eol=lf
-# The provenance ledger stays reviewable text, whatever folder or letter case holds it
-asset_src/**/PROVENANCE.md !filter !diff !merge text eol=lf
+# Text files under asset_src (build scripts, READMEs, licences, the PROVENANCE ledger) stay text,
+# in any letter case, so a pull request shows their lines.
+asset_src/**/*.[mM][dD] !filter !diff !merge text eol=lf
+asset_src/**/*.[tT][xX][tT] !filter !diff !merge text eol=lf
+asset_src/**/*.[pP][yY] !filter !diff !merge text eol=lf
+asset_src/**/*.[cC][sS][vV] !filter !diff !merge text eol=lf
