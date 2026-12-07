@@ -265,7 +265,7 @@ Window: this week (by 5 Dec 2026) · Depends: APP-036 · Done when: scripted pad
 Assignee: Rafif (RAF)
 Source: PR 8, commit `02e5c9c`, `FightInput.cs`, `DeviceKind.cs`; new tests
 
-- [ ] One InputFrame sampled per tick, right before the sim step (from APP-006)
+- [x] One InputFrame sampled per tick, right before the sim step (from APP-006)
 - [ ] Pad and keyboard: controls as in the design document (APP-036)
 - [x] Presses latched every rendered frame, so a tap shorter than a tick is kept; nothing stays held after disconnect or focus loss
 - [x] No test-only injection path in player builds
@@ -284,6 +284,7 @@ Source: new `Assets/RFL/Game/Training/` and Training scene; reference only: PR 8
 - [ ] A knock-out resets by itself; the scene never stops in RoundOver or CornerBreak
 - [ ] Pause: resume, reset, back to menu
 - [ ] PlayMode test: scripted walk and jab counted in ticks; same inputs give the same state hash
+- [ ] The PlayMode test shows FightInput.Sample() runs once per tick, right before Simulation.Tick (APP-032 box 1)
 - [ ] Screen text through the string tables; capture of the whole path in the PR
 
 ## APP-034 · Main menu and Training select
