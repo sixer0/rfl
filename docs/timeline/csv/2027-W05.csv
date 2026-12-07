@@ -13,7 +13,7 @@ Catatan kalender,,,,,,,,Item total,6
 No,ID,Pekerjaan,Area,Pemilik,Ukuran,Poin,Bergantung pada,Selesai bila,Status,Bukti / catatan
 1,REV,Review dan merge PR minggu ini,DOC,BUD,M,2,-,Antrean review kosong tiap Jumat,Rencana
 2,G5,Gate G5 release candidate,REL,RAF+BUD,S,1,APP-015,Build bisa dirilis apa adanya,Rencana
-3,DOC-005,Paket bukti gate,DOC,BUD,M,2,-,docs/reports/gate-Gn.md,Rencana
+3,DOC-005,Paket bukti gate,DOC,BUD,M,2,DOC-003,docs/reports/gate-Gn.md,Rencana
 4,BUILD-F,Build final ke Valve,REL,RAF,S,1,G5,Disetujui Valve,Rencana
 5,BUFFER,Cadangan perbaikan dari review Valve,APP,RAF,M,2,BUILD-F,Temuan Valve tertutup,Rencana,Minggu cadangan
 6,LAUNCH,Checklist rilis dan materi pengumuman,REL,BUD,M,2,-,Checklist lengkap,Rencana

@@ -18,7 +18,7 @@ Keputusan Budi yang dibutuhkan
 ID,Keputusan,Paling lambat,Kenapa,Status,Catatan
 K1,Setujui rencana ini dan target rilis 9 Feb 2027 (DOC-011),2026-W50,Semua minggu setelah W50 bergantung padanya,Terbuka
 K2,"Pemegang akun Steam, legal dan pembayaran; mulai onboarding",2026-W50,Dokumen Steam butuh 15-30 hari,Terbuka
-K3,"PR #29: kuota LFS, ejaan folder Art/art, file teks di asset_src",2026-W50,Asset tidak bisa masuk sebelum LFS di main,Terbuka,Dari review 4 Des
+K3,"PR #29: kuota LFS, ejaan folder Art/art, file teks di asset_src",2026-W50,Asset tidak bisa masuk sebelum LFS di main,Terbuka,7 Des: ejaan art dan file teks diputuskan; kuota belum dicek
 K4,PR #26: baris Versus/CPU di string table tetap atau dihapus,2026-W50,Teks tidak boleh menjanjikan fitur yang tidak ada,Terbuka,Dari review 4 Des
 K5,"Tiket held: Versus PvP, Versus CPU, script build, settings (DOC-014)",2026-W51,Menentukan isi F4,Terbuka
 K6,"Cut list yang disetujui di muka (tutorial 4 langkah, satu livery, dll.)",2026-W51,Jalan keluar bila velocity rendah,Terbuka

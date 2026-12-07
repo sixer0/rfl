@@ -23,13 +23,13 @@ No,ID,Pekerjaan,Area,Pemilik,Ukuran,Poin,Bergantung pada,Selesai bila,Status,Buk
 10,DOC-016,Edisi manual untuk publikasi,DOC,BUD,M,2,-,Edisi terbit,Belum
 11,APP-001,Boot scene dan project settings,APP,RAF,S,1,APP-035,Boot membuka scene pertama,Selesai,PR #23 merged 4 Des
 12,APP-003,Bukti APP-003 dari main,APP,RAF,S,1,APP-001,Kartu dan tiket ditutup,Selesai,PR #24 merged 4 Des
-13,APP-016,Port simulasi tempur dengan perbaikan trade dan dash,APP,RAF,L,4,APP-003,Regression test lulus,Selesai,PR #27 merged 4 Des; 94 test di main
+13,APP-016,Port simulasi tempur dengan perbaikan trade dan dash,APP,RAF,L,4,"APP-003, APP-031",Regression test lulus,Selesai,PR #27 merged 4 Des; 94 test di main
 14,APP-017,Importer string table dan runtime lokalisasi,APP,RAF,L,4,APP-001,Fixture buruk ditolak; 0 key hilang,Review,"PR #26: perubahan diminta 4 Des (encoding, placeholder, rebase)"
 15,ART-013,Aturan upload asset dan Git LFS,ART,RAF,M,2,-,LFS di main sebelum binary pertama,Review,PR #29: perubahan diminta 4 Des; 3 pertanyaan ke Budi
 16,APP-036,Kontrol dan aturan dari dokumen desain,APP,RAF,M,2,APP-016,Setiap kontrol diuji,Belum,"Q7 terjawab 1 Des; #27 sudah di main, bisa mulai"
 17,APP-032,Slice input pemain (pad dan keyboard),APP,RAF,M,2,APP-036,Pad = keyboard dalam test,Belum
-18,APP-034,Main menu dan pilih Training,APP,RAF,M,2,APP-017,Boot > menu > Training > kembali,Belum,Menunggu #26
-19,APP-033,Karakter utama bisa dikontrol di Training,APP,RAF,L,4,"APP-032, APP-034, ART-014",Dari boot sampai pukul dummy dan kembali,Belum
+18,APP-034,Main menu dan pilih Training,APP,RAF,M,2,"APP-001, APP-017, APP-032",Boot > menu > Training > kembali,Belum,Menunggu #26 dan APP-032
+19,APP-033,Karakter utama bisa dikontrol di Training,APP,RAF,L,4,"APP-032, APP-034, APP-036, ART-014",Dari boot sampai pukul dummy dan kembali,Belum
 20,ART-012,Model karakter utama,ART,RAF,L,4,-,"Prefab bersih, PROVENANCE lengkap",Belum,Pertanyaan v1.2 dijawab 1 Des
 21,ART-014,Badan stand-in untuk slice Training,ART,RAF,M,2,ART-013,Stand-in masuk lewat PR,Belum,Terblokir: LFS belum di main
 22,REV,Review PR Rafif #22-#29,DOC,BUD,M,2,-,Verdict dan perintah merge,Selesai,"4 Des: #22, #23, #24, #27 merged; #26, #29 dikembalikan"

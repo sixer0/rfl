@@ -1,24 +1,25 @@
 Minggu 2027-W02
 Usulan rencana
-Kode minggu,2027-W02,,,,,,,Poin RAF (rencana),18
+Kode minggu,2027-W02,,,,,,,Poin RAF (rencana),17
 Mulai (Senin),2027-01-11,,,,,,,Kapasitas RAF,18
-Selesai (Sabtu),2027-01-16,,,,,,,Beban RAF,1
-Fase,F3 Vertical slice / F4 Konten lengkap,,,,,,,Poin BUD (rencana),5
+Selesai (Sabtu),2027-01-16,,,,,,,Beban RAF,0.9444
+Fase,F3 Vertical slice / F4 Konten lengkap,,,,,,,Poin BUD (rencana),7
 Gate / milestone,G2 Vertical slice (Jumat 15 Jan),,,,,,,Kapasitas BUD,14
-Tujuan minggu,Fokus: Animasi set B bagian 1: bertahan dan reaksi; Versus pemain vs pemain; Aset halaman toko: capsule dan screenshot; Animasi set B bagian 2: tech dan knockdown.,,,,,,,Beban BUD,0.3571
+Tujuan minggu,Fokus: Animasi set B bagian 1: bertahan dan reaksi; Versus pemain vs pemain; Aset halaman toko: capsule dan screenshot; Animasi set B bagian 2: tech dan knockdown.,,,,,,,Beban BUD,0.5
 Faktor RAF / BUD,1,1,,,,,,Item selesai,0
-Catatan kalender,,,,,,,,Item total,11
-,,,,,,,,Poin RAF belum selesai,18
+Catatan kalender,,,,,,,,Item total,12
+,,,,,,,,Poin RAF belum selesai,17
 
 No,ID,Pekerjaan,Area,Pemilik,Ukuran,Poin,Bergantung pada,Selesai bila,Status,Bukti / catatan
 1,REV,Review dan merge PR minggu ini,DOC,BUD,M,2,-,Antrean review kosong tiap Jumat,Rencana
 2,G2,Gate G2 vertical slice,REL,RAF+BUD,S,1,-,Satu match terasa seperti produk,Rencana
 3,ART-005,Animasi set B bagian 1: bertahan dan reaksi,ART,RAF,L,4,ART-004,Klip masuk dan diuji,Rencana
 4,APP-026,Versus pemain vs pemain,APP,RAF,M,2,"APP-021, DOC-014",Dua pad bisa bertanding,Rencana,Tiket held: perlu keputusan
-5,APP-022,Layar hasil dan rematch,APP,RAF,S,1,APP-009,Rematch berjalan,Rencana
+5,APP-022,Layar hasil dan rematch,APP,RAF,S,1,"APP-009, APP-011, APP-020",Rematch berjalan,Rencana
 6,STORE,Aset halaman toko: capsule dan screenshot,REL,RAF,M,2,G2,Ukuran sesuai Steam,Rencana
 7,STORE,Kirim halaman toko ke Valve,REL,BUD,S,1,STEAM,Terkirim,Rencana,Butuh jawaban lisensi generator
 8,STO-TUT,Script tutorial 5 langkah,STO,BUD,S,1,STO-006,Disetujui,Rencana
-9,ART-005,Animasi set B bagian 2: tech dan knockdown,ART,RAF,L,4,ART-005,Klip masuk dan diuji,Rencana
-10,ART-007,VFX,ART,RAF,M,2,ART-003,VFX di build,Rencana
-11,APP-027,Versus CPU dasar (bila disetujui),APP,RAF,M,2,DOC-014,CPU bisa menang dan kalah,Rencana,Perlu keputusan Budi
+9,ART-005,Animasi set B bagian 2: tech dan knockdown,ART,RAF,L,4,"ART-004, ART-005",Klip masuk dan diuji,Rencana
+10,APP-027,Versus CPU dasar (bila disetujui),APP,RAF,M,2,"APP-006, DOC-014",CPU bisa menang dan kalah,Rencana,Perlu keputusan Budi
+11,APP-025,Script build pemain,APP,RAF,S,1,APP-002,Build Mac dan Windows otomatis,Rencana
+12,STO-007,Teks menu ID dan EN,STO,BUD,M,2,STO-001,Semua key terisi,Rencana

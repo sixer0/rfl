@@ -17,7 +17,7 @@ No,ID,Pekerjaan,Area,Pemilik,Ukuran,Poin,Bergantung pada,Selesai bila,Status,Buk
 4,TIM,Definisi tim dua orang dan peran swarm,DOC,BUD,S,1,-,Merged,Selesai,PR #1
 5,AI-PAIR,Rafif boleh pair-program dengan agent AI pilihannya,DOC,BUD,S,1,-,Merged,Selesai,PR #2
 6,INTAKE,Catatan intake Project Fighter dipetakan ke tiket,DOC,RAF,M,2,-,Merged,Selesai,PR #9 (dari #3)
-7,APP-001,Kerangka proyek Unity 6.3 LTS,APP,RAF,M,2,-,Merged,Selesai,PR #10 (dari #5)
+7,APP-001,Kerangka proyek Unity 6.3 LTS,APP,RAF,M,2,APP-035,Merged,Selesai,PR #10 (dari #5)
 8,APP-003,"Fix Q48.16, seeded random, state hasher",APP,RAF,M,2,APP-001,"Merged, 34 test",Selesai,PR #11 (dari #4/#6)
 9,REVIEW,Review dan handoff PR Rafif minggu itu,DOC,BUD,M,2,-,Merged,Selesai,PR #12
 10,PORT-SIM,Draft port simulasi dan data awal,APP,RAF,L,4,-,-,Diganti,"Draft #7, diganti PR #27"

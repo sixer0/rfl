@@ -15,8 +15,8 @@ No,ID,Pekerjaan,Area,Pemilik,Ukuran,Poin,Bergantung pada,Selesai bila,Status,Buk
 2,STEAM,Cek status onboarding Steamworks,REL,BUD,S,1,STEAM,Status tercatat,Rencana
 3,APP-008,Model damage,APP,RAF,M,2,APP-007,Test damage,Rencana
 4,APP-009,Alur ronde dan match,APP,RAF,M,2,APP-008,Match lengkap di test,Rencana
-5,APP-020,Tampilan match grey box,APP,RAF,M,2,APP-009,Match bisa dimainkan,Rencana
+5,APP-020,Tampilan match grey box,APP,RAF,M,2,"APP-006, APP-009, APP-033",Match bisa dimainkan,Rencana
 6,ART-012,"Selesaikan model utama: dua livery, PROVENANCE, PR",ART,RAF,M,2,-,Stand-in diganti model utama,Rencana
 7,STO-006,Spesifikasi mode Training,STO,BUD,S,1,STO-004,Disetujui,Rencana
-8,APP-021,Pilihan corner-break,APP,RAF,M,2,APP-020,Test corner-break,Rencana
-9,ART-002,Badan STANDARD dan skeleton final (rig),ART,RAF,L,4,ART-012,Rig lolos cek Unity,Rencana
+8,APP-021,Pilihan corner-break,APP,RAF,M,2,"APP-009, APP-020",Test corner-break,Rencana
+9,ART-002,Badan STANDARD dan skeleton final (rig),ART,RAF,L,4,"ART-001, ART-012",Rig lolos cek Unity,Rencana

@@ -21,7 +21,7 @@ Test di main,34,94,Core suite; #27 menaikkan dari 34 ke 94. PlayMode: 0 test
 2. Target minggu 49: alur yang harus bisa dimainkan
 Langkah,Tiket,Status 4 Des,Penghambat
 Boot membuka scene pertama,APP-001,Selesai,PR #23 merged 4 Des
-Main menu,APP-034,Belum,"Menunggu string table (#26, perubahan diminta)"
+Main menu,APP-034,Belum,"Menunggu string table (#26, perubahan diminta) dan input APP-032"
 Pilih Training,APP-034,Belum,Sama
 Karakter utama dikontrol pad dan keyboard,"APP-032, APP-033, APP-036",Belum,Port simulasi (#27) sudah di main; aturan kontrol (APP-036) belum mulai
 Memukul dummy,"APP-033, ART-014",Belum,Badan stand-in menunggu aturan LFS (#29)
