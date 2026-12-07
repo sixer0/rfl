@@ -9,7 +9,7 @@ ok() { printf 'ok   %s\n' "$1"; }
 bad() { printf 'FAIL %s\n' "$1"; fail=1; }
 
 # 1. Every relative markdown link resolves from its own directory.
-if python3 - <<'PY'
+if python3 -I - <<'PY' # -I: a stray .py in the repository cannot replace a module
 import re, os, sys
 root = os.getcwd()
 bad = []
@@ -83,7 +83,7 @@ fi
 # is committed outside LFS, and no committed file is over 100 MB (ART-013). Reads the index
 # and every commit since origin/main, since a pushed file stays public after a later commit
 # removes it; needs neither git-lfs nor the contents. CI checks out the full history.
-lfs_out=$(python3 - <<'PY'
+lfs_out=$(python3 -I - <<'PY'
 import subprocess
 LIMIT = 100_000_000
 POINTER = b"version https://git-lfs.github.com/spec/v1\n"
