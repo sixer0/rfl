@@ -154,7 +154,7 @@ for (path, sha), commit in blobs.items():
             malformed.append(name)
             continue
         size = int(sizes[0])
-    elif path in lfs:
+    elif path in lfs and size > 0:  # git-lfs leaves an empty file empty, so it is no pointer
         not_pointer.append(name)
     elif b"\0" in body[:8000] and not plain_binary(path, body):  # git's own test for binary
         binary.append(name)
