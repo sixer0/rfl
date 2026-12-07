@@ -19,6 +19,7 @@ namespace RFL.Game.UI
         public static event Action? Changed;
 
         static bool _hooked;
+        static bool _warnedNoTable;
 
         // Keys already reported missing, per language, so a label refreshed every frame warns once.
         // A (code, key) pair, not a joined string: a miss allocates nothing after the first warning.
@@ -30,6 +31,7 @@ namespace RFL.Game.UI
         {
             Changed = null;
             _hooked = false;
+            _warnedNoTable = false;
             Warned.Clear();
         }
 
@@ -73,7 +75,20 @@ namespace RFL.Game.UI
             if (string.IsNullOrEmpty(key))
                 return string.Empty;
             var table = LocalizationSettings.StringDatabase.GetTable(Table);
-            var entry = table != null ? table.GetEntry(key) : null;
+            if (table == null)
+            {
+                // Not a missing key: the table is not loaded yet. Not remembered per key, so a key that is
+                // really missing still warns once the table is there.
+                if (!_warnedNoTable)
+                {
+                    _warnedNoTable = true;
+                    UnityEngine.Debug.LogWarning(
+                        $"String table {Table} is not loaded; keys are shown as they are."
+                    );
+                }
+                return key;
+            }
+            var entry = table.GetEntry(key);
             if (entry == null)
             {
                 if (Warned.Add((Code, key)))
