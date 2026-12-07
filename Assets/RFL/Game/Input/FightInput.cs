@@ -13,7 +13,9 @@ namespace RFL.Game.Input
     /// latched every rendered frame, so a tap shorter than a tick is never lost. The latch is emptied when the
     /// game loses focus and when the device is removed, disconnected, reset or disabled. Held buttons are read
     /// from the device, so they let go when the Input System resets or syncs it; with runInBackground off, it
-    /// does that when focus returns. A removed or disabled device gives empty frames.
+    /// does that when focus returns. A removed or disabled device gives empty frames. A stick direction is let go
+    /// only below its release point (InputSettings.buttonReleaseThreshold of the press point), so a stick held
+    /// near the press point does not tap again and again.
     /// Layout (Xbox names): X left punch, Y right punch, A left kick, B right kick; keyboard U, I, J, K
     /// and WASD or arrows. The controls of the design document replace it with APP-036.
     /// </summary>
@@ -33,6 +35,10 @@ namespace RFL.Game.Input
         byte _upDirs = 0xFF;
         byte _carryButtons;
         byte _carryDirs;
+
+        // Stick directions held, with a release point below the press point; the Input System's own
+        // isPressed has none, so noise around the press point would read as repeated taps (and dashes).
+        byte _stickHeld;
 
         // The Input System update last latched, so a press is latched once whatever the call order.
         long _latchedUpdate = -1;
@@ -75,10 +81,32 @@ namespace RFL.Game.Input
             byte pressed = Read(_layout!.Buttons, Edge.Pressed);
             _latchedButtons |= pressed;
             _upButtons |= Up(_layout.Buttons, pressed);
+            byte stickBefore = _stickHeld;
+            _stickHeld = Stick(_layout.Stick, stickBefore);
             // A direction tap replaces an earlier tap of the opposite one, so the later tap wins.
-            byte tapped = Read(_layout.Dirs, Edge.Pressed);
+            byte tapped = (byte)(Read(_layout.Dirs, Edge.Pressed) | (_stickHeld & ~stickBefore));
             _latchedDirs = (byte)((_latchedDirs & ~Opposite(tapped)) | tapped);
-            _upDirs |= Up(_layout.Dirs, tapped);
+            byte releasedDirs = (byte)(
+                Read(_layout.Dirs, Edge.Released) | (stickBefore & ~_stickHeld)
+            );
+            _upDirs |= (byte)(~HeldDirs() | (releasedDirs & tapped));
+        }
+
+        byte HeldDirs() => (byte)(Read(_layout!.Dirs, Edge.Held) | _stickHeld);
+
+        static byte Stick(Binding[] bindings, byte before)
+        {
+            float release = InputSystem.settings.buttonReleaseThreshold;
+            byte bits = 0;
+            foreach (var b in bindings)
+            {
+                var c = b.Controls[0];
+                float v = c.ReadValue();
+                float press = c.pressPointOrDefault;
+                if ((before & b.Bit) != 0 ? v > press * release : v >= press)
+                    bits |= b.Bit;
+            }
+            return bits;
         }
 
         /// <summary>Bits not held now, or released and pressed again inside this update.</summary>
@@ -96,7 +124,7 @@ namespace RFL.Game.Input
             }
             byte heldButtons = Read(_layout!.Buttons, Edge.Held);
             byte buttons = (byte)(heldButtons | _latchedButtons | _carryButtons);
-            byte held = Read(_layout.Dirs, Edge.Held);
+            byte held = HeldDirs();
             // A tap counts unless the opposite direction is held now; held wins.
             byte dirs = Cancel((byte)(held | ((_latchedDirs | _carryDirs) & ~Opposite(held))));
             // Pressed again since the last tick reported it: report 0 now and the press on the next tick.
@@ -104,7 +132,8 @@ namespace RFL.Game.Input
             byte againDirs = (byte)(_lastDirs & _upDirs & dirs);
             buttons &= (byte)~againButtons;
             dirs &= (byte)~againDirs;
-            Clear();
+            _latchedButtons = 0;
+            _latchedDirs = 0;
             _carryButtons = againButtons;
             _carryDirs = againDirs;
             _lastButtons = buttons;
@@ -136,6 +165,7 @@ namespace RFL.Game.Input
             _carryDirs = 0;
             _upButtons = 0xFF;
             _upDirs = 0xFF;
+            _stickHeld = 0;
         }
 
         // runInBackground is off: the player stops on focus loss and the Input System only syncs the device
@@ -231,6 +261,9 @@ namespace RFL.Game.Input
             public Binding[] Buttons = Array.Empty<Binding>();
             public Binding[] Dirs = Array.Empty<Binding>();
 
+            /// <summary>Stick directions, one control each, read with a release point (see <see cref="Stick"/>).</summary>
+            public Binding[] Stick = Array.Empty<Binding>();
+
             public static Layout For(Gamepad g) =>
                 new Layout
                 {
@@ -243,10 +276,17 @@ namespace RFL.Game.Input
                     },
                     Dirs = new[]
                     {
-                        new Binding(InputFrame.Left, g.dpad.left, g.leftStick.left),
-                        new Binding(InputFrame.Right, g.dpad.right, g.leftStick.right),
-                        new Binding(InputFrame.Up, g.dpad.up, g.leftStick.up),
-                        new Binding(InputFrame.Down, g.dpad.down, g.leftStick.down),
+                        new Binding(InputFrame.Left, g.dpad.left),
+                        new Binding(InputFrame.Right, g.dpad.right),
+                        new Binding(InputFrame.Up, g.dpad.up),
+                        new Binding(InputFrame.Down, g.dpad.down),
+                    },
+                    Stick = new[]
+                    {
+                        new Binding(InputFrame.Left, g.leftStick.left),
+                        new Binding(InputFrame.Right, g.leftStick.right),
+                        new Binding(InputFrame.Up, g.leftStick.up),
+                        new Binding(InputFrame.Down, g.leftStick.down),
                     },
                 };
 

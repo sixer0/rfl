@@ -174,6 +174,45 @@ namespace RFL.Tests
         }
 
         [Test]
+        public void StickNearThePressPointDoesNotTapAgain()
+        {
+            var pad = InputSystem.AddDevice<Gamepad>();
+            using var input = new FightInput(pad);
+            var full = new UnityEngine.Vector2(0.8f, 0f);
+            var near = new UnityEngine.Vector2(0.48f, 0f); // below the press point, above the release point
+            var low = new UnityEngine.Vector2(0.3f, 0f);
+
+            Set(pad.leftStick, near, queueEventOnly: true);
+            InputSystem.Update();
+            float press = pad.leftStick.right.pressPointOrDefault;
+            float value = pad.leftStick.right.ReadValue();
+            Assert.That(value, Is.LessThan(press), "the near value is below the press point");
+            Assert.That(
+                value,
+                Is.GreaterThan(press * InputSystem.settings.buttonReleaseThreshold),
+                "and above the release point"
+            );
+            Assert.AreEqual(0, input.Sample().Dirs, "near alone does not press");
+
+            for (int i = 0; i < 3; i++)
+            {
+                Set(pad.leftStick, full, queueEventOnly: true);
+                Frame(input);
+                Assert.AreEqual(InputFrame.Right, input.Sample().Dirs, $"full, pass {i}");
+                Set(pad.leftStick, near, queueEventOnly: true);
+                Frame(input);
+                Assert.AreEqual(
+                    InputFrame.Right,
+                    input.Sample().Dirs,
+                    $"back near, pass {i}: still held"
+                );
+            }
+            Set(pad.leftStick, low, queueEventOnly: true);
+            Frame(input);
+            Assert.AreEqual(0, input.Sample().Dirs, "below the release point");
+        }
+
+        [Test]
         public void HeldDirectionWinsOverATapOfTheOpposite()
         {
             var keys = InputSystem.AddDevice<Keyboard>();
