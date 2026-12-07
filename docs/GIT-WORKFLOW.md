@@ -117,7 +117,12 @@ git lfs install             # once per user account; adds the LFS hooks
   a pushed file stays public after a later commit removes it. A file caught there is reported
   with its commit. Not pushed yet: reset the branch to `origin/main` and commit again without
   the file. Already pushed: the file is public, so tell Budi at once. Run `git fetch origin`
-  before the watchdog.
+  before the watchdog. It fails in a shallow or partial clone, which lacks commits or files it
+  must read.
+- What the watchdog does not catch, so the reviewer still looks:
+  - an LFS pointer whose file was never uploaded to LFS;
+  - a binary file with no zero byte in its first 8000 bytes (git's own binary test);
+  - a direct push to `main`, where only the final tree is checked, not each commit.
 - LFS storage and bandwidth count against the repository owner's GitHub quota; Budi checks
   it before large uploads.
 
