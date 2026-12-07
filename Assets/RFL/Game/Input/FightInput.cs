@@ -55,6 +55,10 @@ namespace RFL.Game.Input
             };
             if (_layout == null)
                 return;
+            // The Input System tracks a press and release inside one update only for a control that has
+            // been asked once; ask now, so a tap in the first frame is kept.
+            Read(_layout.Buttons, Edge.Pressed);
+            Read(_layout.Dirs, Edge.Pressed);
             InputSystem.onDeviceChange += OnDeviceChange;
             Application.focusChanged += OnFocusChanged;
         }

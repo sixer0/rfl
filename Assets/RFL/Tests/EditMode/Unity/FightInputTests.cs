@@ -100,11 +100,10 @@ namespace RFL.Tests
         {
             var keys = InputSystem.AddDevice<Keyboard>();
             using var input = new FightInput(keys);
-            Frame(input); // the game latches every frame; the first read starts the press tracking
 
             Press(keys.uKey, queueEventOnly: true);
             Release(keys.uKey, queueEventOnly: true);
-            InputSystem.Update(); // pressed and released inside one rendered frame
+            InputSystem.Update(); // pressed and released inside the first rendered frame
             Assert.AreEqual(InputFrame.LeftPunch, input.Sample().Buttons, "that tick");
             input.Latch();
             Frame(input);
