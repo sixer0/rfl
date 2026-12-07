@@ -285,6 +285,7 @@ Source: new `Assets/RFL/Game/Training/` and Training scene; reference only: PR 8
 - [ ] Pause: resume, reset, back to menu
 - [ ] PlayMode test: scripted walk and jab counted in ticks; same inputs give the same state hash
 - [ ] The PlayMode test shows FightInput.Sample() runs once per tick, right before Simulation.Tick (APP-032 box 1)
+- [ ] The driver disposes every FightInput it makes, and binds a pad that comes back as a new device again or tells the player (APP-032 review)
 - [ ] Screen text through the string tables; capture of the whole path in the PR
 
 ## APP-034 · Main menu and Training select
