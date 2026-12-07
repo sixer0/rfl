@@ -35,6 +35,15 @@ namespace RFL.Tests
         }
 
         [Test]
+        public void EscapedBracesShowAsBracesWithoutArguments()
+        {
+            // No row uses braces yet. A missing key comes back as itself, so the key carries the text here.
+            string key = "ui.test.braces_" + Guid.NewGuid().ToString("N") + " {{0}} }}";
+            LogAssert.Expect(LogType.Warning, new Regex("Missing string"));
+            Assert.AreEqual(key.Replace("{{", "{").Replace("}}", "}"), Loc.Format(key));
+        }
+
+        [Test]
         public void LanguageSwitchesAtRuntime()
         {
             Loc.SetLanguage("en");

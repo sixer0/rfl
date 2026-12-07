@@ -85,8 +85,14 @@ namespace RFL.Game.UI
             return entry.Value;
         }
 
+        /// <summary>
+        /// The text of a key with its {n} slots filled, numbers in the selected language. With no arguments the
+        /// text is shown as written, except that the escapes {{ and }} become { and }, as string.Format does.
+        /// </summary>
         public static string Format(string key, params object[] args) =>
-            args == null || args.Length == 0 ? Get(key) : string.Format(Formatter, Get(key), args);
+            args == null || args.Length == 0
+                ? Get(key).Replace("{{", "{").Replace("}}", "}")
+                : string.Format(Formatter, Get(key), args);
 
         public static string Number(int value) => value.ToString("N0", Formatter);
 
