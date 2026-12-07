@@ -24,6 +24,16 @@ namespace RFL.Game.Input
         byte _latchedButtons;
         byte _latchedDirs;
 
+        // What the last tick reported, the bits not held at some point since then, and presses held back
+        // one tick: the sim sees a press only as a change from 0 to 1, so two presses of one bit in two
+        // ticks in a row need an empty tick between them.
+        byte _lastButtons;
+        byte _lastDirs;
+        byte _upButtons = 0xFF;
+        byte _upDirs = 0xFF;
+        byte _carryButtons;
+        byte _carryDirs;
+
         // The Input System update last latched, so a press is latched once whatever the call order.
         long _latchedUpdate = -1;
         bool _disposed;
@@ -62,25 +72,45 @@ namespace RFL.Game.Input
             if (_latchedUpdate == update)
                 return;
             _latchedUpdate = update;
-            _latchedButtons |= Read(_layout!.Buttons, pressedThisFrame: true);
+            byte pressed = Read(_layout!.Buttons, Edge.Pressed);
+            _latchedButtons |= pressed;
+            _upButtons |= Up(_layout.Buttons, pressed);
             // A direction tap replaces an earlier tap of the opposite one, so the later tap wins.
-            byte tapped = Read(_layout.Dirs, pressedThisFrame: true);
+            byte tapped = Read(_layout.Dirs, Edge.Pressed);
             _latchedDirs = (byte)((_latchedDirs & ~Opposite(tapped)) | tapped);
+            _upDirs |= Up(_layout.Dirs, tapped);
         }
+
+        /// <summary>Bits not held now, or released and pressed again inside this update.</summary>
+        static byte Up(Binding[] bindings, byte pressed) =>
+            (byte)(~Read(bindings, Edge.Held) | (Read(bindings, Edge.Released) & pressed));
 
         /// <summary>Call once per simulation tick, right before the step. Empties the latch.</summary>
         public InputFrame Sample()
         {
             Latch();
             if (!Live)
+            {
+                _lastButtons = _lastDirs = 0;
                 return default;
-            byte buttons = (byte)(
-                Read(_layout!.Buttons, pressedThisFrame: false) | _latchedButtons
-            );
-            byte held = Read(_layout.Dirs, pressedThisFrame: false);
+            }
+            byte heldButtons = Read(_layout!.Buttons, Edge.Held);
+            byte buttons = (byte)(heldButtons | _latchedButtons | _carryButtons);
+            byte held = Read(_layout.Dirs, Edge.Held);
             // A tap counts unless the opposite direction is held now; held wins.
-            byte dirs = Cancel((byte)(held | (_latchedDirs & ~Opposite(held))));
+            byte dirs = Cancel((byte)(held | ((_latchedDirs | _carryDirs) & ~Opposite(held))));
+            // Pressed again since the last tick reported it: report 0 now and the press on the next tick.
+            byte againButtons = (byte)(_lastButtons & _upButtons & buttons);
+            byte againDirs = (byte)(_lastDirs & _upDirs & dirs);
+            buttons &= (byte)~againButtons;
+            dirs &= (byte)~againDirs;
             Clear();
+            _carryButtons = againButtons;
+            _carryDirs = againDirs;
+            _lastButtons = buttons;
+            _lastDirs = dirs;
+            _upButtons = (byte)~heldButtons;
+            _upDirs = (byte)~held;
             return new InputFrame(buttons, dirs);
         }
 
@@ -102,6 +132,10 @@ namespace RFL.Game.Input
         {
             _latchedButtons = 0;
             _latchedDirs = 0;
+            _carryButtons = 0;
+            _carryDirs = 0;
+            _upButtons = 0xFF;
+            _upDirs = 0xFF;
         }
 
         // runInBackground is off: the player stops on focus loss and the Input System only syncs the device
@@ -149,14 +183,27 @@ namespace RFL.Game.Input
             return d;
         }
 
-        static byte Read(Binding[] bindings, bool pressedThisFrame)
+        enum Edge
+        {
+            Held,
+            Pressed,
+            Released,
+        }
+
+        static byte Read(Binding[] bindings, Edge edge)
         {
             byte bits = 0;
             foreach (var b in bindings)
             {
                 foreach (var c in b.Controls)
                 {
-                    if (pressedThisFrame ? c.wasPressedThisFrame : c.isPressed)
+                    bool on = edge switch
+                    {
+                        Edge.Pressed => c.wasPressedThisFrame,
+                        Edge.Released => c.wasReleasedThisFrame,
+                        _ => c.isPressed,
+                    };
+                    if (on)
                     {
                         bits |= b.Bit;
                         break;

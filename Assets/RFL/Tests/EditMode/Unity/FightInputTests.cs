@@ -133,6 +133,47 @@ namespace RFL.Tests
         }
 
         [Test]
+        public void TapThenPressAgainGivesTheSimTwoPresses()
+        {
+            // The sim reads a press as a change from 0 to 1, so a second press needs an empty tick first.
+            var keys = InputSystem.AddDevice<Keyboard>();
+            using var input = new FightInput(keys);
+
+            Press(keys.dKey, queueEventOnly: true);
+            Frame(input);
+            Release(keys.dKey, queueEventOnly: true);
+            Frame(input);
+            Assert.AreEqual(InputFrame.Right, input.Sample().Dirs, "the tap");
+            Press(keys.dKey, queueEventOnly: true);
+            Frame(input);
+            Assert.AreEqual(0, input.Sample().Dirs, "one empty tick");
+            Frame(input);
+            Assert.AreEqual(InputFrame.Right, input.Sample().Dirs, "the second press");
+            Frame(input);
+            Assert.AreEqual(InputFrame.Right, input.Sample().Dirs, "held, no more gaps");
+        }
+
+        [Test]
+        public void ReleaseAndPressAgainWithinATickGivesTheSimTwoPresses()
+        {
+            var pad = InputSystem.AddDevice<Gamepad>();
+            using var input = new FightInput(pad);
+
+            Press(pad.buttonWest, queueEventOnly: true);
+            Frame(input);
+            Assert.AreEqual(InputFrame.LeftPunch, input.Sample().Buttons, "held");
+            Release(pad.buttonWest, queueEventOnly: true);
+            Frame(input);
+            Press(pad.buttonWest, queueEventOnly: true);
+            Frame(input);
+            Assert.AreEqual(0, input.Sample().Buttons, "one empty tick");
+            Frame(input);
+            Assert.AreEqual(InputFrame.LeftPunch, input.Sample().Buttons, "the second press");
+            Frame(input);
+            Assert.AreEqual(InputFrame.LeftPunch, input.Sample().Buttons, "held, no more gaps");
+        }
+
+        [Test]
         public void HeldDirectionWinsOverATapOfTheOpposite()
         {
             var keys = InputSystem.AddDevice<Keyboard>();
