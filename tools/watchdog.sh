@@ -99,10 +99,11 @@ for entry in listing.split(b"\0"):
 base = subprocess.run(["git", "rev-parse", "--verify", "-q", "origin/main"], capture_output=True)
 commits = []
 if base.returncode == 0:
-    commits = subprocess.run(["git", "rev-list", "--no-merges", base.stdout.strip() + b"..HEAD"],
+    commits = subprocess.run(["git", "rev-list", base.stdout.strip() + b"..HEAD"],
                              capture_output=True, check=True).stdout.split()
 for commit in commits:
-    diff = subprocess.run(["git", "diff-tree", "-r", "-z", "--root", "--no-renames", "--no-commit-id", commit],
+    # -m: a merge is compared with each parent, so a file added only in its resolution is seen.
+    diff = subprocess.run(["git", "diff-tree", "-m", "-r", "-z", "--root", "--no-renames", "--no-commit-id", commit],
                           capture_output=True, check=True).stdout.split(b"\0")
     for i in range(0, len(diff) - 1, 2):
         meta, path = diff[i].split(), diff[i + 1]
