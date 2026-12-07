@@ -186,14 +186,14 @@ Window: this week (by 5 Dec 2026) · Depends: APP-001 · Done when: importer rej
 Assignee: Rafif (RAF)
 Source: PR 8, commit `02e5c9c`, `CsvTable`, `StringRow`, `StringTableImporter`, `Loc`, `LocLabel`, `Localization/`, `AddressableAssetsData/`, `ui_strings.csv`, `StringTableTests.cs`, each with its `.meta`
 
-- [ ] Tests that need Unity go in Assets/RFL/Tests/EditMode/Unity/ (StringTableTests included); the core suite skips that folder
-- [ ] LocDir inlined; no reference to ProjectSetup or Glyphs
-- [ ] Rows that promise Versus or CPU features removed; robot.*, move.* and ui.class.* rows kept
-- [ ] Import ui_strings.csv into the ID and EN tables; copy itself stays in STO-007
-- [ ] CSV tests: quotes, commas, CRLF, BOM, unterminated quote
-- [ ] Reject a row whose {n} placeholders differ between ID and EN
-- [ ] Missing key warns once, not every frame
-- [ ] Addressables listed as a direct package; only resolvable entries in EditorBuildSettings
+- [x] Tests that need Unity go in Assets/RFL/Tests/EditMode/Unity/ (StringTableTests included); the core suite skips that folder
+- [x] LocDir inlined; no reference to ProjectSetup or Glyphs
+- [x] Rows that promise Versus or CPU features removed; robot.*, move.* and ui.class.* rows kept
+- [x] Import ui_strings.csv into the ID and EN tables; copy itself stays in STO-007
+- [x] CSV tests: quotes, commas, CRLF, BOM, unterminated quote
+- [x] Reject a row whose {n} placeholders differ between ID and EN
+- [x] Missing key warns once, not every frame
+- [x] Addressables listed as a direct package; only resolvable entries in EditorBuildSettings
 
 ## APP-018 · Profile store and settings service
 Window: to be set by Budi · Depends: APP-001, APP-017 · Done when: profile tests pass, including newer schema, out-of-range values and failed save

@@ -8,6 +8,7 @@
         "RFL.Editor",
         "Unity.Localization",
         "Unity.Localization.Editor",
+        "Unity.ResourceManager",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

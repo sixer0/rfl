@@ -8,5 +8,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/RFL/Scenes/Boot.unity
     guid: 67531a2c515de4e02b43ddea3579d67d
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: af3be7ce5c6dd44869667b5c764e9c85, type: 2}
+    com.unity.localization.settings: {fileID: 11400000, guid: 6d4438725bcf2486e97f1c9d16167c26, type: 2}
   m_UseUCBPForAssetBundles: 0
