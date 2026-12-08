@@ -107,7 +107,8 @@ git lfs install             # once per user account; adds the LFS hooks
 - Before committing an asset, check that git stores it as a pointer: `git lfs ls-files`
   lists it, and `git show :<path> | head -1` prints `version https://git-lfs.github.com/spec/v1`.
 - No file over 100 MB, in LFS or not; a card may set a lower limit.
-- `tools/watchdog.sh` fails when a file the rules cover is committed without LFS, when any
+- `tools/watchdog.sh` fails when a file the rules cover is committed without LFS (an empty
+  file, such as a `.gitkeep`, stays empty and is allowed), when any
   other binary file is committed outside LFS, or when a file is over 100 MB. Plain binaries
   are allowed only for the manual PDF at the root and Budi's timetable workbooks directly under
   `docs/timeline/` (DN-015), which must be real `.xlsx` files; Budi decided on 7 Dec that they stay
@@ -117,8 +118,9 @@ git lfs install             # once per user account; adds the LFS hooks
   a pushed file stays public after a later commit removes it. A file caught there is reported
   with its commit. Not pushed yet: reset the branch to `origin/main` and commit again without
   the file. Already pushed: the file is public, so tell Budi at once. Run `git fetch origin`
-  before the watchdog. It fails in a shallow or partial clone, which lacks commits or files it
-  must read.
+  before the watchdog. It fails in a shallow clone, which lacks the older commits. A partial
+  clone (`--filter=blob:none`) works, since git fetches the files the watchdog reads; it fails
+  only when the remote cannot be reached.
 - What the watchdog does not catch, so the reviewer still looks:
   - an LFS pointer whose file was never uploaded to LFS;
   - a binary file with no zero byte in its first 8000 bytes (git's own binary test);
