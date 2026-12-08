@@ -168,6 +168,8 @@ namespace RFL.Game.Input
         /// <summary>
         /// Forgets latched presses and a press held back a tick. What is held is left to the device, so a
         /// button or stick held through this stays the same press and does not reach the sim as a new one.
+        /// The release is forgotten too: released and pressed again between the last tick and a focus loss,
+        /// a button or direction reaches the sim as one long press.
         /// </summary>
         void Clear()
         {
