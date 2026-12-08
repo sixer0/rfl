@@ -267,7 +267,7 @@ Source: PR 8, commit `02e5c9c`, `FightInput.cs`, `DeviceKind.cs`; new tests
 
 - [x] One InputFrame sampled per tick, right before the sim step (from APP-006)
 - [ ] Pad and keyboard: controls as in the design document (APP-036)
-- [x] Presses latched every rendered frame, so a tap shorter than a tick is kept; nothing stays held after disconnect or focus loss
+- [x] Presses latched every rendered frame, so a tap shorter than a tick is kept; nothing latched survives a focus loss; a disconnect gives empty frames
 - [x] No test-only injection path in player builds
 - [x] Parity test pad against keyboard
 
