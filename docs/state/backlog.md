@@ -25,6 +25,7 @@ tuning window; close or date each line before the next gate. IDs match the revie
 - `Assets/RFL/Sim/Fix.cs:91, 97-100`: ToMilli and ToString round halves differently (6.3; finder: review agent B)
 - `Assets/RFL/Sim/Fix.cs:58, 60`: mul floors, div truncates; sim code must not rely on sign symmetry (6.4; finder: review agent B)
 - `apps/TICKETS.md`: APP-003 Windows test run missing; proposed move to APP-002, close it there (6.5; finder: review agent B)
+- `Assets/RFL/Tests/EditMode/Unity/InputInjectionTests.cs:34`: scans only the FightInput assembly and has no allow-list; when the APP-033 driver holds an InputFrame, scan its assembly too and allow that one field by name (4; finder: C-BUD review, PR 30)
 
 ## From PR 7: carried into main by C-0005, paths and lines of the C-0005 pull request
 
