@@ -22,8 +22,11 @@ namespace RFL.Sim
         {
             byte newButtons = (byte)(input.Buttons & ~r.PrevButtons);
             r.PrevButtons = input.Buttons;
+            // RB with a punch is a tech move (CM-12) and LB with RB a grapple (CM-14), both later: while RB is
+            // held, neither a punch nor a dodge starts.
+            bool rb = input.Has(InputFrame.RightBumper);
             // Only the face buttons start a move; a trigger or bumper never does.
-            byte pressed = (byte)(newButtons & InputFrame.FaceButtons);
+            byte pressed = rb ? (byte)0 : (byte)(newButtons & InputFrame.FaceButtons);
             if (pressed != 0)
             {
                 byte b =
@@ -53,7 +56,7 @@ namespace RFL.Sim
             byte back = r.Facing > 0 ? InputFrame.Left : InputFrame.Right;
             byte tapped = (byte)(input.Dirs & ~r.PrevDirs);
             r.PrevDirs = input.Dirs;
-            if (!input.Has(InputFrame.LeftBumper))
+            if (rb || !input.Has(InputFrame.LeftBumper))
                 return;
             // A new LB counts every held direction; a held LB counts only a new one. LB alone (sway) and LB with
             // up or down (sideways) are later (CM-11), so they do nothing.

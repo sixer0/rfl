@@ -294,5 +294,37 @@ namespace RFL.Tests
             Assert.AreEqual(idle, AfterHolding(InputFrame.LeftBumper, dir), "held");
             Assert.AreEqual(idle, AfterTapping(InputFrame.LeftBumper, dir), "tapped");
         }
+
+        // ---------------------------------------------------------------- CM-12, CM-14: RB and LB + RB
+
+        [TestCase(InputFrame.LeftPunch)]
+        [TestCase(InputFrame.RightPunch)]
+        [TestCase(InputFrame.LeftHeavy)]
+        [TestCase(InputFrame.RightHeavy)]
+        public void APunchWithRbHeldDoesNothing(byte punch)
+        {
+            var sim = Sim();
+            var s = Fight(sim);
+            Run(
+                sim,
+                ref s,
+                t => new InputFrame((byte)(InputFrame.RightBumper | (t % 4 == 0 ? punch : 0)), 0),
+                60
+            );
+            Assert.AreEqual(AfterHolding(0, 0), FightHash(s), "tapped while RB is held");
+            Assert.AreEqual(
+                AfterHolding(0, 0),
+                AfterTapping((byte)(InputFrame.RightBumper | punch)),
+                "pressed with RB"
+            );
+        }
+
+        [Test]
+        public void LbAndRbWithADirectionDoNotDash()
+        {
+            const byte both = InputFrame.LeftBumper | InputFrame.RightBumper;
+            Assert.AreEqual(0, Dashes(t => new InputFrame(both, InputFrame.Right)), "forward");
+            Assert.AreEqual(0, Dashes(t => new InputFrame(both, InputFrame.Left)), "back");
+        }
     }
 }
