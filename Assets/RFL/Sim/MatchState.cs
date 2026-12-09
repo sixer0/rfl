@@ -7,7 +7,7 @@ namespace RFL.Sim
     /// </summary>
     public struct MatchState
     {
-        public const int Version = 3; // 3: Rng added (7.6)
+        public const int Version = 4; // 3: Rng added (7.6); 4: no free jump, so no up-hold count (C-0016)
 
         public int StateVersion;
         public MatchConfig Config;
@@ -125,7 +125,6 @@ namespace RFL.Sim
             h.Add(r.BufFrames);
             h.Add(r.FwdTapFrame);
             h.Add(r.BackTapFrame);
-            h.Add(r.UpHeld);
             h.Add(r.PendingDash);
             h.Add(r.ComboHits);
             h.Add(r.ComboDamage);

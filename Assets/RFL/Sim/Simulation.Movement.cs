@@ -6,7 +6,7 @@ namespace RFL.Sim
     {
         public const int DashCost = 50; // stamina ▲ (PF sheet #51: movement costs, normal attacks are free)
         public const int BackdashCost = 50;
-        public const int JumpCost = 60;
+        public const int JumpCost = 60; // no input starts a jump (C-0016, CM-03); kept for tech moves later
         public const int BackWalkPermille = 800;
         public const int WakeUpFrames = 20;
         public const int KnockdownFrames = 40;
@@ -76,7 +76,6 @@ namespace RFL.Sim
                     r.BackTapFrame = s.Frame;
                 }
             }
-            r.UpHeld = input.Holds(InputFrame.Up) ? r.UpHeld + 1 : 0;
         }
 
         /// <summary>Parabola height in metres at frame f of n, peaking at peakMm.</summary>
@@ -250,25 +249,6 @@ namespace RFL.Sim
                     s.AddEvent(new SimEvent { Type = SimEventType.Dash, Side = (byte)side });
                     return;
                 }
-            }
-
-            if (r.UpHeld > TapWindowFrames && mods.CanJump && r.Stamina >= JumpCost)
-            {
-                r.Stamina -= JumpCost;
-                r.UpHeld = 0;
-                r.MoveDir = (sbyte)(
-                    input.Holds(forward) ? 1
-                    : input.Holds(back) ? -1
-                    : 0
-                );
-                r.Mode = RobotMode.Jump;
-                r.Phase = 0;
-                r.ModeFrame = 0;
-                r.Travel = Fix.FromMilli(body.JumpMm) * (r.MoveDir * r.Facing);
-                r.Blocking = false;
-                r.Crouching = false;
-                s.AddEvent(new SimEvent { Type = SimEventType.Jump, Side = (byte)side });
-                return;
             }
 
             r.Blocking = input.Holds(back);

@@ -163,7 +163,7 @@ literal is added. Compared by an AI-RAF research agent against the extracted man
 - `Assets/RFL/Sim/Simulation.Rounds.cs:16`: IntroFrames = 96; manual: not stated (C-0005, DN-003; to data in APP-005)
 - `Assets/RFL/Sim/Simulation.Rounds.cs:17`: FightBannerFrames = 36; manual: not stated (C-0005, DN-003; to data in APP-005)
 - `Assets/RFL/Sim/Simulation.Rounds.cs:18`: RoundOverFrames = 150; manual: not stated (C-0005, DN-003; to data in APP-005)
-- `Assets/RFL/Sim/Simulation.cs:16`: TapWindowFrames = 6; manual: not stated (C-0005, DN-003; to data in APP-005)
+- `Assets/RFL/Sim/Simulation.cs:16`: TapWindowFrames = 6; manual: not stated (C-0005, DN-003; to data in APP-005); removed 2026-12-09 with the free jump (C-0016, CM-03)
 - `Assets/RFL/Sim/StatusRules.cs:8`: BrokenLegsWalkPermille = 800; manual: not stated (C-0005, DN-003; to data in APP-005)
 - `Assets/RFL/Sim/Simulation.Combat.cs:207`: ResistPermille = 1300 - 150 * Math.Max(1, Math.Min(5, resist)); manual: not stated (C-0005, DN-003; to data in APP-005)
 - `Assets/RFL/Data/StarterMoves.cs:21`: Jab.Level = HitLevel.Mid; manual: not stated (C-0005, DN-003; to data in APP-005)

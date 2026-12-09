@@ -46,10 +46,11 @@ namespace RFL.Tests
             }
         }
 
-        /// <summary>The state with P1's record of its last buttons left out, which follows the input by design.</summary>
+        /// <summary>The state with P1's record of its last input left out, which follows the input by design.</summary>
         static ulong FightHash(MatchState s)
         {
             s.P1.PrevButtons = 0;
+            s.P1.PrevDirs = 0;
             return s.Hash();
         }
 
@@ -61,11 +62,11 @@ namespace RFL.Tests
             return FightHash(s);
         }
 
-        static ulong AfterTapping(byte buttons, int ticks = 60)
+        static ulong AfterTapping(byte buttons, byte dirs = 0, int ticks = 60)
         {
             var sim = Sim();
             var s = Fight(sim);
-            Run(sim, ref s, t => t % 4 == 0 ? new InputFrame(buttons, 0) : None, ticks);
+            Run(sim, ref s, t => t % 4 == 0 ? new InputFrame(buttons, dirs) : None, ticks);
             return FightHash(s);
         }
 
@@ -95,6 +96,26 @@ namespace RFL.Tests
             ulong idle = AfterHolding(0, 0);
             Assert.AreEqual(idle, AfterHolding(buttons, 0), "held");
             Assert.AreEqual(idle, AfterTapping(buttons), "tapped");
+        }
+
+        // ---------------------------------------------------------------- CM-03: no free jump
+
+        [Test]
+        public void UpDoesNotJump()
+        {
+            var sim = Sim();
+            var s = Fight(sim);
+            bool jumped = false;
+            Run(
+                sim,
+                ref s,
+                t => new InputFrame(0, InputFrame.Up),
+                120,
+                (t, st) => jumped |= st.P1.Mode == RobotMode.Jump
+            );
+            Assert.IsFalse(jumped, "held for two seconds");
+            Assert.AreEqual(AfterHolding(0, 0), AfterHolding(0, InputFrame.Up), "held");
+            Assert.AreEqual(AfterHolding(0, 0), AfterTapping(0, InputFrame.Up), "tapped");
         }
     }
 }

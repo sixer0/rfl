@@ -15,7 +15,6 @@ namespace RFL.Tests
         static readonly InputFrame A = new InputFrame(InputFrame.LeftKick, 0);
         static readonly InputFrame Right = new InputFrame(0, InputFrame.Right);
         static readonly InputFrame Left = new InputFrame(0, InputFrame.Left);
-        static readonly InputFrame Up = new InputFrame(0, InputFrame.Up);
 
         static Simulation Sim(
             StarterType a = StarterType.Standard,
@@ -142,42 +141,22 @@ namespace RFL.Tests
         }
 
         [Test]
-        public void HoldingUpJumpsAndLowsWhiff()
+        public void LowsWhiffOverAJump()
         {
+            // No input starts a jump (C-0016, CM-03); the jump stays for tech moves, so start it from state.
             var sim = Sim();
             var s = Fight(sim);
-            var p1 = new InputFrame[80];
-            for (int i = 0; i < 12; i++)
-                p1[i] = Up;
+            s.P1.Mode = RobotMode.Jump;
+            s.P2.Mode = RobotMode.Attack;
+            s.P2.Move = MoveId.LowKick;
+            s.P2.MoveFrame = 1;
             float peak = 0;
-            int jumpTick = -1;
-            Run(sim, ref s, p1, Script(80, (10, A)), (t, st) =>
-            {
-                if (jumpTick < 0 && st.P1.Mode == RobotMode.Jump)
-                    jumpTick = t;
-                peak = Math.Max(peak, st.P1.Y.ToMilli());
-            });
-            Assert.AreEqual(
-                Simulation.TapWindowFrames,
-                jumpTick,
-                "up held past the 6-frame tap window"
+            Run(sim, ref s, new InputFrame[80], each: (t, st) =>
+                peak = Math.Max(peak, st.P1.Y.ToMilli())
             );
             Assert.That(peak, Is.InRange(690, 700), "MIDDLE jump peaks at 700 mm");
             Assert.AreEqual(1550, s.P1.Hp, "the low kick passes under the jump");
             Assert.AreEqual(RobotMode.Idle, s.P1.Mode, "landed and recovered");
-        }
-
-        [Test]
-        public void TapUpDoesNotJump()
-        {
-            var sim = Sim();
-            var s = Fight(sim);
-            bool jumped = false;
-            var p1 = new InputFrame[30];
-            for (int i = 0; i < 4; i++)
-                p1[i] = Up;
-            Run(sim, ref s, p1, each: (t, st) => jumped |= st.P1.Mode == RobotMode.Jump);
-            Assert.IsFalse(jumped, "a tap is reserved for sidestep");
         }
 
         // ---------------------------------------------------------------- 2–3. contact and reactions
