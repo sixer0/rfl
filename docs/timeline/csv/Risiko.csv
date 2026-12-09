@@ -16,13 +16,13 @@ R10,Beban 100% tanpa cadangan: satu minggu di bawah output maksimum langsung men
 
 Keputusan Budi yang dibutuhkan
 ID,Keputusan,Paling lambat,Kenapa,Status,Catatan
-K1,Setujui rencana ini dan target rilis 9 Feb 2027 (DOC-011),2026-W50,Semua minggu setelah W50 bergantung padanya,Terbuka
+K1,Setujui rencana ini dan target rilis 9 Feb 2027 (DOC-011),2026-W50,Semua minggu setelah W50 bergantung padanya,Diputuskan,Disetujui 9 Des (DN-017)
 K2,"Pemegang akun Steam, legal dan pembayaran; mulai onboarding",2026-W50,Dokumen Steam butuh 15-30 hari,Terbuka
-K3,"PR #29: kuota LFS, ejaan folder Art/art, file teks di asset_src",2026-W50,Asset tidak bisa masuk sebelum LFS di main,Terbuka,7 Des: ejaan art dan file teks diputuskan; kuota belum dicek
-K4,PR #26: baris Versus/CPU di string table tetap atau dihapus,2026-W50,Teks tidak boleh menjanjikan fitur yang tidak ada,Terbuka,Dari review 4 Des
+K3,"PR #29: kuota LFS, ejaan folder Art/art, file teks di asset_src",2026-W50,Asset tidak bisa masuk sebelum LFS di main,Terbuka,LFS di main 7 Des; ejaan dan file teks diputuskan; kuota dicek sebelum PR asset pertama
+K4,PR #26: baris Versus/CPU di string table tetap atau dihapus,2026-W50,Teks tidak boleh menjanjikan fitur yang tidak ada,Diputuskan,7 Des: lima baris tetap
 K5,"Tiket held: Versus PvP, Versus CPU, script build, settings (DOC-014)",2026-W51,Menentukan isi F4,Terbuka
 K6,"Cut list yang disetujui di muka (tutorial 4 langkah, satu livery, dll.)",2026-W51,Jalan keluar bila velocity rendah,Terbuka
-K7,CR-05: pindah ke Unity 6000.3.29f1,2026-W51,Mac Budi hanya punya 29f1,Terbuka
+K7,CR-05: pindah ke Unity 6000.3.29f1,2026-W51,Mac Budi hanya punya 29f1,Diputuskan,"Di G0, PR tersendiri (DN-017)"
 K8,Beli paket animasi atau aset (lever L2) atau buat sendiri,2026-W52,Animasi adalah jalur kritis F3-F4,Terbuka
 K9,Jawaban lisensi tertulis untuk generator model 3D,2027-W06,Dibutuhkan sebelum build atau halaman toko,Terbuka
-K10,Target respons review 1 hari kerja,2026-W50,Penyebab utama W49 tidak tercapai,Terbuka
+K10,Target respons review 1 hari kerja,2026-W50,Penyebab utama W49 tidak tercapai,Diputuskan,Berlaku 9 Des (DN-017)
