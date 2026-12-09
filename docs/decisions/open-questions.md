@@ -45,4 +45,22 @@ APP-036 and ART-012 start only when Budi holds the exported file.
 guardrail says "No free jumping" and "No jump state" (3.15, Table 3.10, p. 53). C-0005 carries it as built and lists it;
 should the training slice keep the free jump, or does APP-036 remove it?
 
+8 | 2026-12-01 | answer by Budi, week record (docs/reports/week_2026_49.md, item 5), recorded by C-BUD: "takeout jump
+movement first, it can be added later on improvement cycle". APP-036 removes the free jump (card C-0016).
+
+9 | 2026-12-07 | C-BUD | PR 26, 29, 30 | Review questions of 7 Dec.
+9 | 2026-12-07 | answers by Budi, option picker, recorded by C-BUD:
+- PR 29: the asset source folder is art in lowercase everywhere (replaces Art in question 2 of 30 Nov); text files
+  under asset_src stay text; Unity YAML under Assets/RFL/Art stays text; the manual PDF and the timetable workbooks
+  stay plain git files, not LFS. The LFS quota is still to be checked by Budi.
+- PR 26: the five string rows that could read as Versus stay; the test assemblies may reference
+  Unity.ResourceManager.
+- PR 30: Budi approved the C-0016 controls table; its content stays outside this repository.
+- PR 30, APP-032 box 1: ticked on FightInput.Sample() and its tests; the APP-033 PlayMode test proves the call once
+  per tick, right before Simulation.Tick. The APP-033 driver may bind a returning pad again or tell the player.
+- C-0016 questions 1 and 6: see DN-016. Questions 2 to 5: see DN-017 (9 Dec).
+
+10 | 2026-12-09 | RAF + AI-RAF | card C-0006 | The final main character has three variants; which are in the release,
+which class, which skeleton?
+10 | 2026-12-09 | answer by Budi, option picker, recorded by C-BUD: see CR-06.
 ```
