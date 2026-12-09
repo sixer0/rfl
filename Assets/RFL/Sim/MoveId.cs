@@ -10,6 +10,8 @@ namespace RFL.Sim
         Straight = 4,
         LowKick = 5,
         BodyKick = 6,
-        Count = 7,
+        HeavyLeft = 7,
+        HeavyRight = 8,
+        Count = 9,
     }
 }

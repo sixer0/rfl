@@ -78,6 +78,8 @@ move.jab,Jab,Jab
 move.cross,Cross,Cross
 move.uppercut,Uppercut,Uppercut
 move.straight,Straight,Straight
+move.heavy_left,Heavy Left,Heavy Left
+move.heavy_right,Heavy Right,Heavy Right
 ui.fight.combo,{0} HIT · {1} DMG,{0} HITS · {1} DMG
 ui.fight.block,TANGKIS,BLOCK
 ui.fight.ko,KO,KO

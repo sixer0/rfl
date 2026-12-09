@@ -27,6 +27,14 @@ tuning window; close or date each line before the next gate. IDs match the revie
 - `Assets/RFL/Sim/Fix.cs:58, 60`: mul floors, div truncates; sim code must not rely on sign symmetry (6.4; finder: review agent B)
 - `apps/TICKETS.md`: APP-003 Windows test run missing; proposed move to APP-002, close it there (6.5; finder: review agent B)
 
+## From C-0016: controls of the design document
+
+Rule numbers of the C-0016 table (CM-nn controls, R-nn other rules); the table stays outside this repository
+(APP-036 box 2). Results only.
+
+- `Assets/RFL/Data/StarterMoves.cs:144-155`: HeavyLeft and HeavyRight (CM-06) copy the frame data of LowKick and BodyKick, as mid punches to the torso ▲; heavy-punch rows of the Move List replace them (C-0016, DN-003; to data in APP-005)
+- `Assets/RFL/Data/Strings/ui_strings.csv:81-82`: move.heavy_left and move.heavy_right hold the placeholder names Heavy Left and Heavy Right in both languages, since every key in code needs a row; final copy (C-0016; for STO-007)
+
 ## From PR 7: carried into main by C-0005, paths and lines of the C-0005 pull request
 
 - `Assets/RFL/Sim/MatchState.cs`: no SeededRandom in MatchState (7.6; finder: review agent B). Closed by C-0005: MatchState.Rng, seeded in NewMatch, hashed

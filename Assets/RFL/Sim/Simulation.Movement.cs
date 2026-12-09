@@ -28,8 +28,8 @@ namespace RFL.Sim
                 byte b =
                     (pressed & InputFrame.LeftPunch) != 0 ? InputFrame.LeftPunch
                     : (pressed & InputFrame.RightPunch) != 0 ? InputFrame.RightPunch
-                    : (pressed & InputFrame.LeftKick) != 0 ? InputFrame.LeftKick
-                    : InputFrame.RightKick;
+                    : (pressed & InputFrame.LeftHeavy) != 0 ? InputFrame.LeftHeavy
+                    : InputFrame.RightHeavy;
                 bool queued = false;
                 if (r.Mode == RobotMode.Attack && !r.LinkQueued)
                 {

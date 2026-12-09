@@ -117,5 +117,61 @@ namespace RFL.Tests
             Assert.AreEqual(AfterHolding(0, 0), AfterHolding(0, InputFrame.Up), "held");
             Assert.AreEqual(AfterHolding(0, 0), AfterTapping(0, InputFrame.Up), "tapped");
         }
+
+        // ---------------------------------------------------------------- CM-06, CM-13: heavy punches, no kicks
+
+        [TestCase(InputFrame.LeftHeavy, MoveId.HeavyLeft)]
+        [TestCase(InputFrame.RightHeavy, MoveId.HeavyRight)]
+        public void AAndBStartTheHeavyPunches(byte button, MoveId heavy)
+        {
+            var sim = Sim();
+            var s = Fight(sim);
+            Run(sim, ref s, t => t == 0 ? new InputFrame(button, 0) : None, 1);
+            Assert.AreEqual(RobotMode.Attack, s.P1.Mode);
+            Assert.AreEqual(heavy, s.P1.Move);
+            var m = sim.Move(heavy);
+            Assert.AreEqual(HitLevel.Mid, m.Level, "a punch, not a low");
+            Assert.IsFalse(m.IsKick);
+        }
+
+        /// <summary>
+        /// Box 3: what the design leaves out of the controls cannot be reached from input. Both robots get random
+        /// frames over every button and direction bit, each held for 8 ticks, for a whole round.
+        /// </summary>
+        [Test]
+        public void NoInputReachesAKickOrAJump()
+        {
+            var sim = Sim();
+            var s = Fight(sim);
+            uint lcg = 20261209;
+            InputFrame Next()
+            {
+                lcg = lcg * 1664525u + 1013904223u;
+                return new InputFrame((byte)(lcg >> 24), (byte)((lcg >> 16) & 15));
+            }
+            InputFrame in1 = default,
+                in2 = default;
+            int attacks = 0;
+            for (int t = 0; t < 5400; t++)
+            {
+                if (t % 8 == 0)
+                {
+                    in1 = Next();
+                    in2 = Next();
+                }
+                sim.Tick(ref s, in1, in2);
+                foreach (var r in new[] { s.P1, s.P2 })
+                {
+                    Assert.AreNotEqual(RobotMode.Jump, r.Mode, $"tick {t}: a jump");
+                    Assert.IsFalse(
+                        r.Mode == RobotMode.Attack && sim.Move(r.Move).IsKick,
+                        $"tick {t}: {r.Move}"
+                    );
+                    if (r.Mode == RobotMode.Attack && r.MoveFrame == 1)
+                        attacks++;
+                }
+            }
+            Assert.Greater(attacks, 100, "the random input does start moves");
+        }
     }
 }

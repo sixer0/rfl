@@ -12,7 +12,6 @@ namespace RFL.Tests
         static readonly InputFrame None = default;
         static readonly InputFrame X = new InputFrame(InputFrame.LeftPunch, 0);
         static readonly InputFrame Y = new InputFrame(InputFrame.RightPunch, 0);
-        static readonly InputFrame A = new InputFrame(InputFrame.LeftKick, 0);
         static readonly InputFrame Right = new InputFrame(0, InputFrame.Right);
         static readonly InputFrame Left = new InputFrame(0, InputFrame.Left);
 
@@ -339,15 +338,21 @@ namespace RFL.Tests
             s.P2.PartTorso = 1;
             s.P2.PartLegs = 1;
             int broken = 0;
-            var p1 = Script(200, (0, X), (60, Y), (130, A));
+            var p1 = Script(130, (0, X), (60, Y));
             for (int i = 100; i < 112; i++)
                 p1[i] = Right; // close the distance the stumble opened
-            Run(sim, ref s, p1, each: (t, st) =>
+            Action<int, MatchState> count = (t, st) =>
             {
                 for (int i = 0; i < st.EventCount; i++)
                     if (st.Event(i).Type == SimEventType.PartBroken)
                         broken++;
-            });
+            };
+            Run(sim, ref s, p1, each: count);
+            // Then a low kick to the legs, started from state: no button reaches a kick (C-0016, CM-13).
+            s.P1.Mode = RobotMode.Attack;
+            s.P1.Move = MoveId.LowKick;
+            s.P1.MoveFrame = 0;
+            Run(sim, ref s, new InputFrame[70], each: count);
             Assert.AreEqual(0, s.P2.PartHead, "jab breaks the head");
             Assert.AreEqual(0, s.P2.PartTorso, "straight breaks the torso");
             Assert.AreEqual(1, s.P2.PartLegs, "a third part stops one step short (REQ-060)");
@@ -613,6 +618,10 @@ namespace RFL.Tests
         [TestCase(MoveId.LowKick, true, -10)] // 12 - (2 + 20)
         [TestCase(MoveId.BodyKick, false, 0)] // 24 - (2 + 22)
         [TestCase(MoveId.BodyKick, true, -10)] // 14 - (2 + 22)
+        [TestCase(MoveId.HeavyLeft, false, -6)] // the low kick's numbers (C-0016, CM-06)
+        [TestCase(MoveId.HeavyLeft, true, -10)]
+        [TestCase(MoveId.HeavyRight, false, 0)] // the body kick's numbers
+        [TestCase(MoveId.HeavyRight, true, -10)]
         public void FrameAdvantageMatchesTheMoveData(MoveId move, bool blocked, int expected)
         {
             var presses = move switch
@@ -621,9 +630,11 @@ namespace RFL.Tests
                 MoveId.Cross => Script(80, (1, X), (3, Y)),
                 MoveId.Uppercut => Script(90, (1, X), (3, Y), (14, X)),
                 MoveId.Straight => Script(80, (1, Y)),
-                MoveId.LowKick => Script(80, (1, A)),
-                _ => Script(80, (1, new InputFrame(InputFrame.RightKick, 0))),
+                MoveId.HeavyLeft => Script(80, (1, new InputFrame(InputFrame.LeftHeavy, 0))),
+                MoveId.HeavyRight => Script(80, (1, new InputFrame(InputFrame.RightHeavy, 0))),
+                _ => Script(80), // a kick: started from state on tick 1, since no button reaches it (CM-13)
             };
+            bool kick = move == MoveId.LowKick || move == MoveId.BodyKick;
             // P2 stands on the right, so holding right is back: standing guard, or crouching guard for lows.
             var guard = new InputFrame(
                 0,
@@ -640,6 +651,12 @@ namespace RFL.Tests
                 defenderFree = -1;
             for (int t = 0; t < presses.Length + 60; t++)
             {
+                if (kick && t == 1)
+                {
+                    s.P1.Mode = RobotMode.Attack;
+                    s.P1.Move = move;
+                    s.P1.MoveFrame = 0;
+                }
                 sim.Tick(ref s, t < presses.Length ? presses[t] : None, blocked ? guard : None);
                 for (int i = 0; i < s.EventCount; i++)
                     if (s.Event(i).Move == move)

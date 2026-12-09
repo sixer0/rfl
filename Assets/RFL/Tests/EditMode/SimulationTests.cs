@@ -210,8 +210,18 @@ namespace RFL.Tests
             Assert.GreaterOrEqual(blocks, 1);
         }
 
-        static readonly InputFrame A = new InputFrame(InputFrame.LeftKick, 0);
-        static readonly InputFrame B = new InputFrame(InputFrame.RightKick, 0);
+        /// <summary>
+        /// P1 starts a kick as a press on the first tick would. No button reaches a kick (C-0016, CM-13); the kicks
+        /// stay in the move table for tech moves, so these tests start them from state.
+        /// </summary>
+        static MatchState Kicking(MatchState s, MoveId kick)
+        {
+            s.P1.Mode = RobotMode.Attack;
+            s.P1.Move = kick;
+            s.P1.MoveFrame = 0;
+            return s;
+        }
+
         static readonly InputFrame P2Back = new InputFrame(0, InputFrame.Right);
         static readonly InputFrame P2DownBack = new InputFrame(
             0,
@@ -263,8 +273,8 @@ namespace RFL.Tests
         public void ALowKickHitsOnFrame15AndBeatsAStandingBlock()
         {
             var sim = NewSim();
-            var s = Close(sim);
-            var r = Count(sim, ref s, Script(60, (0, A)), 60, P2Back);
+            var s = Kicking(Close(sim), MoveId.LowKick);
+            var r = Count(sim, ref s, Script(60), 60, P2Back);
             Assert.AreEqual(1, r.hits, "a low goes under a standing guard");
             Assert.AreEqual(14, r.firstHitTick, "low kick hits on its 15th frame");
             Assert.AreEqual(1550 - 44, s.P2.Hp, "40 × 1.1");
@@ -274,8 +284,8 @@ namespace RFL.Tests
         public void CrouchingGuardStopsTheLowKick()
         {
             var sim = NewSim();
-            var s = Close(sim);
-            var r = Count(sim, ref s, Script(60, (0, A)), 60, P2DownBack);
+            var s = Kicking(Close(sim), MoveId.LowKick);
+            var r = Count(sim, ref s, Script(60), 60, P2DownBack);
             Assert.AreEqual(0, r.hits);
             Assert.AreEqual(1, r.blocks);
             Assert.AreEqual(1550, s.P2.Hp);
@@ -285,8 +295,8 @@ namespace RFL.Tests
         public void MidsHitACrouchingGuard()
         {
             var sim = NewSim();
-            var s = Close(sim);
-            var r = Count(sim, ref s, Script(60, (0, B)), 60, P2DownBack);
+            var s = Kicking(Close(sim), MoveId.BodyKick);
+            var r = Count(sim, ref s, Script(60), 60, P2DownBack);
             Assert.AreEqual(1, r.hits, "body kick is mid");
             Assert.AreEqual(16, r.firstHitTick, "body kick hits on its 17th frame");
 
@@ -299,8 +309,8 @@ namespace RFL.Tests
         public void StandingGuardStopsTheBodyKick()
         {
             var sim = NewSim();
-            var s = Close(sim);
-            var r = Count(sim, ref s, Script(60, (0, B)), 60, P2Back);
+            var s = Kicking(Close(sim), MoveId.BodyKick);
+            var r = Count(sim, ref s, Script(60), 60, P2Back);
             Assert.AreEqual(0, r.hits);
             Assert.AreEqual(1, r.blocks);
         }
