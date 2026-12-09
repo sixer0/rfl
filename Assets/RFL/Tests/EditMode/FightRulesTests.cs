@@ -14,6 +14,11 @@ namespace RFL.Tests
         static readonly InputFrame Y = new InputFrame(InputFrame.RightPunch, 0);
         static readonly InputFrame Right = new InputFrame(0, InputFrame.Right);
         static readonly InputFrame Left = new InputFrame(0, InputFrame.Left);
+        static readonly InputFrame LbRight = new InputFrame(
+            InputFrame.LeftBumper,
+            InputFrame.Right
+        );
+        static readonly InputFrame LbLeft = new InputFrame(InputFrame.LeftBumper, InputFrame.Left);
 
         static Simulation Sim(
             StarterType a = StarterType.Standard,
@@ -79,21 +84,17 @@ namespace RFL.Tests
         // ---------------------------------------------------------------- 1. controls and movement
 
         [Test]
-        public void DoubleTapWithin12FramesDashes()
+        public void LbForwardDashes()
         {
             var sim = Sim();
             var s = Fight(sim, -2000, 2000);
             bool dashed = false;
-            Run(sim, ref s, Script(40, (0, Right), (12, Right)), each: (t, st) =>
+            Run(sim, ref s, Script(20, (0, LbRight)), each: (t, st) =>
                 dashed |= st.P1.Mode == RobotMode.Dash
             );
             Assert.IsTrue(dashed);
             int moved = s.P1.X.ToMilli() + 2000;
-            Assert.That(
-                moved,
-                Is.InRange(1500, 1560),
-                "MIDDLE dash is 1,500 mm plus two tapped walk frames"
-            );
+            Assert.AreEqual(1500, moved, "MIDDLE dash is 1,500 mm");
             Assert.That(
                 s.P1.Stamina,
                 Is.InRange(1000 - Simulation.DashCost, 999),
@@ -102,28 +103,16 @@ namespace RFL.Tests
         }
 
         [Test]
-        public void SecondTapAt13FramesDoesNotDash()
-        {
-            var sim = Sim();
-            var s = Fight(sim, -2000, 2000);
-            bool dashed = false;
-            Run(sim, ref s, Script(40, (0, Right), (13, Right)), each: (t, st) =>
-                dashed |= st.P1.Mode == RobotMode.Dash
-            );
-            Assert.IsFalse(dashed);
-        }
-
-        [Test]
-        public void DoubleTapBackBackdashes()
+        public void LbBackBackdashes()
         {
             var sim = Sim();
             var s = Fight(sim, -500, 2500);
             bool backdashed = false;
-            Run(sim, ref s, Script(40, (0, Left), (6, Left)), each: (t, st) =>
+            Run(sim, ref s, Script(40, (0, LbLeft)), each: (t, st) =>
                 backdashed |= st.P1.Mode == RobotMode.Backdash
             );
             Assert.IsTrue(backdashed);
-            Assert.That(s.P1.X.ToMilli(), Is.InRange(-1760, -1690), "MIDDLE backdash is 1,200 mm");
+            Assert.AreEqual(-1700, s.P1.X.ToMilli(), "MIDDLE backdash is 1,200 mm");
         }
 
         [Test]
@@ -131,9 +120,9 @@ namespace RFL.Tests
         {
             var sim = Sim();
             var s = Fight(sim, -2000, 2000);
-            s.P1.Stamina = Simulation.DashCost - 20; // regenerates 3 a tick: still short two ticks later
+            s.P1.Stamina = Simulation.DashCost - 20;
             bool dashed = false;
-            Run(sim, ref s, Script(30, (0, Right), (2, Right)), each: (t, st) =>
+            Run(sim, ref s, Script(30, (0, LbRight)), each: (t, st) =>
                 dashed |= st.P1.Mode == RobotMode.Dash
             );
             Assert.IsFalse(dashed);
@@ -583,7 +572,7 @@ namespace RFL.Tests
             s.TimerTicks = 20; // the 20th tick (index 19) ends the round on time
             int dashesInRoundOver = 0;
             int staminaAtTimeOut = -1;
-            Run(sim, ref s, Script(180, (10, Right), (15, X), (19, Right)), null, (t, st) =>
+            Run(sim, ref s, Script(180, (15, X), (19, LbRight)), null, (t, st) =>
             {
                 if (t == 19)
                 {

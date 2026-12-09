@@ -231,5 +231,68 @@ namespace RFL.Tests
             Assert.AreEqual(AfterHolding(0, 0), AfterHolding(0, InputFrame.Down), "held");
             Assert.AreEqual(AfterHolding(0, 0), AfterTapping(0, InputFrame.Down), "tapped");
         }
+
+        // ---------------------------------------------------------------- CM-11: dodge on LB
+
+        static int Dashes(Func<int, InputFrame> p1, int ticks = 60)
+        {
+            var sim = Sim();
+            var s = Fight(sim, -2000, 2000);
+            int dashes = 0;
+            Run(sim, ref s, p1, ticks, (t, st) =>
+            {
+                for (int i = 0; i < st.EventCount; i++)
+                    dashes += st.Event(i).Type == SimEventType.Dash ? 1 : 0;
+            });
+            return dashes;
+        }
+
+        [Test]
+        public void LbAndForwardDashWhicheverComesFirst()
+        {
+            Assert.AreEqual(
+                1,
+                Dashes(t => new InputFrame(
+                    InputFrame.LeftBumper,
+                    t >= 5 ? InputFrame.Right : (byte)0
+                )),
+                "LB held, then forward"
+            );
+            Assert.AreEqual(
+                1,
+                Dashes(t => new InputFrame(
+                    t >= 5 ? InputFrame.LeftBumper : (byte)0,
+                    InputFrame.Right
+                )),
+                "walking forward, then LB"
+            );
+        }
+
+        [Test]
+        public void HoldingLbAndForwardDashesOnce()
+        {
+            Assert.AreEqual(
+                1,
+                Dashes(t => new InputFrame(InputFrame.LeftBumper, InputFrame.Right), 120)
+            );
+        }
+
+        [Test]
+        public void ADoubleTapNoLongerDashes()
+        {
+            Assert.AreEqual(
+                0,
+                Dashes(t => t == 0 || t == 6 ? new InputFrame(0, InputFrame.Right) : None)
+            );
+        }
+
+        [TestCase(InputFrame.Up)]
+        [TestCase(InputFrame.Down)]
+        public void LbWithUpOrDownDoesNothing(byte dir)
+        {
+            ulong idle = AfterHolding(0, 0);
+            Assert.AreEqual(idle, AfterHolding(InputFrame.LeftBumper, dir), "held");
+            Assert.AreEqual(idle, AfterTapping(InputFrame.LeftBumper, dir), "tapped");
+        }
     }
 }

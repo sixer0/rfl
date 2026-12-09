@@ -30,9 +30,7 @@ namespace RFL.Sim
         public byte PrevDirs;
         public byte BufButton;
         public int BufFrames;
-        public int FwdTapFrame;
-        public int BackTapFrame;
-        public sbyte PendingDash; // +1 dash, -1 backdash requested by a double tap this tick
+        public sbyte PendingDash; // +1 dash, -1 backdash requested by LB and a direction this tick
         public int ComboHits;
         public int ComboDamage;
         public int JuggleHits;

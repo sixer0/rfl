@@ -15,14 +15,15 @@ namespace RFL.Sim
         public const int OverloadQuietFrames = 60;
         public const int OverloadDrainPerTick = 4;
 
-        /// <summary>Edge-detects buttons and direction taps. A press that continues the current string is queued
-        /// at once; any other press waits in the 8-frame buffer. Two forward (back) taps within 12 frames request
-        /// a dash (backdash).</summary>
-        void ReadInput(ref MatchState s, ref RobotState r, InputFrame input)
+        /// <summary>Edge-detects buttons and directions. A press that continues the current string is queued
+        /// at once; any other press waits in the 8-frame buffer. LB with forward (back) requests a dash (backdash)
+        /// on the tick both are first held, whichever came first (CM-11).</summary>
+        void ReadInput(ref RobotState r, InputFrame input)
         {
-            // Only the face buttons start a move; a trigger or bumper never does.
-            byte pressed = (byte)(input.Buttons & ~r.PrevButtons & InputFrame.FaceButtons);
+            byte newButtons = (byte)(input.Buttons & ~r.PrevButtons);
             r.PrevButtons = input.Buttons;
+            // Only the face buttons start a move; a trigger or bumper never does.
+            byte pressed = (byte)(newButtons & InputFrame.FaceButtons);
             if (pressed != 0)
             {
                 byte b =
@@ -52,30 +53,15 @@ namespace RFL.Sim
             byte back = r.Facing > 0 ? InputFrame.Left : InputFrame.Right;
             byte tapped = (byte)(input.Dirs & ~r.PrevDirs);
             r.PrevDirs = input.Dirs;
-            if ((tapped & fwd) != 0)
-            {
-                if (s.Frame - r.FwdTapFrame <= DoubleTapFrames)
-                {
-                    r.PendingDash = 1;
-                    r.FwdTapFrame = -1000;
-                }
-                else
-                {
-                    r.FwdTapFrame = s.Frame;
-                }
-            }
-            if ((tapped & back) != 0)
-            {
-                if (s.Frame - r.BackTapFrame <= DoubleTapFrames)
-                {
-                    r.PendingDash = -1;
-                    r.BackTapFrame = -1000;
-                }
-                else
-                {
-                    r.BackTapFrame = s.Frame;
-                }
-            }
+            if (!input.Has(InputFrame.LeftBumper))
+                return;
+            // A new LB counts every held direction; a held LB counts only a new one. LB alone (sway) and LB with
+            // up or down (sideways) are later (CM-11), so they do nothing.
+            byte dodge = (newButtons & InputFrame.LeftBumper) != 0 ? input.Dirs : tapped;
+            if ((dodge & fwd) != 0)
+                r.PendingDash = 1;
+            else if ((dodge & back) != 0)
+                r.PendingDash = -1;
         }
 
         /// <summary>Parabola height in metres at frame f of n, peaking at peakMm.</summary>

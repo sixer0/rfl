@@ -241,7 +241,7 @@ literal is added. Compared by an AI-RAF research agent against the extracted man
 - `Assets/RFL/Sim/Simulation.Rounds.cs:13`: RoundSeconds = 90; manual: 90 s (17.2 Table 17.4, p. 291) (C-0005, DN-003; to data in APP-005)
 - `Assets/RFL/Sim/Simulation.Rounds.cs:14`: WinsNeeded = 3; manual: first to 3 (17.2 Table 17.4, p. 291) (C-0005, DN-003; to data in APP-005)
 - `Assets/RFL/Sim/Simulation.cs:14`: BufferFrames = 8; manual: 8 f (17.2 Table 17.2, p. 290) (C-0005, DN-003; to data in APP-005)
-- `Assets/RFL/Sim/Simulation.cs:15`: DoubleTapFrames = 12; manual: 12 f (17.2 Table 17.2, p. 290) (C-0005, DN-003; to data in APP-005)
+- `Assets/RFL/Sim/Simulation.cs:15`: DoubleTapFrames = 12; manual: 12 f (17.2 Table 17.2, p. 290) (C-0005, DN-003; to data in APP-005); removed 2026-12-09, the dash is on LB (C-0016, CM-11)
 - `Assets/RFL/Sim/StatusRules.cs:7`: BrokenArmRecovery = 2; manual: +2 f (17.5 Procedure 17.9, p. 296) (C-0005, DN-003; to data in APP-005)
 - `Assets/RFL/Sim/StatusRules.cs:9`: BrokenHeadDrainPermille = 500; manual: head broken halves drain (500 ‰) (17.5 Procedure 17.8, p. 296) (C-0005, DN-003; to data in APP-005)
 - `Assets/RFL/Sim/StatusRules.cs:10`: LowStaminaPermille = 200; manual: 20 % of pool (200 ‰) (17.2 Table 17.3, p. 290) (C-0005, DN-003; to data in APP-005)
