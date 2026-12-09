@@ -5,6 +5,7 @@ tuning window; close or date each line before the next gate. IDs match the revie
 
 ## In main
 
+- `tools/watchdog.sh:142`: comment says a shallow or partial clone gives missing files; a partial clone fetches them, so it is a shallow clone or an unreachable remote (NIT; finder: C-BUD review, PR 31)
 - `tools/ci_handoff.md`: on a wanted drop of the minimum, core-minimum and through it core-tests are red, not one job (Y1, N19-4; finder: review agents, PR 19)
 - `docs/2026-11-24_rfl-timeline-github/project-fighter-intake.md:35`: APP-001 row lists scenes and ProjectSetup.cs, which are in PR 8 (3.2; finder: review agent A)
 - `docs/2026-11-24_rfl-timeline-github/project-fighter-intake.md:28, 37, 92`: SeededRandom called ported; it is new code (3.3; finder: review agent A)

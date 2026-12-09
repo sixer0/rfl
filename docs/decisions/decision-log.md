@@ -9,6 +9,19 @@ Newest on top. DN-001 to DN-011 were drafted by C-BUD on 2026-11-30. How an acce
 - An entry with two deciders is in force only when both lines are there. An unanswered item stays open.
 
 ```text
+DN-016 | 2026-12-07 | decider: BUD (adds four buttons to InputFrame, as card C-0016 asks for any InputFrame change)
+InputFrame gains LB, RB, LT and RT as four new button bits; the keyboard maps them one to one.
+Options: questions 1 and 6 of the C-0016 controls table, which Rafif gave to Budi directly; the table itself stays
+outside this repository. Budi asked C-BUD to answer them as recommended (7 Dec).
+Evidence: Assets/RFL/Sim/InputFrame.cs: Buttons is a byte and uses four bits (X, Y, A, B), so four bits are free.
+Choice: LB, RB, LT and RT take the four free bits of InputFrame.Buttons; the struct keeps its size and layout.
+FightInput fills them from pad and keyboard and the pad-keyboard parity test covers them (APP-032 box 2). Keyboard:
+movement WASD or arrows, U I J K for the four attack buttons as before, LB = Y, LT = H, RB = O, RT = L. Where the
+design document names other keys, the design document wins. An action the simulation does not have yet ignores its
+bit, with a test that the bit changes no state; each action is wired when its ticket lands.
+Revisit: when an action needs a fifth new button, or when the design document names keyboard keys.
+Status: BUD, 2026-12-07, answer given on PR 30 (comment of 7 Dec), recorded by C-BUD. In force when Budi merges this line.
+
 DN-015 | 2026-12-04 | decider: BUD (directive as repository admin; adds an exception to "main moves only by merged pull requests" in GIT-WORKFLOW.md)
 The project timetable lives in docs/timeline/ and Budi updates it by pushing directly to main; nothing else is pushed directly.
 Options (option picker, 4 Dec): who pushes directly: "Hanya Budi" vs Budi and Rafif on a separate branch vs Rafif through
