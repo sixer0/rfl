@@ -251,11 +251,12 @@ namespace RFL.Sim
                 }
             }
 
-            r.Blocking = input.Holds(back);
+            // Hold LT to block (CM-08); down with it makes the block low. Holding back only walks back.
+            r.Blocking = input.Has(InputFrame.LeftTrigger);
             r.Crouching = input.Holds(InputFrame.Down);
-            if (r.Crouching)
+            if (r.Crouching || r.Blocking)
             {
-                r.Mode = RobotMode.Idle; // crouching robots do not walk
+                r.Mode = RobotMode.Idle; // blocking and crouching robots do not walk
             }
             else if (input.Holds(forward))
             {

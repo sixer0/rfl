@@ -63,7 +63,7 @@ namespace RFL.Sim
                     || d.Mode == RobotMode.Walk
                     || d.Mode == RobotMode.Blockstun
                 );
-            // Standing guard stops highs and mids; crouching guard (down-back) stops lows only.
+            // Standing guard stops highs and mids; crouching guard (LT + down) stops lows only.
             if (guarding && (m.Level == HitLevel.Low ? d.Crouching : !d.Crouching))
             {
                 d.Mode = RobotMode.Blockstun;

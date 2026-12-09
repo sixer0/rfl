@@ -194,11 +194,11 @@ namespace RFL.Tests
         }
 
         [Test]
-        public void HoldingBackBlocksTheCombo()
+        public void HoldingLtBlocksTheCombo()
         {
             var sim = NewSim();
             var s = Close(sim);
-            var back = new InputFrame(0, InputFrame.Right); // P2 faces left, so right is back
+            var back = new InputFrame(InputFrame.LeftTrigger, 0); // block on LT (C-0016, CM-08)
             int blocks = 0;
             Run(sim, ref s, Script(90, (0, X), (6, Y), (14, X)), 90, back, (t, st) =>
             {
@@ -222,10 +222,11 @@ namespace RFL.Tests
             return s;
         }
 
-        static readonly InputFrame P2Back = new InputFrame(0, InputFrame.Right);
-        static readonly InputFrame P2DownBack = new InputFrame(
-            0,
-            InputFrame.Right | InputFrame.Down
+        // Guards (C-0016, CM-08): LT is a standing guard, LT + down a crouching guard.
+        static readonly InputFrame P2Guard = new InputFrame(InputFrame.LeftTrigger, 0);
+        static readonly InputFrame P2LowGuard = new InputFrame(
+            InputFrame.LeftTrigger,
+            InputFrame.Down
         );
 
         static (int hits, int blocks, int firstHitTick) Count(
@@ -274,7 +275,7 @@ namespace RFL.Tests
         {
             var sim = NewSim();
             var s = Kicking(Close(sim), MoveId.LowKick);
-            var r = Count(sim, ref s, Script(60), 60, P2Back);
+            var r = Count(sim, ref s, Script(60), 60, P2Guard);
             Assert.AreEqual(1, r.hits, "a low goes under a standing guard");
             Assert.AreEqual(14, r.firstHitTick, "low kick hits on its 15th frame");
             Assert.AreEqual(1550 - 44, s.P2.Hp, "40 × 1.1");
@@ -285,7 +286,7 @@ namespace RFL.Tests
         {
             var sim = NewSim();
             var s = Kicking(Close(sim), MoveId.LowKick);
-            var r = Count(sim, ref s, Script(60), 60, P2DownBack);
+            var r = Count(sim, ref s, Script(60), 60, P2LowGuard);
             Assert.AreEqual(0, r.hits);
             Assert.AreEqual(1, r.blocks);
             Assert.AreEqual(1550, s.P2.Hp);
@@ -296,12 +297,12 @@ namespace RFL.Tests
         {
             var sim = NewSim();
             var s = Kicking(Close(sim), MoveId.BodyKick);
-            var r = Count(sim, ref s, Script(60), 60, P2DownBack);
+            var r = Count(sim, ref s, Script(60), 60, P2LowGuard);
             Assert.AreEqual(1, r.hits, "body kick is mid");
             Assert.AreEqual(16, r.firstHitTick, "body kick hits on its 17th frame");
 
             s = Close(sim);
-            r = Count(sim, ref s, Script(60, (0, X)), 60, P2DownBack);
+            r = Count(sim, ref s, Script(60, (0, X)), 60, P2LowGuard);
             Assert.AreEqual(1, r.hits, "punches are mid");
         }
 
@@ -310,7 +311,7 @@ namespace RFL.Tests
         {
             var sim = NewSim();
             var s = Kicking(Close(sim), MoveId.BodyKick);
-            var r = Count(sim, ref s, Script(60), 60, P2Back);
+            var r = Count(sim, ref s, Script(60), 60, P2Guard);
             Assert.AreEqual(0, r.hits);
             Assert.AreEqual(1, r.blocks);
         }
@@ -453,9 +454,9 @@ namespace RFL.Tests
         // held for 8 ticks so robots walk into range and fight; changed every tick, they never touch.
         // A different hash means the simulation's results changed: update these constants only on purpose, with
         // the reason in the pull request. APP-004 reuses them.
-        const ulong GoldenHashRound1 = 0xF5B1832607351139UL;
-        const int GoldenTicksRound1 = 5694;
-        const int GoldenContactsRound1 = 7;
+        const ulong GoldenHashRound1 = 0xFB566F5B0923AB25UL;
+        const int GoldenTicksRound1 = 5668;
+        const int GoldenContactsRound1 = 3;
         const int InputHoldTicks = 8;
 
         [Test]

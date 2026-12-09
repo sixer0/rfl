@@ -86,7 +86,6 @@ namespace RFL.Tests
             Assert.AreEqual(0x0F, InputFrame.FaceButtons);
         }
 
-        [TestCase(InputFrame.LeftTrigger)]
         [TestCase(InputFrame.RightTrigger)]
         [TestCase(InputFrame.LeftBumper)]
         [TestCase(InputFrame.RightBumper)]
@@ -172,6 +171,46 @@ namespace RFL.Tests
                 }
             }
             Assert.Greater(attacks, 100, "the random input does start moves");
+        }
+
+        // ---------------------------------------------------------------- CM-08: block on LT
+
+        static (int hits, int blocks, int p2Mm) JabAgainst(InputFrame p2)
+        {
+            var sim = Sim();
+            var s = Fight(sim);
+            int hits = 0,
+                blocks = 0;
+            for (int t = 0; t < 40; t++)
+            {
+                sim.Tick(ref s, t == 0 ? new InputFrame(InputFrame.LeftPunch, 0) : None, p2);
+                for (int i = 0; i < s.EventCount; i++)
+                {
+                    hits += s.Event(i).Type == SimEventType.Hit ? 1 : 0;
+                    blocks += s.Event(i).Type == SimEventType.Block ? 1 : 0;
+                }
+            }
+            return (hits, blocks, s.P2.X.ToMilli());
+        }
+
+        [Test]
+        public void LtBlocksAndStandsStill()
+        {
+            // P2 stands on the right, so right is back for it.
+            var r = JabAgainst(new InputFrame(InputFrame.LeftTrigger, InputFrame.Right));
+            Assert.AreEqual((0, 1), (r.hits, r.blocks));
+            Assert.That(
+                r.p2Mm,
+                Is.InRange(650, 800),
+                "no walking while blocking; only the pushback"
+            );
+        }
+
+        [Test]
+        public void HoldingBackOnlyWalksBack()
+        {
+            var r = JabAgainst(new InputFrame(0, InputFrame.Right));
+            Assert.AreEqual((1, 0), (r.hits, r.blocks), "back is no guard");
         }
     }
 }

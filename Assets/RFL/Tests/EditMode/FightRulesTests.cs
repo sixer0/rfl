@@ -366,7 +366,7 @@ namespace RFL.Tests
             var sim = Sim();
             var s = Fight(sim);
             int arm = s.P2.PartArmR;
-            var back = new InputFrame(0, InputFrame.Right);
+            var back = new InputFrame(InputFrame.LeftTrigger, 0); // block on LT (C-0016, CM-08)
             var p2 = new InputFrame[30];
             for (int i = 0; i < p2.Length; i++)
                 p2[i] = back;
@@ -635,12 +635,10 @@ namespace RFL.Tests
                 _ => Script(80), // a kick: started from state on tick 1, since no button reaches it (CM-13)
             };
             bool kick = move == MoveId.LowKick || move == MoveId.BodyKick;
-            // P2 stands on the right, so holding right is back: standing guard, or crouching guard for lows.
+            // P2 holds LT: a standing guard, or with down a crouching guard for lows (C-0016, CM-08).
             var guard = new InputFrame(
-                0,
-                move == MoveId.LowKick
-                    ? (byte)(InputFrame.Right | InputFrame.Down)
-                    : InputFrame.Right
+                InputFrame.LeftTrigger,
+                move == MoveId.LowKick ? InputFrame.Down : (byte)0
             );
             var sim = Sim();
             // The blocked jab and cross push P2 back; the uppercut's short reach needs a closer start.
