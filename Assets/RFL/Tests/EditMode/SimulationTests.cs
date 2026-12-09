@@ -438,12 +438,12 @@ namespace RFL.Tests
         public void ComboScaleKeepsItsValues(int comboIndex, int permille) =>
             Assert.AreEqual(permille, Simulation.ScaleFor(comboIndex));
 
-        // 7.7: the full input set (every button and direction bit, & 15) over one whole round: from NewMatch
+        // 7.7: the full input set (every button bit and every direction bit, & 15) over one whole round: from NewMatch
         // until the round ends and RoundOver hands over (to the corner break, or MatchOver). Each random input is
         // held for 8 ticks so robots walk into range and fight; changed every tick, they never touch.
         // A different hash means the simulation's results changed: update these constants only on purpose, with
         // the reason in the pull request. APP-004 reuses them.
-        const ulong GoldenHashRound1 = 0xDA615D6D2D1B196EUL;
+        const ulong GoldenHashRound1 = 0x0495F656B2EB12EEUL;
         const int GoldenTicksRound1 = 6069;
         const int GoldenContactsRound1 = 61;
         const int InputHoldTicks = 8;
@@ -465,7 +465,7 @@ namespace RFL.Tests
             InputFrame Next()
             {
                 lcg = lcg * 1664525u + 1013904223u;
-                return new InputFrame((byte)((lcg >> 24) & 15), (byte)((lcg >> 16) & 15));
+                return new InputFrame((byte)(lcg >> 24), (byte)((lcg >> 16) & 15));
             }
             InputFrame in1 = default,
                 in2 = default;

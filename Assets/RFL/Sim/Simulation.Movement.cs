@@ -20,7 +20,8 @@ namespace RFL.Sim
         /// a dash (backdash).</summary>
         void ReadInput(ref MatchState s, ref RobotState r, InputFrame input)
         {
-            byte pressed = (byte)(input.Buttons & ~r.PrevButtons);
+            // Only the face buttons start a move; a trigger or bumper never does.
+            byte pressed = (byte)(input.Buttons & ~r.PrevButtons & InputFrame.FaceButtons);
             r.PrevButtons = input.Buttons;
             if (pressed != 0)
             {
