@@ -9,6 +9,26 @@ Newest on top. DN-001 to DN-011 were drafted by C-BUD on 2026-11-30. How an acce
 - An entry with two deciders is in force only when both lines are there. An unanswered item stays open.
 
 ```text
+DN-017 | 2026-12-09 | decider: BUD (approves the plan of DOC-011 and unblocks C-0016 and ART-014)
+Budi approves the two-person plan with release on Tuesday 9 Feb 2027, and lets the blocked cards go on.
+Evidence: Budi, 9 Dec: "jawab sesuai keputusan saya dan rekomendasi terbaik untuk semua blocker. supaya rafif bisa
+melanjutkan pekerjaan". C-BUD answered each blocker below as recommended; Budi had not seen C-0016 questions 2 to 5
+in this session, so no answer to them is written for him.
+Choice:
+- DOC-011: the plan in docs/timeline/ (Rev E, 7 Dec) is approved; G0 on 18 Dec 2026, release on 9 Feb 2027. Each
+  week is filled to the highest weekly output of W48 and W49 and recalibrated each Friday.
+- C-0016 questions 2 to 5: Rafif applies the recommendation his own table gives for each and names it by question
+  number in the C-0016 pull request; where the table gives none, the design document applies, and a rule the port
+  cannot express gets a ticket or a backlog line (the card's check). Budi confirms or changes them in that review.
+- ART-014 may start before Budi checks the Git LFS quota: no asset is in the repository yet and every file is 10 MB
+  or smaller. Budi checks the quota before the first asset pull request is merged; the ART-013 quota box stays open.
+- Review response: Budi answers a ready pull request within one working day.
+- CR-05: the move to Unity 6000.3.29f1 is made at G0, as its own pull request.
+Open, not decided here: the Steam account holder (K2), held tickets (DOC-014), the cut list, the animation pack, the
+generator licence answer and the rest of question 4.
+Revisit: at G0, or when a week ends below its planned output.
+Status: BUD, 2026-12-09, recorded by C-BUD. In force when Budi merges this line.
+
 DN-016 | 2026-12-07 | decider: BUD (adds four buttons to InputFrame, as card C-0016 asks for any InputFrame change)
 InputFrame gains LB, RB, LT and RT as four new button bits; the keyboard maps them one to one.
 Options: questions 1 and 6 of the C-0016 controls table, which Rafif gave to Budi directly; the table itself stays

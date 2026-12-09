@@ -58,7 +58,7 @@ movement first, it can be added later on improvement cycle". APP-036 removes the
 - PR 30: Budi approved the C-0016 controls table; its content stays outside this repository.
 - PR 30, APP-032 box 1: ticked on FightInput.Sample() and its tests; the APP-033 PlayMode test proves the call once
   per tick, right before Simulation.Tick. The APP-033 driver may bind a returning pad again or tell the player.
-- C-0016 questions 1 and 6: see DN-016. Questions 2 to 5 are open.
+- C-0016 questions 1 and 6: see DN-016. Questions 2 to 5: see DN-017 (9 Dec).
 
 10 | 2026-12-09 | RAF + AI-RAF | card C-0006 | The final main character has three variants; which are in the release,
 which class, which skeleton?
