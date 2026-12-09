@@ -86,7 +86,6 @@ namespace RFL.Tests
             Assert.AreEqual(0x0F, InputFrame.FaceButtons);
         }
 
-        [TestCase(InputFrame.RightTrigger)]
         [TestCase(InputFrame.LeftBumper)]
         [TestCase(InputFrame.RightBumper)]
         [TestCase((byte)(InputFrame.LeftBumper | InputFrame.RightBumper))]
@@ -211,6 +210,26 @@ namespace RFL.Tests
         {
             var r = JabAgainst(new InputFrame(0, InputFrame.Right));
             Assert.AreEqual((1, 0), (r.hits, r.blocks), "back is no guard");
+        }
+
+        // ---------------------------------------------------------------- CM-10: duck on RT
+
+        [Test]
+        public void RtDucksAndStandsStill()
+        {
+            var sim = Sim();
+            var s = Fight(sim, -2000, 2000);
+            Run(sim, ref s, t => new InputFrame(InputFrame.RightTrigger, InputFrame.Right), 30);
+            Assert.IsTrue(s.P1.Crouching);
+            Assert.IsFalse(s.P1.Blocking, "a duck is no guard");
+            Assert.AreEqual(-2000, s.P1.X.ToMilli(), "ducking robots do not walk");
+        }
+
+        [Test]
+        public void DownAloneDoesNothing()
+        {
+            Assert.AreEqual(AfterHolding(0, 0), AfterHolding(0, InputFrame.Down), "held");
+            Assert.AreEqual(AfterHolding(0, 0), AfterTapping(0, InputFrame.Down), "tapped");
         }
     }
 }

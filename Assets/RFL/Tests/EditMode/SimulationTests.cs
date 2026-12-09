@@ -454,9 +454,9 @@ namespace RFL.Tests
         // held for 8 ticks so robots walk into range and fight; changed every tick, they never touch.
         // A different hash means the simulation's results changed: update these constants only on purpose, with
         // the reason in the pull request. APP-004 reuses them.
-        const ulong GoldenHashRound1 = 0xFB566F5B0923AB25UL;
-        const int GoldenTicksRound1 = 5668;
-        const int GoldenContactsRound1 = 3;
+        const ulong GoldenHashRound1 = 0x4A45D84C5C222C08UL;
+        const int GoldenTicksRound1 = 5653;
+        const int GoldenContactsRound1 = 1;
         const int InputHoldTicks = 8;
 
         [Test]
