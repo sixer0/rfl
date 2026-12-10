@@ -48,8 +48,6 @@ namespace RFL.Sim
                 PartArmR = keep.PartArmR,
                 PartLegs = keep.PartLegs,
                 KodThisRound = keep.KodThisRound,
-                FwdTapFrame = -1000,
-                BackTapFrame = -1000,
             };
         }
 

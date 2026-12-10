@@ -12,10 +12,13 @@ namespace RFL.Tests
         static readonly InputFrame None = default;
         static readonly InputFrame X = new InputFrame(InputFrame.LeftPunch, 0);
         static readonly InputFrame Y = new InputFrame(InputFrame.RightPunch, 0);
-        static readonly InputFrame A = new InputFrame(InputFrame.LeftKick, 0);
         static readonly InputFrame Right = new InputFrame(0, InputFrame.Right);
         static readonly InputFrame Left = new InputFrame(0, InputFrame.Left);
-        static readonly InputFrame Up = new InputFrame(0, InputFrame.Up);
+        static readonly InputFrame LbRight = new InputFrame(
+            InputFrame.LeftBumper,
+            InputFrame.Right
+        );
+        static readonly InputFrame LbLeft = new InputFrame(InputFrame.LeftBumper, InputFrame.Left);
 
         static Simulation Sim(
             StarterType a = StarterType.Standard,
@@ -81,21 +84,17 @@ namespace RFL.Tests
         // ---------------------------------------------------------------- 1. controls and movement
 
         [Test]
-        public void DoubleTapWithin12FramesDashes()
+        public void LbForwardDashes()
         {
             var sim = Sim();
             var s = Fight(sim, -2000, 2000);
             bool dashed = false;
-            Run(sim, ref s, Script(40, (0, Right), (12, Right)), each: (t, st) =>
+            Run(sim, ref s, Script(20, (0, LbRight)), each: (t, st) =>
                 dashed |= st.P1.Mode == RobotMode.Dash
             );
             Assert.IsTrue(dashed);
             int moved = s.P1.X.ToMilli() + 2000;
-            Assert.That(
-                moved,
-                Is.InRange(1500, 1560),
-                "MIDDLE dash is 1,500 mm plus two tapped walk frames"
-            );
+            Assert.AreEqual(1500, moved, "MIDDLE dash is 1,500 mm");
             Assert.That(
                 s.P1.Stamina,
                 Is.InRange(1000 - Simulation.DashCost, 999),
@@ -104,28 +103,16 @@ namespace RFL.Tests
         }
 
         [Test]
-        public void SecondTapAt13FramesDoesNotDash()
-        {
-            var sim = Sim();
-            var s = Fight(sim, -2000, 2000);
-            bool dashed = false;
-            Run(sim, ref s, Script(40, (0, Right), (13, Right)), each: (t, st) =>
-                dashed |= st.P1.Mode == RobotMode.Dash
-            );
-            Assert.IsFalse(dashed);
-        }
-
-        [Test]
-        public void DoubleTapBackBackdashes()
+        public void LbBackBackdashes()
         {
             var sim = Sim();
             var s = Fight(sim, -500, 2500);
             bool backdashed = false;
-            Run(sim, ref s, Script(40, (0, Left), (6, Left)), each: (t, st) =>
+            Run(sim, ref s, Script(40, (0, LbLeft)), each: (t, st) =>
                 backdashed |= st.P1.Mode == RobotMode.Backdash
             );
             Assert.IsTrue(backdashed);
-            Assert.That(s.P1.X.ToMilli(), Is.InRange(-1760, -1690), "MIDDLE backdash is 1,200 mm");
+            Assert.AreEqual(-1700, s.P1.X.ToMilli(), "MIDDLE backdash is 1,200 mm");
         }
 
         [Test]
@@ -133,51 +120,31 @@ namespace RFL.Tests
         {
             var sim = Sim();
             var s = Fight(sim, -2000, 2000);
-            s.P1.Stamina = Simulation.DashCost - 20; // regenerates 3 a tick: still short two ticks later
+            s.P1.Stamina = Simulation.DashCost - 20;
             bool dashed = false;
-            Run(sim, ref s, Script(30, (0, Right), (2, Right)), each: (t, st) =>
+            Run(sim, ref s, Script(30, (0, LbRight)), each: (t, st) =>
                 dashed |= st.P1.Mode == RobotMode.Dash
             );
             Assert.IsFalse(dashed);
         }
 
         [Test]
-        public void HoldingUpJumpsAndLowsWhiff()
+        public void LowsWhiffOverAJump()
         {
+            // No input starts a jump (C-0016, CM-03); the jump stays for tech moves, so start it from state.
             var sim = Sim();
             var s = Fight(sim);
-            var p1 = new InputFrame[80];
-            for (int i = 0; i < 12; i++)
-                p1[i] = Up;
+            s.P1.Mode = RobotMode.Jump;
+            s.P2.Mode = RobotMode.Attack;
+            s.P2.Move = MoveId.LowKick;
+            s.P2.MoveFrame = 1;
             float peak = 0;
-            int jumpTick = -1;
-            Run(sim, ref s, p1, Script(80, (10, A)), (t, st) =>
-            {
-                if (jumpTick < 0 && st.P1.Mode == RobotMode.Jump)
-                    jumpTick = t;
-                peak = Math.Max(peak, st.P1.Y.ToMilli());
-            });
-            Assert.AreEqual(
-                Simulation.TapWindowFrames,
-                jumpTick,
-                "up held past the 6-frame tap window"
+            Run(sim, ref s, new InputFrame[80], each: (t, st) =>
+                peak = Math.Max(peak, st.P1.Y.ToMilli())
             );
             Assert.That(peak, Is.InRange(690, 700), "MIDDLE jump peaks at 700 mm");
             Assert.AreEqual(1550, s.P1.Hp, "the low kick passes under the jump");
             Assert.AreEqual(RobotMode.Idle, s.P1.Mode, "landed and recovered");
-        }
-
-        [Test]
-        public void TapUpDoesNotJump()
-        {
-            var sim = Sim();
-            var s = Fight(sim);
-            bool jumped = false;
-            var p1 = new InputFrame[30];
-            for (int i = 0; i < 4; i++)
-                p1[i] = Up;
-            Run(sim, ref s, p1, each: (t, st) => jumped |= st.P1.Mode == RobotMode.Jump);
-            Assert.IsFalse(jumped, "a tap is reserved for sidestep");
         }
 
         // ---------------------------------------------------------------- 2–3. contact and reactions
@@ -360,15 +327,21 @@ namespace RFL.Tests
             s.P2.PartTorso = 1;
             s.P2.PartLegs = 1;
             int broken = 0;
-            var p1 = Script(200, (0, X), (60, Y), (130, A));
+            var p1 = Script(130, (0, X), (60, Y));
             for (int i = 100; i < 112; i++)
                 p1[i] = Right; // close the distance the stumble opened
-            Run(sim, ref s, p1, each: (t, st) =>
+            Action<int, MatchState> count = (t, st) =>
             {
                 for (int i = 0; i < st.EventCount; i++)
                     if (st.Event(i).Type == SimEventType.PartBroken)
                         broken++;
-            });
+            };
+            Run(sim, ref s, p1, each: count);
+            // Then a low kick to the legs, started from state: no button reaches a kick (C-0016, CM-13).
+            s.P1.Mode = RobotMode.Attack;
+            s.P1.Move = MoveId.LowKick;
+            s.P1.MoveFrame = 0;
+            Run(sim, ref s, new InputFrame[70], each: count);
             Assert.AreEqual(0, s.P2.PartHead, "jab breaks the head");
             Assert.AreEqual(0, s.P2.PartTorso, "straight breaks the torso");
             Assert.AreEqual(1, s.P2.PartLegs, "a third part stops one step short (REQ-060)");
@@ -382,7 +355,7 @@ namespace RFL.Tests
             var sim = Sim();
             var s = Fight(sim);
             int arm = s.P2.PartArmR;
-            var back = new InputFrame(0, InputFrame.Right);
+            var back = new InputFrame(InputFrame.LeftTrigger, 0); // block on LT (C-0016, CM-08)
             var p2 = new InputFrame[30];
             for (int i = 0; i < p2.Length; i++)
                 p2[i] = back;
@@ -599,7 +572,7 @@ namespace RFL.Tests
             s.TimerTicks = 20; // the 20th tick (index 19) ends the round on time
             int dashesInRoundOver = 0;
             int staminaAtTimeOut = -1;
-            Run(sim, ref s, Script(180, (10, Right), (15, X), (19, Right)), null, (t, st) =>
+            Run(sim, ref s, Script(180, (15, X), (19, LbRight)), null, (t, st) =>
             {
                 if (t == 19)
                 {
@@ -634,6 +607,10 @@ namespace RFL.Tests
         [TestCase(MoveId.LowKick, true, -10)] // 12 - (2 + 20)
         [TestCase(MoveId.BodyKick, false, 0)] // 24 - (2 + 22)
         [TestCase(MoveId.BodyKick, true, -10)] // 14 - (2 + 22)
+        [TestCase(MoveId.HeavyLeft, false, -6)] // the low kick's numbers (C-0016, CM-06)
+        [TestCase(MoveId.HeavyLeft, true, -10)]
+        [TestCase(MoveId.HeavyRight, false, 0)] // the body kick's numbers
+        [TestCase(MoveId.HeavyRight, true, -10)]
         public void FrameAdvantageMatchesTheMoveData(MoveId move, bool blocked, int expected)
         {
             var presses = move switch
@@ -642,15 +619,15 @@ namespace RFL.Tests
                 MoveId.Cross => Script(80, (1, X), (3, Y)),
                 MoveId.Uppercut => Script(90, (1, X), (3, Y), (14, X)),
                 MoveId.Straight => Script(80, (1, Y)),
-                MoveId.LowKick => Script(80, (1, A)),
-                _ => Script(80, (1, new InputFrame(InputFrame.RightKick, 0))),
+                MoveId.HeavyLeft => Script(80, (1, new InputFrame(InputFrame.LeftHeavy, 0))),
+                MoveId.HeavyRight => Script(80, (1, new InputFrame(InputFrame.RightHeavy, 0))),
+                _ => Script(80), // a kick: started from state on tick 1, since no button reaches it (CM-13)
             };
-            // P2 stands on the right, so holding right is back: standing guard, or crouching guard for lows.
+            bool kick = move == MoveId.LowKick || move == MoveId.BodyKick;
+            // P2 holds LT: a standing guard, or with down a crouching guard for lows (C-0016, CM-08).
             var guard = new InputFrame(
-                0,
-                move == MoveId.LowKick
-                    ? (byte)(InputFrame.Right | InputFrame.Down)
-                    : InputFrame.Right
+                InputFrame.LeftTrigger,
+                move == MoveId.LowKick ? InputFrame.Down : (byte)0
             );
             var sim = Sim();
             // The blocked jab and cross push P2 back; the uppercut's short reach needs a closer start.
@@ -661,6 +638,12 @@ namespace RFL.Tests
                 defenderFree = -1;
             for (int t = 0; t < presses.Length + 60; t++)
             {
+                if (kick && t == 1)
+                {
+                    s.P1.Mode = RobotMode.Attack;
+                    s.P1.Move = move;
+                    s.P1.MoveFrame = 0;
+                }
                 sim.Tick(ref s, t < presses.Length ? presses[t] : None, blocked ? guard : None);
                 for (int i = 0; i < s.EventCount; i++)
                     if (s.Event(i).Move == move)

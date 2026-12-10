@@ -6,7 +6,7 @@ namespace RFL.Sim
     {
         public const int DashCost = 50; // stamina ▲ (PF sheet #51: movement costs, normal attacks are free)
         public const int BackdashCost = 50;
-        public const int JumpCost = 60;
+        public const int JumpCost = 60; // no input starts a jump (C-0016, CM-03); kept for tech moves later
         public const int BackWalkPermille = 800;
         public const int WakeUpFrames = 20;
         public const int KnockdownFrames = 40;
@@ -15,20 +15,25 @@ namespace RFL.Sim
         public const int OverloadQuietFrames = 60;
         public const int OverloadDrainPerTick = 4;
 
-        /// <summary>Edge-detects buttons and direction taps. A press that continues the current string is queued
-        /// at once; any other press waits in the 8-frame buffer. Two forward (back) taps within 12 frames request
-        /// a dash (backdash).</summary>
-        void ReadInput(ref MatchState s, ref RobotState r, InputFrame input)
+        /// <summary>Edge-detects buttons and directions. A press that continues the current string is queued
+        /// at once; any other press waits in the 8-frame buffer. LB with forward (back) requests a dash (backdash)
+        /// on the tick both are first held, whichever came first (CM-11).</summary>
+        void ReadInput(ref RobotState r, InputFrame input)
         {
-            byte pressed = (byte)(input.Buttons & ~r.PrevButtons);
+            byte newButtons = (byte)(input.Buttons & ~r.PrevButtons);
             r.PrevButtons = input.Buttons;
+            // RB with a punch is a tech move (CM-12) and LB with RB a grapple (CM-14), both later: while RB is
+            // held, neither a punch nor a dodge starts.
+            bool rb = input.Has(InputFrame.RightBumper);
+            // Only the face buttons start a move; a trigger or bumper never does.
+            byte pressed = rb ? (byte)0 : (byte)(newButtons & InputFrame.FaceButtons);
             if (pressed != 0)
             {
                 byte b =
                     (pressed & InputFrame.LeftPunch) != 0 ? InputFrame.LeftPunch
                     : (pressed & InputFrame.RightPunch) != 0 ? InputFrame.RightPunch
-                    : (pressed & InputFrame.LeftKick) != 0 ? InputFrame.LeftKick
-                    : InputFrame.RightKick;
+                    : (pressed & InputFrame.LeftHeavy) != 0 ? InputFrame.LeftHeavy
+                    : InputFrame.RightHeavy;
                 bool queued = false;
                 if (r.Mode == RobotMode.Attack && !r.LinkQueued)
                 {
@@ -51,31 +56,15 @@ namespace RFL.Sim
             byte back = r.Facing > 0 ? InputFrame.Left : InputFrame.Right;
             byte tapped = (byte)(input.Dirs & ~r.PrevDirs);
             r.PrevDirs = input.Dirs;
-            if ((tapped & fwd) != 0)
-            {
-                if (s.Frame - r.FwdTapFrame <= DoubleTapFrames)
-                {
-                    r.PendingDash = 1;
-                    r.FwdTapFrame = -1000;
-                }
-                else
-                {
-                    r.FwdTapFrame = s.Frame;
-                }
-            }
-            if ((tapped & back) != 0)
-            {
-                if (s.Frame - r.BackTapFrame <= DoubleTapFrames)
-                {
-                    r.PendingDash = -1;
-                    r.BackTapFrame = -1000;
-                }
-                else
-                {
-                    r.BackTapFrame = s.Frame;
-                }
-            }
-            r.UpHeld = input.Holds(InputFrame.Up) ? r.UpHeld + 1 : 0;
+            if (rb || !input.Has(InputFrame.LeftBumper))
+                return;
+            // A new LB counts every held direction; a held LB counts only a new one. LB alone (sway) and LB with
+            // up or down (sideways) are later (CM-11), so they do nothing.
+            byte dodge = (newButtons & InputFrame.LeftBumper) != 0 ? input.Dirs : tapped;
+            if ((dodge & fwd) != 0)
+                r.PendingDash = 1;
+            else if ((dodge & back) != 0)
+                r.PendingDash = -1;
         }
 
         /// <summary>Parabola height in metres at frame f of n, peaking at peakMm.</summary>
@@ -251,30 +240,14 @@ namespace RFL.Sim
                 }
             }
 
-            if (r.UpHeld > TapWindowFrames && mods.CanJump && r.Stamina >= JumpCost)
+            // Hold LT to block (CM-08); down with it makes the block low. Holding back only walks back.
+            // Hold RT to duck (CM-10); down alone does nothing.
+            r.Blocking = input.Has(InputFrame.LeftTrigger);
+            r.Crouching =
+                input.Has(InputFrame.RightTrigger) || (r.Blocking && input.Holds(InputFrame.Down));
+            if (r.Crouching || r.Blocking)
             {
-                r.Stamina -= JumpCost;
-                r.UpHeld = 0;
-                r.MoveDir = (sbyte)(
-                    input.Holds(forward) ? 1
-                    : input.Holds(back) ? -1
-                    : 0
-                );
-                r.Mode = RobotMode.Jump;
-                r.Phase = 0;
-                r.ModeFrame = 0;
-                r.Travel = Fix.FromMilli(body.JumpMm) * (r.MoveDir * r.Facing);
-                r.Blocking = false;
-                r.Crouching = false;
-                s.AddEvent(new SimEvent { Type = SimEventType.Jump, Side = (byte)side });
-                return;
-            }
-
-            r.Blocking = input.Holds(back);
-            r.Crouching = input.Holds(InputFrame.Down);
-            if (r.Crouching)
-            {
-                r.Mode = RobotMode.Idle; // crouching robots do not walk
+                r.Mode = RobotMode.Idle; // blocking and crouching robots do not walk
             }
             else if (input.Holds(forward))
             {

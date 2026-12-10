@@ -12,8 +12,6 @@ namespace RFL.Sim
     {
         public const int TicksPerSecond = 60;
         public const int BufferFrames = 8; // Tech Spec, Input ▲
-        public const int DoubleTapFrames = 12; // AC-064
-        public const int TapWindowFrames = 6; // PF-DEC-30: up held past this jumps ▲
         public const int RingHalfMm = 3500; // 7 × 7 m inside the ropes ▲
         public const int StartDistanceMm = 2000;
 
@@ -83,8 +81,8 @@ namespace RFL.Sim
                 return;
             }
 
-            ReadInput(ref s, ref s.P1, in1);
-            ReadInput(ref s, ref s.P2, in2);
+            ReadInput(ref s.P1, in1);
+            ReadInput(ref s.P2, in2);
 
             if (s.Hitstop > 0)
             {
@@ -128,7 +126,6 @@ namespace RFL.Sim
             r.PrevButtons = input.Buttons;
             r.PrevDirs = input.Dirs;
             r.BufFrames = 0;
-            r.UpHeld = 0;
             // A dash or link asked for on the tick a round ends must not run while the robots are locked (7.3).
             r.PendingDash = 0;
             r.LinkQueued = false;

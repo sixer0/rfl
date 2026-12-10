@@ -535,6 +535,14 @@ MonoBehaviour:
     m_Key: ui.fight.combo_one
     m_Metadata:
       m_Items: []
+  - m_Id: 5444189427851264
+    m_Key: move.heavy_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5444189448822784
+    m_Key: move.heavy_right
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -194,11 +194,11 @@ namespace RFL.Tests
         }
 
         [Test]
-        public void HoldingBackBlocksTheCombo()
+        public void HoldingLtBlocksTheCombo()
         {
             var sim = NewSim();
             var s = Close(sim);
-            var back = new InputFrame(0, InputFrame.Right); // P2 faces left, so right is back
+            var back = new InputFrame(InputFrame.LeftTrigger, 0); // block on LT (C-0016, CM-08)
             int blocks = 0;
             Run(sim, ref s, Script(90, (0, X), (6, Y), (14, X)), 90, back, (t, st) =>
             {
@@ -210,12 +210,23 @@ namespace RFL.Tests
             Assert.GreaterOrEqual(blocks, 1);
         }
 
-        static readonly InputFrame A = new InputFrame(InputFrame.LeftKick, 0);
-        static readonly InputFrame B = new InputFrame(InputFrame.RightKick, 0);
-        static readonly InputFrame P2Back = new InputFrame(0, InputFrame.Right);
-        static readonly InputFrame P2DownBack = new InputFrame(
-            0,
-            InputFrame.Right | InputFrame.Down
+        /// <summary>
+        /// P1 starts a kick as a press on the first tick would. No button reaches a kick (C-0016, CM-13); the kicks
+        /// stay in the move table for tech moves, so these tests start them from state.
+        /// </summary>
+        static MatchState Kicking(MatchState s, MoveId kick)
+        {
+            s.P1.Mode = RobotMode.Attack;
+            s.P1.Move = kick;
+            s.P1.MoveFrame = 0;
+            return s;
+        }
+
+        // Guards (C-0016, CM-08): LT is a standing guard, LT + down a crouching guard.
+        static readonly InputFrame P2Guard = new InputFrame(InputFrame.LeftTrigger, 0);
+        static readonly InputFrame P2LowGuard = new InputFrame(
+            InputFrame.LeftTrigger,
+            InputFrame.Down
         );
 
         static (int hits, int blocks, int firstHitTick) Count(
@@ -263,8 +274,8 @@ namespace RFL.Tests
         public void ALowKickHitsOnFrame15AndBeatsAStandingBlock()
         {
             var sim = NewSim();
-            var s = Close(sim);
-            var r = Count(sim, ref s, Script(60, (0, A)), 60, P2Back);
+            var s = Kicking(Close(sim), MoveId.LowKick);
+            var r = Count(sim, ref s, Script(60), 60, P2Guard);
             Assert.AreEqual(1, r.hits, "a low goes under a standing guard");
             Assert.AreEqual(14, r.firstHitTick, "low kick hits on its 15th frame");
             Assert.AreEqual(1550 - 44, s.P2.Hp, "40 × 1.1");
@@ -274,8 +285,8 @@ namespace RFL.Tests
         public void CrouchingGuardStopsTheLowKick()
         {
             var sim = NewSim();
-            var s = Close(sim);
-            var r = Count(sim, ref s, Script(60, (0, A)), 60, P2DownBack);
+            var s = Kicking(Close(sim), MoveId.LowKick);
+            var r = Count(sim, ref s, Script(60), 60, P2LowGuard);
             Assert.AreEqual(0, r.hits);
             Assert.AreEqual(1, r.blocks);
             Assert.AreEqual(1550, s.P2.Hp);
@@ -285,13 +296,13 @@ namespace RFL.Tests
         public void MidsHitACrouchingGuard()
         {
             var sim = NewSim();
-            var s = Close(sim);
-            var r = Count(sim, ref s, Script(60, (0, B)), 60, P2DownBack);
+            var s = Kicking(Close(sim), MoveId.BodyKick);
+            var r = Count(sim, ref s, Script(60), 60, P2LowGuard);
             Assert.AreEqual(1, r.hits, "body kick is mid");
             Assert.AreEqual(16, r.firstHitTick, "body kick hits on its 17th frame");
 
             s = Close(sim);
-            r = Count(sim, ref s, Script(60, (0, X)), 60, P2DownBack);
+            r = Count(sim, ref s, Script(60, (0, X)), 60, P2LowGuard);
             Assert.AreEqual(1, r.hits, "punches are mid");
         }
 
@@ -299,8 +310,8 @@ namespace RFL.Tests
         public void StandingGuardStopsTheBodyKick()
         {
             var sim = NewSim();
-            var s = Close(sim);
-            var r = Count(sim, ref s, Script(60, (0, B)), 60, P2Back);
+            var s = Kicking(Close(sim), MoveId.BodyKick);
+            var r = Count(sim, ref s, Script(60), 60, P2Guard);
             Assert.AreEqual(0, r.hits);
             Assert.AreEqual(1, r.blocks);
         }
@@ -438,14 +449,14 @@ namespace RFL.Tests
         public void ComboScaleKeepsItsValues(int comboIndex, int permille) =>
             Assert.AreEqual(permille, Simulation.ScaleFor(comboIndex));
 
-        // 7.7: the full input set (every button and direction bit, & 15) over one whole round: from NewMatch
+        // 7.7: the full input set (every button bit and every direction bit, & 15) over one whole round: from NewMatch
         // until the round ends and RoundOver hands over (to the corner break, or MatchOver). Each random input is
         // held for 8 ticks so robots walk into range and fight; changed every tick, they never touch.
         // A different hash means the simulation's results changed: update these constants only on purpose, with
         // the reason in the pull request. APP-004 reuses them.
-        const ulong GoldenHashRound1 = 0xDA615D6D2D1B196EUL;
-        const int GoldenTicksRound1 = 6069;
-        const int GoldenContactsRound1 = 61;
+        const ulong GoldenHashRound1 = 0xE5671875EDA1A25EUL;
+        const int GoldenTicksRound1 = 5899;
+        const int GoldenContactsRound1 = 38;
         const int InputHoldTicks = 8;
 
         [Test]
@@ -465,7 +476,7 @@ namespace RFL.Tests
             InputFrame Next()
             {
                 lcg = lcg * 1664525u + 1013904223u;
-                return new InputFrame((byte)((lcg >> 24) & 15), (byte)((lcg >> 16) & 15));
+                return new InputFrame((byte)(lcg >> 24), (byte)((lcg >> 16) & 15));
             }
             InputFrame in1 = default,
                 in2 = default;

@@ -318,12 +318,12 @@ Window: this week (by 5 Dec 2026) · Depends: APP-016 · Done when: every contro
 Assignee: Rafif (RAF)
 Source: DN-011, CR-03; the design document revision named in open-questions.md
 
-- [ ] Open question 7 answered: Game Plan v1.2, export of 1 Dec 2026, held by Budi
-- [ ] Table of design rule, port behaviour, and kept, changed or later given to Budi directly; Budi agrees before code changes; the repository holds rule numbers and results only
-- [ ] Attack buttons and movement of the training slice follow the design document; actions it excludes cannot be reached from input
-- [ ] Free jump taken out (Budi, 1 Dec, week record): no input reaches it, with a test; it may return in a later improvement cycle
-- [ ] Test per changed control; InputFrame change, if any, needs a new DN
-- [ ] Rules outside controls and movement listed for APP-005 and APP-009, not changed here
+- [x] Open question 7 answered: Game Plan v1.2, export of 1 Dec 2026, held by Budi
+- [x] Table of design rule, port behaviour, and kept, changed or later given to Budi directly; Budi agrees before code changes; the repository holds rule numbers and results only
+- [x] Attack buttons and movement of the training slice follow the design document; actions it excludes cannot be reached from input
+- [x] Free jump taken out (Budi, 1 Dec, week record): no input reaches it, with a test; it may return in a later improvement cycle
+- [x] Test per changed control; InputFrame change, if any, needs a new DN
+- [x] Rules outside controls and movement listed for APP-005 and APP-009, not changed here
 
 # Held: built, but not approved for the MVP
 

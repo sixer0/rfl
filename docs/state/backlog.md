@@ -27,6 +27,37 @@ tuning window; close or date each line before the next gate. IDs match the revie
 - `Assets/RFL/Sim/Fix.cs:58, 60`: mul floors, div truncates; sim code must not rely on sign symmetry (6.4; finder: review agent B)
 - `apps/TICKETS.md`: APP-003 Windows test run missing; proposed move to APP-002, close it there (6.5; finder: review agent B)
 
+## From C-0016: controls of the design document
+
+Rule numbers of the C-0016 table (CM-nn controls, R-nn other rules); the table stays outside this repository
+(APP-036 box 2). Results only. Finder for every line: RAF + AI-RAF, C-0016 table (approved by Budi 7 Dec).
+
+- `Assets/RFL/Data/StarterMoves.cs:144-155`: HeavyLeft and HeavyRight (CM-06) copy the frame data of LowKick and BodyKick, as mid punches to the torso ▲; heavy-punch rows of the Move List replace them (C-0016, DN-003; to data in APP-005)
+- `Assets/RFL/Data/Strings/ui_strings.csv:81-82`: move.heavy_left and move.heavy_right hold the placeholder names Heavy Left and Heavy Right in both languages, since every key in code needs a row; final copy (C-0016; for STO-007)
+- `Assets/RFL/Data/Strings/ui_strings.csv:89`: ui.fight.controls still describes the controls before C-0016 (double tap, hold up, hold back, kicks); copy for the new controls (C-0016; for STO-007)
+
+Controls the port cannot express yet (APP-036 check: a ticket or a backlog line each):
+
+- `Assets/RFL/Sim/RobotState.cs:6`: CM-01 and the circling of CM-02: robots move on one line (X only), so no free movement or circling; one new ticket after C-0016 (question 4)
+- `Assets/RFL/Data/StarterMoves.cs:36`: CM-07: one move per button, and the Jab string stays; direction punches come with the Move List (question 3; for APP-005)
+- `Assets/RFL/Sim/Simulation.Movement.cs:245`: CM-09: LT only blocks; no timed tap of LT (needs a ticket)
+- `Assets/RFL/Sim/Simulation.Movement.cs:61-62`: CM-11: LB alone and LB with up or down do nothing (sideways needs CM-01; needs a ticket)
+- `Assets/RFL/Sim/Simulation.Movement.cs:25-26`: CM-12: RB with a punch does nothing until tech moves land (needs a ticket)
+- `Assets/RFL/Sim/Simulation.Movement.cs:25-26`: CM-14: LB with RB does nothing (needs a ticket)
+- `Assets/RFL/Game/Input/` (APP-032): CM-15: no rebinding; the device layer binds fixed buttons (needs a ticket)
+
+Rules outside controls and movement, not changed by C-0016 (APP-036 box 6):
+
+- `Assets/RFL/Sim/Simulation.Damage.cs:19`: R-01: link windows and the combo damage scale exist; values (for APP-005)
+- `Assets/RFL/Sim/Simulation.Movement.cs:7`: R-02: punches cost no stamina, dash and backdash 50 each (for APP-005)
+- `Assets/RFL/Sim/Simulation.Movement.cs:324`: R-03: recovery doubles while guarding; low stamina shortens only the dash (for APP-005)
+- `Assets/RFL/Data/StarterMoves.cs:33, 118, 138`: R-04: a counter-hit makes Groggy for Jab and Body Kick, a knockdown for Low Kick; HeavyRight and HeavyLeft carry the same as their kick rows (for APP-005)
+- `Assets/RFL/Sim/Simulation.Combat.cs:13`: R-05: OVERLOAD stall of 90 frames and extra damage taken exist; values (for APP-005)
+- `Assets/RFL/Sim/Simulation.Combat.cs:18`: R-06: five parts, at most two broken; values (for APP-005)
+- `Assets/RFL/Sim/Simulation.Rounds.cs:13`: R-07: rounds are 90 s, as APP-009 says; the design's round length applies instead (DN-017, question 5) (for APP-009)
+- `Assets/RFL/Sim/Simulation.Movement.cs:12`: R-08: knockdown and wake-up exist; the rest of the rule is not in the port (for APP-009)
+- `Assets/RFL/Sim/Simulation.Rounds.cs:20`: R-09: the corner break matches; its 25 % HP floor for a robot knocked out that round is not in the design (for APP-009)
+
 ## From PR 7: carried into main by C-0005, paths and lines of the C-0005 pull request
 
 - `Assets/RFL/Sim/MatchState.cs`: no SeededRandom in MatchState (7.6; finder: review agent B). Closed by C-0005: MatchState.Rng, seeded in NewMatch, hashed
@@ -163,7 +194,7 @@ literal is added. Compared by an AI-RAF research agent against the extracted man
 - `Assets/RFL/Sim/Simulation.Rounds.cs:16`: IntroFrames = 96; manual: not stated (C-0005, DN-003; to data in APP-005)
 - `Assets/RFL/Sim/Simulation.Rounds.cs:17`: FightBannerFrames = 36; manual: not stated (C-0005, DN-003; to data in APP-005)
 - `Assets/RFL/Sim/Simulation.Rounds.cs:18`: RoundOverFrames = 150; manual: not stated (C-0005, DN-003; to data in APP-005)
-- `Assets/RFL/Sim/Simulation.cs:16`: TapWindowFrames = 6; manual: not stated (C-0005, DN-003; to data in APP-005)
+- `Assets/RFL/Sim/Simulation.cs:16`: TapWindowFrames = 6; manual: not stated (C-0005, DN-003; to data in APP-005); removed 2026-12-09 with the free jump (C-0016, CM-03)
 - `Assets/RFL/Sim/StatusRules.cs:8`: BrokenLegsWalkPermille = 800; manual: not stated (C-0005, DN-003; to data in APP-005)
 - `Assets/RFL/Sim/Simulation.Combat.cs:207`: ResistPermille = 1300 - 150 * Math.Max(1, Math.Min(5, resist)); manual: not stated (C-0005, DN-003; to data in APP-005)
 - `Assets/RFL/Data/StarterMoves.cs:21`: Jab.Level = HitLevel.Mid; manual: not stated (C-0005, DN-003; to data in APP-005)
@@ -233,7 +264,7 @@ literal is added. Compared by an AI-RAF research agent against the extracted man
 - `Assets/RFL/Sim/Simulation.Rounds.cs:13`: RoundSeconds = 90; manual: 90 s (17.2 Table 17.4, p. 291) (C-0005, DN-003; to data in APP-005)
 - `Assets/RFL/Sim/Simulation.Rounds.cs:14`: WinsNeeded = 3; manual: first to 3 (17.2 Table 17.4, p. 291) (C-0005, DN-003; to data in APP-005)
 - `Assets/RFL/Sim/Simulation.cs:14`: BufferFrames = 8; manual: 8 f (17.2 Table 17.2, p. 290) (C-0005, DN-003; to data in APP-005)
-- `Assets/RFL/Sim/Simulation.cs:15`: DoubleTapFrames = 12; manual: 12 f (17.2 Table 17.2, p. 290) (C-0005, DN-003; to data in APP-005)
+- `Assets/RFL/Sim/Simulation.cs:15`: DoubleTapFrames = 12; manual: 12 f (17.2 Table 17.2, p. 290) (C-0005, DN-003; to data in APP-005); removed 2026-12-09, the dash is on LB (C-0016, CM-11)
 - `Assets/RFL/Sim/StatusRules.cs:7`: BrokenArmRecovery = 2; manual: +2 f (17.5 Procedure 17.9, p. 296) (C-0005, DN-003; to data in APP-005)
 - `Assets/RFL/Sim/StatusRules.cs:9`: BrokenHeadDrainPermille = 500; manual: head broken halves drain (500 ‰) (17.5 Procedure 17.8, p. 296) (C-0005, DN-003; to data in APP-005)
 - `Assets/RFL/Sim/StatusRules.cs:10`: LowStaminaPermille = 200; manual: 20 % of pool (200 ‰) (17.2 Table 17.3, p. 290) (C-0005, DN-003; to data in APP-005)

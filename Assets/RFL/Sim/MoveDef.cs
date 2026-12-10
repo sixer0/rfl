@@ -40,9 +40,10 @@ namespace RFL.Sim
 
         public bool InStartup(int frame) => frame <= Startup;
 
-        public bool IsKick =>
-            StartButton == InputFrame.LeftKick || StartButton == InputFrame.RightKick;
-        public bool UsesLeftArm => Id == MoveId.Jab || Id == MoveId.Uppercut;
-        public bool UsesRightArm => Id == MoveId.Cross || Id == MoveId.Straight;
+        public bool IsKick => Id == MoveId.LowKick || Id == MoveId.BodyKick;
+        public bool UsesLeftArm =>
+            Id == MoveId.Jab || Id == MoveId.Uppercut || Id == MoveId.HeavyLeft;
+        public bool UsesRightArm =>
+            Id == MoveId.Cross || Id == MoveId.Straight || Id == MoveId.HeavyRight;
     }
 }
