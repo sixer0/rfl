@@ -125,21 +125,23 @@ Source: Rafif's local project, not pushed, `RFL_ARN_LeagueRing`
 # New this week (30 Nov – 5 Dec 2026)
 
 ## ART-012 · Main character model
-Window: this week (by 5 Dec 2026) · Depends: — · Done when: the STANDARD prefab imports with zero errors and zero scale warnings, every joint of the list turns freely, the model matches the views Budi names in open-questions.md, and its PROVENANCE.md row is complete
+Window: this week (by 5 Dec 2026) · Depends: — · Done when: the MC-2 prefab (CR-06: STANDARD type, class Middle) imports with zero errors and zero scale warnings, every joint of the list turns freely, the model matches the views Budi names in open-questions.md, and its PROVENANCE.md row is complete
 Assignee: Rafif (RAF)
-Source: the Canva design document of open question 4 (look and proportions); final remodel in Blender by RAF + AI-RAF (DN-009); existing work as listed by ART-013
+Source: the Canva design document of open question 4 (look and proportions); final remodel in Blender by RAF + AI-RAF (DN-009); existing work as listed by ART-013; CR-06 (MC-2 only in the release)
 
 - [ ] Every file passes the ART-013 list before any push; no push before DN-013 is in force and the Git LFS rules are in main
 - [ ] Stock-body sheet (front, back, side) designed in Canva first, and exported with a new revision and date; Budi holds that export before the final model is pushed
 - [ ] The uploaded model is a .blend modified in Blender: "after" capture and list of changes in the PR, "before" of generated material to Budi only; an FBX exported from it may stand beside it (DN-014)
 - [ ] Open questions 1 to 6 answered before the final model is pushed; the stand-in of ART-014 replaced
-- [ ] Joints: Hips, Spine, Head, and Left/Right UpperArm, LowerArm, Hand, UpperLeg, LowerLeg, Foot
+- [ ] MC-2 is the one model of the release (CR-06): STANDARD type, class Middle, no new weight class; MC-1 may be made on the way to MC-2 but is not finished here; MC-1 and MC-3 are in the backlog
+- [ ] Joints: Hips, Spine, Head, and Left/Right UpperArm, LowerArm, Hand, UpperLeg, LowerLeg, Foot; the same 15 joints and names for MC-1 and MC-3 (CR-06)
 - [ ] Height 2.3 m within 2 % unless the exported design document names another (open question 1); pivot at foot base, import scale 1, forward +Z
 - [ ] Hero livery and sparring-unit livery as two materials on the same body
 - [ ] Front and back, left and right read apart in a 1280x800 capture with the model 300 px tall
 - [ ] Prefab at Assets/RFL/Art/Robots/; every file 10 MB or smaller; sizes quoted in the PR
 - [ ] PROVENANCE.md row per file in the same commit: tool, AI involvement, design-document revision, licence, holder
 - [ ] No personal name, address or local path in file metadata or captures
+- [ ] File, object, material and prefab names use the code name MC-2; the design document's character and variant names stay out of this repository (CR-06, question 6)
 
 ## ART-013 · Mandatory upload of designs and assets
 Window: this week (by 5 Dec 2026) · Depends: — · Done when: every design and asset made for RFL so far is in this repository through a pull request Budi checked, or is named to Budi as kept out with the reason; nothing that may be here exists only in Canva or on one personal computer
